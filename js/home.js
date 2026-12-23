@@ -9,23 +9,16 @@
         wm.style.fontSize = '100px';
         var w = wm.getBoundingClientRect().width;
         if (w) wm.style.fontSize = (99 * box / w) + 'px';
-        hero.style.setProperty('--wmh', wm.offsetHeight * 0.84 + 'px');
+        hero.style.setProperty('--wmh', wm.offsetHeight * 0.86 + 'px');
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     addEventListener('resize', fit);
 
-    // Grid lines light up around the cursor.
-    var lines = hero.querySelector('.lines');
-    if (lines && matchMedia('(hover: hover)').matches) {
-        var hi = lines.cloneNode(true);
-        hi.classList.add('hi');
-        lines.after(hi);
-        hero.addEventListener('pointermove', function (e) {
-            var r = hero.getBoundingClientRect();
-            hero.style.setProperty('--mx', (e.clientX - r.left - hi.offsetLeft) + 'px');
-            hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
+    // Lenis smooth scroll.
+    if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     }
 
     // Custom scroll indicator.
