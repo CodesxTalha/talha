@@ -71,7 +71,7 @@ body.home {
 .meta span:first-child { justify-self: start; } .meta span:last-child { justify-self: end; }
 .wordmark { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 0; z-index: 1; }
 .wordmark span {
-    position: absolute; left: 0; bottom: 0; white-space: nowrap; color: var(--cream);
+    position: absolute; left: 0; bottom: 0; white-space: nowrap; color: #fff;
     font-family: "Archivo", sans-serif; font-stretch: 72%; font-weight: 800; font-size: 20vw; line-height: .8; letter-spacing: -.02em; text-transform: uppercase;
     transform: translateY(5%); animation: lift 1.5s var(--ease) .2s both;
 }
