@@ -9,7 +9,7 @@
         wm.style.fontSize = '100px';
         var w = wm.getBoundingClientRect().width;
         if (w) wm.style.fontSize = (99 * box / w) + 'px';
-        hero.style.setProperty('--wmh', wm.offsetHeight * 0.86 + 'px');
+        hero.style.setProperty('--wmh', wm.offsetHeight * 0.95 + 'px');
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
