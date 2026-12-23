@@ -214,7 +214,25 @@ body.home {
 @keyframes lift { from { transform: translateY(116%); } }
 @keyframes draw { from { transform: scaleY(0); } }
 
+/* ---------- Contact ---------- */
+.contact { padding: clamp(72px, 9vw, 150px) var(--pad); background: var(--bg); color: var(--cream); }
+.ct-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 120px); align-items: end; }
+.ct-k { margin: 0 0 22px; font-size: 14px; color: rgba(241, 239, 230, .6); }
+.contact h2 { margin: 0 0 clamp(28px, 3vw, 44px); max-width: 14ch; font: 500 clamp(40px, 6.4vw, 104px)/.98 "Bricolage Grotesque", sans-serif; font-stretch: 85%; letter-spacing: -.03em; }
+.home .btn.light { background: var(--cream); color: var(--ink); }
+.home .btn.light:hover { background: #fff; }
+.ct-list { margin: 0; border-top: 1px solid rgba(241, 239, 230, .18); }
+.ct-list > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(241, 239, 230, .18); font-size: 16px; }
+.ct-list dt { color: rgba(241, 239, 230, .55); font-size: 14px; padding-top: 2px; }
+.ct-list dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.home .ct-list a { transition: color .25s; }
+.home .ct-list a:hover { color: var(--lime); }
+.contact + .foot { background: var(--bg); color: rgba(241, 239, 230, .55); padding-top: 32px; }
+.contact + .foot a:hover { color: var(--cream); }
+
 @media (max-width: 760px) {
+    .ct-grid { grid-template-columns: 1fr; align-items: start; }
+    .ct-list > div { grid-template-columns: 90px 1fr; }
     .hero { min-height: 66svh; }
     .tagline { font-size: clamp(26px, 7.4vw, 32px); max-width: 17ch; padding: 36px 0; }
     .nav { grid-template-columns: 1fr auto; }

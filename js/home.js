@@ -98,7 +98,9 @@
         var max = document.documentElement.scrollHeight - innerHeight;
         var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
         thumb.style.transform = 'translateY(' + p * (bar.clientHeight - thumb.clientHeight) + 'px)';
-        bar.classList.toggle('light', scrollY > hero.offsetHeight - innerHeight / 2);
+        var ct = document.getElementById('contact');
+        var overContact = ct && scrollY + innerHeight / 2 > ct.offsetTop;
+        bar.classList.toggle('light', scrollY > hero.offsetHeight - innerHeight / 2 && !overContact);
     }
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
