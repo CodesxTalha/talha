@@ -1,0 +1,97 @@
+/* Case-study pages. Loaded after home.css (tokens, nav, buttons, video controls, footer). */
+.cs { padding: calc(72px + clamp(28px, 4vw, 64px)) var(--pad) clamp(72px, 9vw, 140px); }
+.cs-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray); transition: color .3s; }
+.home .cs-back:hover { color: var(--ink); }
+.cs-back svg { width: 12px; height: 12px; }
+
+/* One grid for everything: a label column and a content column, the same split in every block. */
+.cs-head, .cs-sec, .cs-meta { --g: clamp(28px, 5vw, 88px); --gl: minmax(0, 3fr); --gr: minmax(0, 9fr); }
+.cs-head { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: var(--gl) var(--gr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.cs-kind { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--gray); }
+.cs-title { margin: 0; font: 500 clamp(64px, 10.5vw, 176px)/.9 "Bricolage Grotesque", sans-serif; font-stretch: 75%; letter-spacing: -.035em; color: var(--ink); }
+.cs-lede { margin: clamp(20px, 2vw, 32px) 0 0; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.4; color: var(--ink); max-width: 34ch; }
+
+.cs-meta { display: grid; grid-template-columns: var(--gl) var(--gr); gap: clamp(28px, 5vw, 88px); margin: clamp(32px, 4vw, 56px) 0 clamp(28px, 3vw, 44px); padding: 18px 0 0; border-top: 1px solid rgba(14, 26, 19, .16); }
+.cs-meta::before { content: "Details"; font-size: 14px; color: var(--gray); }
+.cs-meta { gap: 24px; grid-template-columns: calc((100% - var(--g)) * .25 + var(--g) - 24px) repeat(4, minmax(0, 1fr)); }
+.cs-meta > div:nth-child(1) { grid-column: 2; }
+.cs-meta dt { font-size: 13px; color: var(--gray); }
+.cs-meta dd { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+
+.cs-in { width: min(100%, 1040px, 108vh); margin-inline: auto; }
+.cs .shot { align-self: auto; }
+
+.cs-sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(28px, 5vw, 88px); padding: clamp(48px, 6vw, 96px) 0 0; margin-top: clamp(48px, 6vw, 96px); border-top: 1px solid rgba(14, 26, 19, .16); }
+.cs-label { font-size: 14px; color: var(--gray); }
+.cs-label b { display: block; margin-top: 6px; font: 500 clamp(22px, 2vw, 30px)/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; color: var(--ink); }
+.cs-body > p { margin: 0 0 1.1em; max-width: 58ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: #2c3a32; }
+.cs-body > p:last-child { margin-bottom: 0; }
+.cs-body > p.big { max-width: 30ch; font: 500 clamp(26px, 2.8vw, 44px)/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; color: var(--ink); }
+
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(14, 26, 19, .16); }
+.rows li { display: grid; grid-template-columns: 36px 184px minmax(0, 1fr); gap: 0 16px; padding: 22px 0; border-bottom: 1px solid rgba(14, 26, 19, .16); }
+.rows .n { font-size: 14px; color: var(--gray); padding-top: 3px; }
+.rows h3 { margin: 0; font-size: 18px; font-weight: 500; color: var(--ink); }
+.rows p { margin: 0; font-size: 16px; line-height: 1.55; color: #4b5c52; max-width: 56ch; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th { text-align: left; font-weight: 400; font-size: 13px; color: var(--gray); padding: 0 16px 12px 0; border-bottom: 1px solid rgba(14, 26, 19, .16); }
+.tbl td { padding: 14px 16px 14px 0; border-bottom: 1px solid rgba(14, 26, 19, .16); vertical-align: top; color: #2c3a32; }
+.tbl th:first-child, .tbl td:first-child { width: 236px; }
+.tbl td:first-child { color: var(--ink); font-weight: 500; }
+.tbl td.num { white-space: nowrap; color: #4b5c52; }
+
+.cs-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(64px, 8vw, 120px); padding-top: 28px; border-top: 1px solid rgba(14, 26, 19, .16); }
+.cs-end .links { margin: 0; }
+.cs-next { display: grid; gap: 4px; text-align: right; }
+.cs-next small { font-size: 13px; color: var(--gray); }
+.cs-next span { font: 500 clamp(22px, 2.2vw, 32px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; }
+
+@media (max-width: 900px) {
+    .cs-head { grid-template-columns: 1fr; gap: 16px; }
+    .cs-kind { margin: 0; }
+    .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-meta::before { display: none; }
+    .cs-meta > div:nth-child(1) { grid-column: auto; }
+    .tbl th:first-child, .tbl td:first-child { width: auto; }
+    .cs-sec { grid-template-columns: 1fr; gap: 20px; }
+    .rows li { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+    .rows li p { grid-column: 2; }
+    .tbl { display: block; overflow-x: auto; }
+    .cs-next { text-align: left; }
+}
+
+.flow { margin: 0 0 clamp(28px, 3vw, 44px); padding: 22px 24px; overflow-x: auto; border: 1px solid rgba(14, 26, 19, .16); border-radius: 8px; background: rgba(255, 255, 255, .45); font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #2c3a32; }
+.cs-body .tbl + .tbl { margin-top: clamp(28px, 3vw, 44px); }
+
+.cs-sec.wide { grid-template-columns: 1fr; gap: 28px; }
+.gal { display: grid; gap: clamp(32px, 4vw, 56px); }
+.gal figure { margin: 0; }
+.gal img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid rgba(14, 26, 19, .1); background: #faf8f5; }
+.gal figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: #4b5c52; max-width: 60ch; }
+.gal figcaption b { display: block; margin-bottom: 2px; font-weight: 500; font-size: 16px; color: var(--ink); }
+
+/* Sticky section labels */
+@media (min-width: 901px) { .cs-label { position: sticky; top: 100px; align-self: start; } .cs-sec.wide .cs-label { position: static; } }
+.cs-label b { font-size: clamp(24px, 2.3vw, 36px); }
+.cs-sec { padding-top: clamp(56px, 7vw, 112px); margin-top: clamp(56px, 7vw, 112px); }
+
+/* Closing band */
+.cs { padding-bottom: 0; }
+.cs-cta { margin-top: clamp(72px, 9vw, 140px); padding: clamp(64px, 8vw, 128px) var(--pad); background: var(--bg); color: var(--cream); }
+.cs-cta-in { width: min(100%, 1040px, 108vh); margin-inline: auto; }
+.cs-cta-k { margin: 0 0 20px; font-size: 14px; color: rgba(241, 239, 230, .6); }
+.cs-cta h2 { margin: 0; max-width: 20ch; font: 500 clamp(32px, 4.4vw, 64px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; }
+.cs-cta .links { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(28px, 3vw, 44px) 0 0; }
+.home .btn.light { background: var(--cream); color: var(--ink); }
+.home .btn.light:hover { background: #fff; }
+.home .btn.ghost { border: 1px solid rgba(241, 239, 230, .3); color: var(--cream); }
+.home .btn.ghost:hover { border-color: var(--cream); }
+.cs-more { display: flex; flex-direction: column; gap: 6px; margin-top: clamp(56px, 7vw, 104px); padding-top: 24px; border-top: 1px solid rgba(241, 239, 230, .18); }
+.cs-more small { font-size: 13px; color: rgba(241, 239, 230, .6); }
+.cs-more span { display: inline-flex; align-items: center; gap: 12px; font: 500 clamp(22px, 2.4vw, 34px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; transition: gap .4s var(--ease); }
+.cs-more:hover span { gap: 18px; }
+.cs-more svg { width: 18px; height: 18px; display: block; }
+.home .cs-cta a { color: inherit; }
+.cs-cta + .foot { background: var(--bg); color: rgba(241, 239, 230, .55); margin-top: 0; padding-top: 28px; }
+.cs-cta + .foot a:hover { color: var(--cream); }

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Case study: Ecco, a text-to-speech app that runs entirely in the browser, offline, with open-source voice models.">
+    <meta name="theme-color" content="#0d2b20">
+    <title>Ecco · Case study · Talha Khalid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body class="home">
+
+    <header class="nav solid" id="nav">
+        <a class="brand" href="../">Talha<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+        <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+    </header>
+
+    <main class="cs">
+        <div class="cs-in">
+        <a class="cs-back" href="../#work"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10.5 6h-9M5.2 2.3 1.5 6l3.7 3.7"/></svg>All work</a>
+
+        <header class="cs-head">
+            <p class="cs-kind">Case study<br>Web app · 2026</p>
+            <div>
+                <h1 class="cs-title">Ecco</h1>
+                <p class="cs-lede">Text-to-speech that runs entirely in your browser. Pick a voice, download it once, and it keeps working offline.</p>
+            </div>
+        </header>
+
+        <dl class="cs-meta">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Stack</dt><dd>JavaScript, ONNX Runtime Web, WebAssembly</dd></div>
+            <div><dt>Hosting</dt><dd>GitHub Pages, no backend</dd></div>
+        </dl>
+
+        <figure class="shot" style="--ar: 1920 / 1080" data-r>
+            <video src="../media/ecco-demo.webm" poster="../media/ecco-poster.jpg" muted loop playsinline preload="metadata"
+                aria-label="Screen recording of Ecco: choosing a voice model, typing a line and playing the generated speech"></video>
+        </figure>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">01<b>Overview</b></div>
+            <div class="cs-body">
+                <p class="big">A voice studio that lives in a browser tab, with no server behind it.</p>
+                <p>Most text-to-speech tools are cloud services: your text goes to someone else's server, you need a connection, and there is usually a limit. Small open-source models are now good enough to run on a laptop or a phone, but using them means Python and a terminal.</p>
+                <p>Ecco puts eight of those models behind a simple chat-style interface. You type a line and it comes back as a playable clip. Models download once and run on the device, so it works offline and nothing you type is ever uploaded. I designed and built all of it.</p>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">02<b>Key features</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Conversations</h3><p>Every chat keeps its own clips, each with a waveform player, WAV download, regenerate and delete.</p></li>
+                    <li><span class="n">02</span><h3>Eight voice models</h3><p>A model picker lists size and description for each, from a 16 MB experimental voice to a 400 MB multilingual one.</p></li>
+                    <li><span class="n">03</span><h3>Fully offline</h3><p>Once a model has run, the app, the model and the speech runtime live on the device. No connection needed.</p></li>
+                    <li><span class="n">04</span><h3>Private by design</h3><p>No accounts, no analytics and no backend. Everything can be exported as one ZIP.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cs-sec wide" data-r>
+            <div class="cs-label">03<b>Inside the app</b></div>
+            <div class="cs-body">
+                <div class="gal">
+                    <figure><img src="../media/ecco-welcome.webp" width="1920" height="1080" alt="Ecco home screen with a greeting and four starter prompts" loading="lazy"><figcaption><b>Start screen</b>A greeting and four starter prompts. Type, and the line comes back as speech.</figcaption></figure>
+                    <figure><img src="../media/ecco-models.webp" width="1920" height="1080" alt="The Ecco model picker listing Kokoro, Supertonic 3, Phonon, Kitten TTS and Tiny Voca" loading="lazy"><figcaption><b>Model picker</b>Every model with its size and description. Related models, like the three Kitten sizes, are grouped.</figcaption></figure>
+                    <figure><img src="../media/ecco-storage.webp" width="1920" height="1080" alt="Ecco storage panel showing free space and what models, clips and the offline copy use" loading="lazy"><figcaption><b>Storage panel</b>What is stored on the device, with models and clips removable one by one.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">04<b>Under the hood</b></div>
+            <div class="cs-body">
+                <table class="tbl">
+                    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                    <tbody>
+                        <tr><td>Interface</td><td>Plain HTML, CSS and ES modules. No framework, no bundler, no build step</td></tr>
+                        <tr><td>Inference</td><td>ONNX Runtime Web on WebAssembly, with WebGPU where available, one Web Worker per engine</td></tr>
+                        <tr><td>Text front end</td><td>espeak-ng in WebAssembly, and Pyodide for one model</td></tr>
+                        <tr><td>Storage and offline</td><td>Cache API for models and the app, IndexedDB for chats and clips, and a service worker</td></tr>
+                        <tr><td>Delivery</td><td>GitHub Actions to GitHub Pages</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">05<b>Hard parts</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Offline on iPhone</h3><p>Safari does not reliably serve the extra code the engines load in workers, so each engine keeps its own runtime copy in the Cache API.</p></li>
+                    <li><span class="n">02</span><h3>Phone memory limits</h3><p>If iOS kills the tab mid-load, Ecco notices on restart and switches to a lighter model instead of crashing in a loop.</p></li>
+                    <li><span class="n">03</span><h3>Never stale offline</h3><p>The service worker is stamped with the commit id on every deploy, so offline always runs one matching set of files.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        </div>
+    </main>
+
+    <section class="cs-cta">
+        <div class="cs-cta-in">
+            <p class="cs-cta-k">Try it yourself</p>
+            <h2>Open Ecco and hear it speak. Nothing to install, nothing leaves your device.</h2>
+            <p class="links">
+                <a class="btn light" href="https://codesxtalha.github.io/ecco/" target="_blank" rel="noopener">Open live app <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+                <a class="btn ghost" href="https://github.com/CodesxTalha/ecco" target="_blank" rel="noopener">View source <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </p>
+            <a class="cs-more" href="../#work"><small>More work</small><span>Back to all projects <i class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></i></span></a>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <span>© 2026 Talha Khalid</span>
+        <span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span>
+    </footer>
+
+    <div class="scroll" aria-hidden="true"><b></b></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="../js/case.js"></script>
+    <script src="../js/video.js"></script>
+</body>
+
+</html>

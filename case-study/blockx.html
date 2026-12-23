@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Case study: BlockX, a browser extension that blocks harmful sites and content and makes it hard to switch off.">
+    <meta name="theme-color" content="#0d2b20">
+    <title>BlockX · Case study · Talha Khalid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body class="home">
+
+    <header class="nav solid" id="nav">
+        <a class="brand" href="../">Talha<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+        <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+    </header>
+
+    <main class="cs">
+        <div class="cs-in">
+        <a class="cs-back" href="../#work"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10.5 6h-9M5.2 2.3 1.5 6l3.7 3.7"/></svg>All work</a>
+
+        <header class="cs-head">
+            <p class="cs-kind">Case study<br>Browser extension · 2026</p>
+            <div>
+                <h1 class="cs-title">BlockX</h1>
+                <p class="cs-lede">A content blocker for people who want to leave bad habits behind, built so it is harder to switch off than to obey.</p>
+            </div>
+        </header>
+
+        <dl class="cs-meta">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Stack</dt><dd>JavaScript, Manifest V3, Python</dd></div>
+            <div><dt>Works in</dt><dd>Chrome, Brave, Edge, Vivaldi</dd></div>
+        </dl>
+
+        <figure class="shot" style="--ar: 1600 / 874" data-r>
+            <video src="../media/blockx-demo.webm" poster="../media/blockx-poster.jpg" muted loop playsinline preload="metadata"
+                aria-label="Screen recording of the BlockX dashboard: blocking a site, the blocked tab, the block page, content scanning, keyword and whitelist settings, themes and password protection"></video>
+        </figure>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">01<b>Overview</b></div>
+            <div class="cs-body">
+                <p class="big">A blocker built for discipline: it makes the bad click harder than the good one.</p>
+                <p>Most blockers fail at the moment they matter. One click turns them off, incognito goes around them, and the setting is right there to undo. BlockX is designed for that weak moment, and for people who sincerely want to leave harmful content behind.</p>
+                <p>It blocks sites and pages, scans what you open for flagged words, and makes any way around it deliberate. Settings can be password protected, and the browser itself can be locked down. It runs entirely on your device, with no tracking, no accounts and no servers. I designed and built all of it.</p>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">02<b>Key features</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Blocking and whitelist</h3><p>Block whole domains, path prefixes or exact URLs, switch off short-form video feeds like Reels and Shorts, and whitelist a single page while the rest of the site stays blocked.</p></li>
+                    <li><span class="n">02</span><h3>Content scanning</h3><p>Keywords with their own scope and a real-time page scanner with word-boundary matching, so ordinary words are not flagged by mistake.</p></li>
+                    <li><span class="n">03</span><h3>Deliberate bypass</h3><p>Getting past a block means retyping a phrase word for word, or a two-step confirmation. The block page can be blank, a fake error, a small game, or a redirect.</p></li>
+                    <li><span class="n">04</span><h3>Lockdown and protection</h3><p>A dashboard password, an Alt+S shortcut, backup and restore, and a generator for browser policies that disable incognito, guest mode and the extensions page.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cs-sec wide" data-r>
+            <div class="cs-label">03<b>Inside the app</b></div>
+            <div class="cs-body">
+                <div class="gal">
+                    <figure><img src="../media/blockx-destinations.webp" width="1600" height="874" alt="BlockX dashboard listing blocked destinations with facebook.com added" loading="lazy"><figcaption><b>Blocked destinations</b>Add whole domains, path prefixes or exact pages. A granular whitelist can allow one page while the rest stays blocked.</figcaption></figure>
+                    <figure><img src="../media/blockx-tab.webp" width="1600" height="874" alt="A browser tab showing This site cant be reached after the site was blocked" loading="lazy"><figcaption><b>A blocked site</b>Open a blocked site and the tab simply fails, or shows the page you chose: blank, a connection error, a game, or your own redirect.</figcaption></figure>
+                    <figure><img src="../media/blockx-scanning.webp" width="1600" height="874" alt="BlockX content scanning settings with sensitivity levels and exclusions" loading="lazy"><figcaption><b>Content scanning</b>Keywords with their own scope, a sensitivity level, and exclusions for sites you trust.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">04<b>Under the hood</b></div>
+            <div class="cs-body">
+                <table class="tbl">
+                    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                    <tbody>
+                        <tr><td>Extension</td><td>Manifest V3 with a background service worker</td></tr>
+                        <tr><td>Blocking</td><td>declarativeNetRequest rules, so sites are stopped at the network level, plus navigation checks</td></tr>
+                        <tr><td>Scanning</td><td>A content script that scans pages in real time, with word-boundary matching</td></tr>
+                        <tr><td>Interface</td><td>Plain HTML, CSS and JavaScript for the dashboard and popup, with four themes</td></tr>
+                        <tr><td>Native helper</td><td>A small Python messaging host that keeps one settings file shared across browser profiles</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">05<b>Hard parts</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Hard to switch off</h3><p>Anything inside an extension can be undone from inside it. So BlockX also generates browser-level policies that close the usual ways out: incognito, guest mode, new profiles and the extensions page.</p></li>
+                    <li><span class="n">02</span><h3>One setting across profiles</h3><p>Extensions cannot touch arbitrary files, so a small Python native helper reads and writes one settings file. It decides nothing: validation, checksums and merging all live in the extension.</p></li>
+                    <li><span class="n">03</span><h3>Few false positives</h3><p>Word-boundary matching, scoped keywords and a page-level whitelist keep the scanner strict without breaking ordinary sites.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        </div>
+    </main>
+
+    <section class="cs-cta">
+        <div class="cs-cta-in">
+            <p class="cs-cta-k">Open source</p>
+            <h2>Free for personal use, and nothing ever leaves your device.</h2>
+            <p class="links">
+                <a class="btn light" href="https://github.com/talha-khallid/BlockX" target="_blank" rel="noopener">View on GitHub <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </p>
+            <a class="cs-more" href="../#work"><small>More work</small><span>Back to all projects <i class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></i></span></a>
+        </div>
+    </section>
+
+    <div class="scroll" aria-hidden="true"><b></b></div>
+
+    <footer class="foot">
+        <span>© 2026 Talha Khalid</span>
+        <span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="../js/case.js"></script>
+    <script src="../js/video.js"></script>
+</body>
+
+</html>

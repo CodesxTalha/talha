@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Case study: a portfolio website for an architectural draftsman, with a 3D opening scene built entirely in code.">
+    <meta name="theme-color" content="#0d2b20">
+    <title>Naveed Ahmad · Case study · Talha Khalid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body class="home">
+
+    <header class="nav solid" id="nav">
+        <a class="brand" href="../">Talha<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+        <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+    </header>
+
+    <main class="cs">
+        <div class="cs-in">
+        <a class="cs-back" href="../#work"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10.5 6h-9M5.2 2.3 1.5 6l3.7 3.7"/></svg>All work</a>
+
+        <header class="cs-head">
+            <p class="cs-kind">Case study<br>Portfolio website · 2026</p>
+            <div>
+                <h1 class="cs-title">Naveed Ahmad</h1>
+                <p class="cs-lede">A portfolio for an architectural draftsman that shows the work before it says anything: the page opens by drawing a house.</p>
+            </div>
+        </header>
+
+        <dl class="cs-meta">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Stack</dt><dd>JavaScript, Three.js, HTML and CSS</dd></div>
+            <div><dt>Hosting</dt><dd>Static site, no backend</dd></div>
+        </dl>
+
+        <figure class="shot" style="--ar: 1360 / 858" data-r>
+            <video src="../media/naveed-demo.webm" poster="../media/naveed-poster.jpg" muted loop playsinline preload="metadata"
+                aria-label="Screen recording of the Naveed Ahmad portfolio: the opening drawing animation, then scrolling through services, selected work and contact"></video>
+        </figure>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">01<b>Overview</b></div>
+            <div class="cs-body">
+                <p class="big">A draftsman's website that opens the way a drawing set does: plan first, then the building.</p>
+                <p>Most drafting portfolios are a grid of photos, which hides what clients are really paying for: clear, correct drawings. Naveed Ahmad is an architectural and interior draftsman in Islamabad, and his site needed to show that precision, not just claim it.</p>
+                <p>The page opens by drawing a floor plan, which rises into a 3D house and settles on its plot. Move over it and a lens reveals the structural drawing beneath. Below that, the site is deliberately plain: services, two projects shown room by room, experience and contact. I designed and built all of it as a light static site.</p>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">02<b>Key features</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Opening scene</h3><p>A floor plan drafts itself, the walls rise, and the house turns and lands on its plot in a few seconds.</p></li>
+                    <li><span class="n">02</span><h3>Drawing lens</h3><p>The cursor or a finger opens a soft lens onto the structural drawing: columns, beams, stairs and dimensions.</p></li>
+                    <li><span class="n">03</span><h3>Services and work</h3><p>Six service pages, and projects shown as viewers: pick a room and a view and the drawing cross-fades.</p></li>
+                    <li><span class="n">04</span><h3>Experience and contact</h3><p>A simple timeline of roles and training, with a clear contact card.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cs-sec wide" data-r>
+            <div class="cs-label">03<b>Inside the site</b></div>
+            <div class="cs-body">
+                <div class="gal">
+                    <figure><img src="../media/naveed-3d.webp" width="1360" height="858" alt="The house shown from above with its walls rising from the plan" loading="lazy"><figcaption><b>Walls rising</b>The plan lifts into a 3D model, with the rooms still readable from above.</figcaption></figure>
+                    <figure><img src="../media/naveed-lens.webp" width="1360" height="858" alt="The finished house with a soft lens showing the construction drawing underneath" loading="lazy"><figcaption><b>Drawing lens</b>The finished house, with the cursor lens revealing the drawing under the facade.</figcaption></figure>
+                    <figure><img src="../media/naveed-work.webp" width="1360" height="858" alt="The selected work viewer with rooms and views listed beside a render" loading="lazy"><figcaption><b>Selected work</b>A room and view picker beside the drawing or render.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">04<b>Under the hood</b></div>
+            <div class="cs-body">
+                <table class="tbl">
+                    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                    <tbody>
+                        <tr><td>3D scene</td><td>Three.js. The house, trees, grass and lighting are all generated in code, with no model files</td></tr>
+                        <tr><td>Interaction</td><td>Pointer and touch over the hero, and device tilt on phones</td></tr>
+                        <tr><td>Scrolling</td><td>Lenis smooth scrolling</td></tr>
+                        <tr><td>Content</td><td>Plain HTML and CSS, no framework and no build step</td></tr>
+                        <tr><td>Search and sharing</td><td>Structured data, Open Graph tags, sitemap and robots file</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">05<b>Hard parts</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>A whole house in code</h3><p>Walls, windows, stairs, planters, trees and grass are all built from code, including the facade textures.</p></li>
+                    <li><span class="n">02</span><h3>Phone GPUs</h3><p>The depth range hugs the scene and the drawing mask runs at a third of the resolution, to keep frame rates up.</p></li>
+                    <li><span class="n">03</span><h3>Steering on touch</h3><p>A finger steers the house without blocking scrolling, and tilt works on iOS after one permission tap.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        </div>
+    </main>
+
+    <section class="cs-cta">
+        <div class="cs-cta-in">
+            <p class="cs-cta-k">See it yourself</p>
+            <h2>Open the site and move your cursor over the house.</h2>
+            <p class="links">
+                <a class="btn light" href="https://naveed.hs.vc" target="_blank" rel="noopener">Open live site <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </p>
+            <a class="cs-more" href="../#work"><small>More work</small><span>Back to all projects <i class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></i></span></a>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <span>© 2026 Talha Khalid</span>
+        <span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span>
+    </footer>
+
+    <div class="scroll" aria-hidden="true"><b></b></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="../js/case.js"></script>
+    <script src="../js/video.js"></script>
+</body>
+
+</html>
