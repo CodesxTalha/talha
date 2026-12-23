@@ -15,57 +15,159 @@
 
 <body class="home">
 
+    <header class="nav" id="nav">
+        <a class="brand" href="/">Talha<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+    </header>
+
     <section class="hero">
         <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-        <header class="nav">
-            <a class="brand" href="/">Talha<span>.</span></a>
-            <nav aria-label="Main">
-                <a href="work.html">Work</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <i aria-hidden="true">↗</i></a>
-        </header>
-
-        <h1 class="tagline">Full-stack developer who designs, builds and ships <em>web apps and automation.</em></h1>
+        <h1 class="tagline">I design and build <em>web apps and automation</em> that make running a business simpler.</h1>
 
         <div class="meta">
-            <span>since 2023</span>
-            <span>full-stack developer, islamabad</span>
-            <span>open for work</span>
+            <span>Since 2023</span>
+            <span>Full-stack developer</span>
+            <span>Islamabad</span>
         </div>
 
-        <div class="wordmark" aria-hidden="true"><span id="wm">Talha Khalid</span></div>
+        <div class="wordmark" aria-hidden="true"><span id="wm"><span class="w">Talha</span> <span class="w">Khalid</span></span></div>
     </section>
 
     <main id="about" class="about">
-        <div class="row">
-            <h2>Now</h2>
-            <p>I’m a freelance full-stack developer, building web applications and automation systems with Django,
-                Flask and Python for business owners and companies. The work is mostly e-commerce stores, brand
-                websites and custom tools that remove repetitive manual work. I take each project from requirements and
-                architecture through build, deployment and handover.</p>
+        <h2 class="lead" data-r>A full-stack developer building web apps and automation, from first requirements to launch.</h2>
+
+        <div class="cols">
+            <section data-r>
+                <h3 class="cap">about</h3>
+                <div class="rule"></div>
+                <p class="sub">Software that takes the busywork out of running a business.</p>
+                <p class="body">I build web applications, online stores and automation tools in Django, Flask and Python, and take each project from first requirements through deployment and handover.</p>
+                <a class="more" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </section>
+
+            <section data-r>
+                <h3 class="cap">experience</h3>
+                <ol class="steps">
+                    <li><span class="n">01</span>
+                        <div><b>Python Developer</b><i>Yoma · 2025 – 26</i><p>A publishing pipeline running 1,500+ uploads a day.</p></div></li>
+                    <li><span class="n">02</span>
+                        <div><b>Full-stack Developer</b><i>Client projects · 2024 – now</i><p>Web apps, stores and automation for businesses.</p></div></li>
+                    <li><span class="n">03</span>
+                        <div><b>Software Engineer Intern</b><i>IT Vision Solutions · 2023 – 24</i><p>REST APIs with Django REST Framework.</p></div></li>
+                </ol>
+            </section>
         </div>
-        <div class="row">
-            <h2>Previously</h2>
-            <p>Most recently at Yoma, I designed and built a Python pipeline that processed video and published to
-                YouTube, made for 1,500+ uploads a day and run on a Linux VPS with automated deployments. Before that,
-                I was a software engineer intern at IT Vision Solutions, building REST APIs with Django REST Framework
-                and connecting Django apps to PostgreSQL.</p>
-        </div>
-        <div class="row">
-            <h2>Stack</h2>
-            <dl>
-                <div><dt>Backend</dt><dd>Python, Django, Flask</dd></div>
-                <div><dt>Data</dt><dd>PostgreSQL, MySQL</dd></div>
-                <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, React</dd></div>
-                <div><dt>Automation</dt><dd>Web scraping, Selenium, FFmpeg</dd></div>
-                <div><dt>Design</dt><dd>Figma, Framer</dd></div>
-                <div><dt>Tools</dt><dd>Git, Linux, AWS, CI/CD, Docker</dd></div>
-            </dl>
+
+        <div class="strip" data-r>
+            <span class="cap">stack</span>
+            <div class="track"><div class="belt"><span>Python</span><span>Django</span><span>Flask</span><span>PostgreSQL</span><span>MySQL</span><span>JavaScript</span><span>React</span><span>Selenium</span><span>FFmpeg</span><span>Figma</span><span>Framer</span><span>Linux</span><span>AWS</span><span>Docker</span><span>Git</span><span>Python</span><span>Django</span><span>Flask</span><span>PostgreSQL</span><span>MySQL</span><span>JavaScript</span><span>React</span><span>Selenium</span><span>FFmpeg</span><span>Figma</span><span>Framer</span><span>Linux</span><span>AWS</span><span>Docker</span><span>Git</span></div></div>
         </div>
     </main>
+
+    <section id="work" class="work">
+        <div class="bar" data-r><span>recent projects</span><span>04</span></div>
+
+        <div class="proj" id="ecco">
+            <div class="info" data-r>
+                <div class="top">
+                    <p class="kind">Web app · 2026</p>
+                    <h2 class="name">Ecco</h2>
+                    <p class="desc">Text-to-speech that runs entirely in your browser. Ecco turns text into natural speech using open-source voice models that live on your device. Pick a voice, download it once, and it keeps working without a connection. No accounts and no servers, so nothing you type is ever uploaded.</p>
+                </div>
+                <div class="bottom">
+                    <dl class="facts">
+                        <div><dt>Role</dt><dd>Design and development</dd></div>
+                        <div><dt>Stack</dt><dd>JavaScript, ONNX Runtime Web, WebAssembly</dd></div>
+                        <div><dt>Voices</dt><dd>8 open-source models</dd></div>
+                    </dl>
+                    <p class="links"><a class="btn solid" href="case-study/ecco.html">Read case study <span class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></span></a>
+                        <a class="btn solid" href="https://codesxtalha.github.io/ecco/" target="_blank" rel="noopener">Open live app <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a></p>
+                </div>
+            </div>
+
+            <figure class="shot" data-r>
+                <video src="media/ecco-demo.webm" poster="media/ecco-poster.jpg" muted loop playsinline preload="metadata"
+                    aria-label="Screen recording of Ecco: typing a sentence, generating speech, switching voice models and opening settings"></video>
+            </figure>
+        </div>
+
+        <div class="proj flip" id="naveed">
+            <div class="info" data-r>
+                <div class="top">
+                    <p class="kind">Portfolio website · 2026</p>
+                    <h2 class="name">Naveed Ahmad</h2>
+                    <p class="desc">A portfolio for an architectural draftsman in Islamabad. The page opens by drawing itself: a floor plan builds into a 3D model, then settles into the finished house. Below it, services, selected projects and experience are laid out simply, so a client can see the work and get in touch.</p>
+                </div>
+                <div class="bottom">
+                    <dl class="facts">
+                        <div><dt>Role</dt><dd>Design and development</dd></div>
+                        <div><dt>Client</dt><dd>Naveed Ahmad, architectural draftsman</dd></div>
+                        <div><dt>Stack</dt><dd>JavaScript, Three.js, HTML and CSS</dd></div>
+                    </dl>
+                    <p class="links"><a class="btn solid" href="case-study/naveed.html">Read case study <span class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></span></a>
+                        <a class="btn solid" href="https://naveed.hs.vc" target="_blank" rel="noopener">Open live site <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a></p>
+                </div>
+            </div>
+
+            <figure class="shot" style="--ar: 1712 / 1080" data-r>
+                <video src="media/naveed-demo.webm" poster="media/naveed-poster.jpg" muted loop playsinline preload="metadata"
+                    aria-label="Screen recording of the Naveed Ahmad portfolio: the opening drawing animation, then scrolling through the services, selected work and contact sections"></video>
+            </figure>
+        </div>
+
+        <div class="proj" id="patiala">
+            <div class="info" data-r>
+                <div class="top">
+                    <p class="kind">Branding and website · 2026</p>
+                    <h2 class="name">Patiala Jewellers</h2>
+                    <p class="desc">A complete brand and website for an Islamabad jewellery store. The work covers branding, a custom-built website with the full product range, clean product images made for the listings, and printed stationery in the same look. An admin panel lets the owner manage products and enquiries.</p>
+                </div>
+                <div class="bottom">
+                    <dl class="facts">
+                        <div><dt>Role</dt><dd>Design and development</dd></div>
+                        <div><dt>Client</dt><dd>Patiala Jewellers, Islamabad</dd></div>
+                        <div><dt>Stack</dt><dd>Django, HTML, CSS and JavaScript</dd></div>
+                    </dl>
+                    <p class="links"><a class="btn solid" href="case-study/patiala.html">Read case study <span class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></span></a></p>
+                </div>
+            </div>
+
+            <figure class="shot" style="--ar: 1898 / 1080" data-r>
+                <video src="media/patiala-demo.webm" poster="media/patiala-poster.webp" muted loop playsinline preload="metadata"
+                    aria-label="Screen recording of the Patiala Jewellers website: the hero, collections, product grid and services sections"></video>
+            </figure>
+        </div>
+
+        <div class="proj flip" id="blockx">
+            <div class="info" data-r>
+                <div class="top">
+                    <p class="kind">Browser extension · 2026</p>
+                    <h2 class="name">BlockX</h2>
+                    <p class="desc">A content blocker for people who want to leave bad habits behind. BlockX blocks harmful sites and pages, scans what you open for flagged words, and makes getting around it deliberate: you retype a phrase or confirm twice before anything opens. It runs entirely on your device, with no tracking and no accounts.</p>
+                </div>
+                <div class="bottom">
+                    <dl class="facts">
+                        <div><dt>Role</dt><dd>Design and development</dd></div>
+                        <div><dt>Works in</dt><dd>Chrome, Brave, Edge and Vivaldi</dd></div>
+                        <div><dt>Stack</dt><dd>JavaScript, Manifest V3, Python</dd></div>
+                    </dl>
+                    <p class="links"><a class="btn solid" href="case-study/blockx.html">Read case study <span class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></span></a>
+                        <a class="btn solid" href="https://github.com/talha-khallid/BlockX" target="_blank" rel="noopener">View on GitHub <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a></p>
+                </div>
+            </div>
+
+            <figure class="shot" style="--ar: 1600 / 806" data-r>
+                <video src="media/blockx-demo.webm" poster="media/blockx-poster.jpg" muted loop playsinline preload="metadata"
+                    aria-label="Screen recording of the BlockX dashboard: blocking a site, the block page, content scanning, keyword and whitelist settings, themes and password protection"></video>
+            </figure>
+        </div>
+    </section>
 
     <footer class="foot">
         <span>© 2026 Talha Khalid</span>
