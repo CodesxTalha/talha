@@ -5,7 +5,8 @@
     --cream: #f1efe6;
     --lime: #cfee6a;
     --ink: #0e1a13;
-    --gray: #77807a;
+    --paper: #edf1e8;
+    --gray: #737d73;
     --pad: clamp(20px, 4.2vw, 80px);
     --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -15,7 +16,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 html::-webkit-scrollbar { display: none; }
 body.home {
-    margin: 0; background: #fff; color: var(--ink);
+    margin: 0; background: var(--paper); color: var(--ink);
     font-family: "Inter Tight", system-ui, sans-serif; font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
@@ -71,7 +72,7 @@ body.home {
 .meta span:first-child { justify-self: start; } .meta span:last-child { justify-self: end; }
 .wordmark { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 0; z-index: 1; }
 .wordmark span {
-    position: absolute; left: 0; bottom: 0; white-space: nowrap; color: #fff;
+    position: absolute; left: 0; bottom: 0; white-space: nowrap; color: var(--paper);
     font-family: "Archivo", sans-serif; font-stretch: 72%; font-weight: 800; font-size: 20vw; line-height: .8; letter-spacing: -.02em; text-transform: uppercase;
     transform: translateY(5%); animation: lift 1.5s var(--ease) .2s both;
 }
