@@ -8,7 +8,7 @@
 .cs-head, .cs-sec, .cs-meta { --g: clamp(28px, 5vw, 88px); --gl: minmax(0, 3fr); --gr: minmax(0, 9fr); }
 .cs-head { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: var(--gl) var(--gr); gap: clamp(28px, 5vw, 88px); align-items: start; }
 .cs-kind { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--gray); }
-.cs-title { margin: 0; font: 500 clamp(64px, 10.5vw, 176px)/.9 "Bricolage Grotesque", sans-serif; font-stretch: 75%; letter-spacing: -.035em; color: var(--ink); }
+.cs-title { margin: 0; font: 500 clamp(56px, 9vw, 150px)/.92 "Inter Tight", system-ui, sans-serif; letter-spacing: -.055em; color: var(--ink); }
 .cs-lede { margin: clamp(20px, 2vw, 32px) 0 0; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.4; color: var(--ink); max-width: 34ch; }
 
 .cs-meta { display: grid; grid-template-columns: var(--gl) var(--gr); gap: clamp(28px, 5vw, 88px); margin: clamp(32px, 4vw, 56px) 0 clamp(28px, 3vw, 44px); padding: 18px 0 0; border-top: 1px solid rgba(14, 26, 19, .16); }
@@ -23,10 +23,10 @@
 
 .cs-sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(28px, 5vw, 88px); padding: clamp(48px, 6vw, 96px) 0 0; margin-top: clamp(48px, 6vw, 96px); border-top: 1px solid rgba(14, 26, 19, .16); }
 .cs-label { font-size: 14px; color: var(--gray); }
-.cs-label b { display: block; margin-top: 6px; font: 500 clamp(22px, 2vw, 30px)/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; color: var(--ink); }
+.cs-label b { display: block; margin-top: 6px; font: 500 clamp(22px, 2vw, 30px)/1.15 "Inter Tight", system-ui, sans-serif; letter-spacing: -.030em; color: var(--ink); }
 .cs-body > p { margin: 0 0 1.1em; max-width: 58ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: #2c3a32; }
 .cs-body > p:last-child { margin-bottom: 0; }
-.cs-body > p.big { max-width: 30ch; font: 500 clamp(26px, 2.8vw, 44px)/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.cs-body > p.big { max-width: 30ch; font: 500 clamp(26px, 2.8vw, 44px)/1.15 "Inter Tight", system-ui, sans-serif; letter-spacing: -.017em; color: var(--ink); }
 
 .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(14, 26, 19, .16); }
 .rows li { display: grid; grid-template-columns: 36px 184px minmax(0, 1fr); gap: 0 16px; padding: 22px 0; border-bottom: 1px solid rgba(14, 26, 19, .16); }
@@ -45,7 +45,7 @@
 .cs-end .links { margin: 0; }
 .cs-next { display: grid; gap: 4px; text-align: right; }
 .cs-next small { font-size: 13px; color: var(--gray); }
-.cs-next span { font: 500 clamp(22px, 2.2vw, 32px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; }
+.cs-next span { font: 500 clamp(22px, 2.2vw, 32px)/1.1 "Inter Tight", system-ui, sans-serif; letter-spacing: -.030em; }
 
 @media (max-width: 900px) {
     .cs-head { grid-template-columns: 1fr; gap: 16px; }
@@ -81,7 +81,7 @@
 .cs-cta { margin-top: clamp(72px, 9vw, 140px); padding: clamp(64px, 8vw, 128px) var(--pad); background: var(--bg); color: var(--cream); }
 .cs-cta-in { width: min(100%, 1040px, 108vh); margin-inline: auto; }
 .cs-cta-k { margin: 0 0 20px; font-size: 14px; color: rgba(241, 239, 230, .6); }
-.cs-cta h2 { margin: 0; max-width: 20ch; font: 500 clamp(32px, 4.4vw, 64px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -.025em; }
+.cs-cta h2 { margin: 0; max-width: 20ch; font: 500 clamp(32px, 4.4vw, 64px)/1.05 "Inter Tight", system-ui, sans-serif; letter-spacing: -.040em; }
 .cs-cta .links { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(28px, 3vw, 44px) 0 0; }
 .home .btn.light { background: var(--cream); color: var(--ink); }
 .home .btn.light:hover { background: #fff; }
@@ -89,7 +89,7 @@
 .home .btn.ghost:hover { border-color: var(--cream); }
 .cs-more { display: flex; flex-direction: column; gap: 6px; margin-top: clamp(56px, 7vw, 104px); padding-top: 24px; border-top: 1px solid rgba(241, 239, 230, .18); }
 .cs-more small { font-size: 13px; color: rgba(241, 239, 230, .6); }
-.cs-more span { display: inline-flex; align-items: center; gap: 12px; font: 500 clamp(22px, 2.4vw, 34px)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.015em; transition: gap .4s var(--ease); }
+.cs-more span { display: inline-flex; align-items: center; gap: 12px; font: 500 clamp(22px, 2.4vw, 34px)/1.1 "Inter Tight", system-ui, sans-serif; letter-spacing: -.030em; transition: gap .4s var(--ease); }
 .cs-more:hover span { gap: 18px; }
 .cs-more svg { width: 18px; height: 18px; display: block; }
 .home .cs-cta a { color: inherit; }

@@ -10,27 +10,25 @@
         var box = wm.parentNode.clientWidth;
         var mobile = matchMedia('(max-width: 760px)').matches;
         var cs = getComputedStyle(wm), ctx = fit.ctx || (fit.ctx = document.createElement('canvas').getContext('2d'));
-        ctx.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
-        ctx.fontStretch = 'condensed';
-        function ink(t) {
-            var m = ctx.measureText(t);
-            return { l: -m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
-        }
-        var m = ink(words[0].textContent + ' ' + words[1].textContent);
-        var size = 100 * box / m.w, shiftX = -m.l * size / 100;
+        // Width comes from the DOM (canvas ignores font-stretch in Safari); vertical metrics from the canvas.
+        wm.style.transform = 'none';
+        wm.style.fontSize = '100px';
+        var w100 = wm.getBoundingClientRect().width;
+        var size = 100 * box / w100, shiftX = 0;
         var stretch = mobile ? 1.35 : 1;      // phones: same one-line name, just taller so it isn't tiny
         wm.style.fontSize = size + 'px';
-        // Sit the baseline exactly on the hero's bottom edge.
-        if (!wm.mk) {
-            wm.mk = document.createElement('i');
-            wm.mk.style.cssText = 'display:inline-block;width:0;height:0';
-            words[1].appendChild(wm.mk);
-        }
-        wm.style.transform = 'none';
-        var gap = wm.getBoundingClientRect().bottom - wm.mk.getBoundingClientRect().bottom;
-        wm.style.transformOrigin = '0 ' + (wm.offsetHeight - gap) + 'px';   // scale about the baseline
-        wm.style.transform = 'translate(' + shiftX + 'px,' + (Math.ceil(gap) + 2) + 'px) scaleY(' + stretch + ')';
-        hero.style.setProperty('--wmh', (wm.offsetHeight - gap) * 0.92 * stretch + 'px');
+        // Sit the baseline exactly on the hero's bottom edge (computed from font metrics, same in every browser).
+        ctx.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
+        var fm = ctx.measureText('Hg');
+        var asc = fm.fontBoundingBoxAscent, desc = fm.fontBoundingBoxDescent;
+        var lh = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || .8;     // unitless ratio
+        if (!isFinite(lh) || lh > 3) lh = .8;
+        var lineH = lh * size;
+        var baseFromTop = (lineH - (asc + desc) * size / 100) / 2 + asc * size / 100;
+        var gap = lineH - baseFromTop;                                          // distance baseline -> line bottom
+        wm.style.transformOrigin = '0 ' + baseFromTop + 'px';                   // scale about the baseline
+        wm.style.transform = 'translate(' + shiftX + 'px,' + Math.ceil(gap + 2) + 'px) scaleY(' + stretch + ')';
+        hero.style.setProperty('--wmh', baseFromTop * 0.92 * stretch + 'px');
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
