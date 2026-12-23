@@ -215,6 +215,10 @@ body.home {
 @keyframes draw { from { transform: scaleY(0); } }
 
 /* ---------- Contact ---------- */
+.copy { display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; padding: 4px 11px; border: 1px solid rgba(241, 239, 230, .28); border-radius: 999px; background: none; color: rgba(241, 239, 230, .75); font: inherit; font-size: 13px; cursor: pointer; transition: color .25s, border-color .25s, background .25s; }
+.copy svg { width: 14px; height: 14px; }
+.copy:hover { color: var(--cream); border-color: var(--cream); }
+.copy.done { color: var(--bg); background: var(--lime); border-color: var(--lime); }
 .contact { padding: clamp(72px, 9vw, 150px) var(--pad); background: var(--bg); color: var(--cream); }
 .ct-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 120px); align-items: end; }
 .ct-k { margin: 0 0 22px; font-size: 14px; color: rgba(241, 239, 230, .6); }

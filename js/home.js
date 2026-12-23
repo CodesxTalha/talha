@@ -145,3 +145,26 @@
         document.querySelectorAll('[data-r]').forEach(function (el) { el.classList.add('in'); });
     }
 })();
+
+// Copy-to-clipboard buttons (contact email).
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.querySelector('span'), t;
+    b.addEventListener('click', function () {
+        var text = b.getAttribute('data-copy');
+        var ok = function () {
+            label.textContent = 'Copied';
+            b.classList.add('done');
+            clearTimeout(t);
+            t = setTimeout(function () { label.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+        };
+        var legacy = function () {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { if (document.execCommand('copy')) ok(); } catch (e) {}
+            ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy);
+        else legacy();
+    });
+});
