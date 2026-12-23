@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Case study: branding and a custom-built website for an Islamabad jewellery store.">
+    <meta name="theme-color" content="#0d2b20">
+    <title>Patiala Jewellers · Case study · Talha Khalid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/case.css">
+</head>
+
+<body class="home">
+
+    <header class="nav solid" id="nav">
+        <a class="brand" href="../">Talha<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+        <a class="cta" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+    </header>
+
+    <main class="cs">
+        <div class="cs-in">
+        <a class="cs-back" href="../#work"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10.5 6h-9M5.2 2.3 1.5 6l3.7 3.7"/></svg>All work</a>
+
+        <header class="cs-head">
+            <p class="cs-kind">Case study<br>Branding and website · 2026</p>
+            <div>
+                <h1 class="cs-title">Patiala Jewellers</h1>
+                <p class="cs-lede">A brand and a custom-built website for an Islamabad jewellery store, with print to match and an admin panel the owner can run alone.</p>
+            </div>
+        </header>
+
+        <dl class="cs-meta">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Stack</dt><dd>Django, HTML, CSS and JavaScript</dd></div>
+            <div><dt>Client</dt><dd>Patiala Jewellers, Islamabad</dd></div>
+        </dl>
+
+        <figure class="shot" style="--ar: 1898 / 1080" data-r>
+            <video src="../media/patiala-demo.webm" poster="../media/patiala-poster.webp" muted loop playsinline preload="metadata"
+                aria-label="Screen recording of the Patiala Jewellers website: the hero, collections, product grid and services sections"></video>
+        </figure>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">01<b>Overview</b></div>
+            <div class="cs-body">
+                <p class="big">A jewellery brand that looks the same on the screen, on the counter and on paper.</p>
+                <p>Patiala Jewellers is a gold and diamond store in Islamabad. It needed a website that shows its full range properly, and a brand that stays consistent wherever customers meet it.</p>
+                <p>I designed and built the whole thing: the branding, a custom website with every product listed, clean images made for the listings, the printed stationery, and an admin panel that lets the owner update the site without a developer.</p>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">02<b>Key features</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>The storefront</h3><p>A home page with a hero film and categories, a collections page filterable by category, metal and search, product pages with a photo gallery and an enquiry form, and a favourites list kept in the browser.</p></li>
+                    <li><span class="n">02</span><h3>Branding and print</h3><p>One identity across the site and print: visiting cards, ledger books and other printed pieces share the same look.</p></li>
+                    <li><span class="n">03</span><h3>Product imagery</h3><p>Every piece has a clean, consistent image made for the listing, so the range is easy to browse and compare.</p></li>
+                    <li><span class="n">04</span><h3>An admin panel</h3><p>A visual hero editor with phone and computer preview, drag-to-order home sections, products, enquiries, and visitor and click tracking.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cs-sec wide" data-r>
+            <div class="cs-label">03<b>Inside the site</b></div>
+            <div class="cs-body">
+                <div class="gal">
+                    <figure><img src="../media/patiala-hero.webp" width="1898" height="1080" alt="The Patiala Jewellers home page with a hero image and the line Where Love Meets Gold" loading="lazy"><figcaption><b>Home page</b>A full-width hero with the brand mark, a clear line and one call to action.</figcaption></figure>
+                    <figure><img src="../media/patiala-products.webp" width="1898" height="1080" alt="The Patiala Jewellers collections page with a grid of product photos" loading="lazy"><figcaption><b>Collections</b>Every piece with a clean, consistent image, easy to browse and compare.</figcaption></figure>
+                    <figure><img src="../media/patiala-print.webp" width="1200" height="837" alt="Patiala Jewellers printed stationery: visiting cards and ledger books" loading="lazy"><figcaption><b>Print</b>Visiting cards, ledger books and other printed pieces carry the same look as the site.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">04<b>Under the hood</b></div>
+            <div class="cs-body">
+                <table class="tbl">
+                    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                    <tbody>
+                        <tr><td>Backend</td><td>Django, with plain HTML, CSS and JavaScript templates and a SQLite database</td></tr>
+                        <tr><td>Admin</td><td>A custom admin panel: hero editor, home page sections, products, enquiries, SEO, visitors and clicks</td></tr>
+                        <tr><td>Media</td><td>Pillow turns every upload into a light WebP and makes small card crops; hero videos are re-encoded</td></tr>
+                        <tr><td>Search</td><td>Sitemap, robots file, one canonical address per page, Open Graph and structured data for products</td></tr>
+                        <tr><td>Delivery</td><td>WhiteNoise for static files, deployed on a Passenger host</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-sec" data-r>
+            <div class="cs-label">05<b>Hard parts</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Run without a developer</h3><p>The owner edits the hero, home sections, products and pages from one panel, with live phone and computer previews and a single Save button.</p></li>
+                    <li><span class="n">02</span><h3>Light media</h3><p>Every upload becomes a small WebP, with a separate card crop, so the site stays fast even with a full catalogue.</p></li>
+                    <li><span class="n">03</span><h3>Found by search</h3><p>Each product gets its own structured data and a single canonical address, while filters and favourites stay out of search results.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        </div>
+    </main>
+
+    <section class="cs-cta">
+        <div class="cs-cta-in">
+            <p class="cs-cta-k">Work with me</p>
+            <h2>Want a brand and website like this?</h2>
+            <p class="links">
+                <a class="btn light" href="mailto:talhalkp@gmail.com">Get in touch <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </p>
+            <a class="cs-more" href="../#work"><small>More work</small><span>Back to all projects <i class="ar r" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 6h9M6.8 2.3 10.5 6 6.8 9.7"/></svg></i></span></a>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <span>© 2026 Talha Khalid</span>
+        <span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span>
+    </footer>
+
+    <div class="scroll" aria-hidden="true"><b></b></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="../js/case.js"></script>
+    <script src="../js/video.js"></script>
+</body>
+
+</html>
