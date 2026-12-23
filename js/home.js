@@ -30,8 +30,11 @@
         wm.style.transform = 'translate(' + shiftX + 'px,' + Math.ceil(gap + 2) + 'px) scaleY(' + stretch + ')';
         hero.style.setProperty('--wmh', baseFromTop * 0.92 * stretch + 'px');
     }
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    // The name is only shown once the real font is in (it is preloaded), so it is never measured or drawn in a fallback.
+    function ready() { fit(); document.documentElement.classList.add('fit-ready'); }
+    if (document.fonts && document.fonts.load) {
+        Promise.race([document.fonts.load('800 100px "Bricolage Grotesque"', 'Talha Khalid'), new Promise(function (r) { setTimeout(r, 2500); })]).then(ready, ready);
+    } else ready();
     addEventListener('resize', fit);
 
     // Lenis smooth scroll.

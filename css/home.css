@@ -1,3 +1,4 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-latin.woff2") format("woff2"); font-weight: 600 800; font-stretch: 75% 100%; font-style: normal; font-display: block; }
 /* Home — forest-green hero with vertical grid, white page below. */
 :root {
     --bg: #0d2b20;
@@ -99,8 +100,10 @@ body.home {
     font-size: 14px; color: rgba(241, 239, 230, .5); animation: fade 1.2s var(--ease) .5s both;
     translate: 0 calc(var(--py, 0px) * .3); opacity: var(--pf, 1); will-change: translate, opacity;
 }
+.fit-ready .wordmark #wm { visibility: visible; }
 .wordmark { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; height: 0; z-index: 1; }
 .wordmark #wm {
+    visibility: hidden;
     position: absolute; left: 0; bottom: 0; white-space: nowrap; color: var(--paper);
     font-family: "Bricolage Grotesque", sans-serif; font-stretch: 75%; font-weight: 800; font-size: 20vw; line-height: .8; letter-spacing: 0;
     translate: 0 calc(var(--py, 0px) * .2); will-change: translate; animation: lift 1.5s var(--ease) .2s both;
