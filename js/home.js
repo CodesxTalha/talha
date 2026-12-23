@@ -9,7 +9,15 @@
         wm.style.fontSize = '100px';
         var w = wm.getBoundingClientRect().width;
         if (w) wm.style.fontSize = (99 * box / w) + 'px';
-        hero.style.setProperty('--wmh', wm.offsetHeight * 0.95 + 'px');
+        // Sit the baseline exactly on the hero's bottom edge.
+        if (!wm.mk) {
+            wm.mk = document.createElement('i');
+            wm.mk.style.cssText = 'display:inline-block;width:0;height:0';
+            wm.appendChild(wm.mk);
+        }
+        var gap = wm.getBoundingClientRect().bottom - wm.mk.getBoundingClientRect().bottom;
+        wm.style.transform = 'translateY(' + gap + 'px)';
+        hero.style.setProperty('--wmh', (wm.offsetHeight - gap) * 0.92 + 'px');
     }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
