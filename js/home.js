@@ -16,7 +16,7 @@
             wm.appendChild(wm.mk);
         }
         var gap = wm.getBoundingClientRect().bottom - wm.mk.getBoundingClientRect().bottom;
-        wm.style.transform = 'translateY(' + gap + 'px)';
+        wm.style.transform = 'translateY(' + (Math.ceil(gap) + 2) + 'px)';
         hero.style.setProperty('--wmh', (wm.offsetHeight - gap) * 0.92 + 'px');
     }
     fit();
