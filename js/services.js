@@ -37,7 +37,7 @@
             var a = Math.min(1, Math.abs(off) * 2);
             c.style.setProperty('--rot', (off * 7).toFixed(2) + 'deg');
             c.style.setProperty('--sc', (1 - a * 0.07).toFixed(3));
-            c.style.setProperty('--ty', (a * a * 34).toFixed(1) + 'px');          // centre card rides highest
+            c.style.setProperty('--ty', ((i % 2 ? 1 : -1) * a * 80 + a * a * 24).toFixed(1) + 'px');          // centre card rides highest
             c.style.setProperty('--op', (1 - a * 0.14).toFixed(3));
             c.style.setProperty('--px', (-off * b.width * 0.2).toFixed(1) + 'px'); // art drifts slower than the card
             c.style.setProperty('--tx', (off * b.width * 0.12).toFixed(1) + 'px');  // text drifts the other way
