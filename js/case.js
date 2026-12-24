@@ -41,14 +41,3 @@
         bar.addEventListener('pointercancel', stop);
     }
 })();
-
-// Phone menu.
-(function () {
-    var nav = document.querySelector('.nav');
-    var btn = nav && nav.querySelector('.menu');
-    if (!btn) return;
-    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-    btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
-    nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-})();

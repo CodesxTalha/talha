@@ -169,14 +169,3 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
         else legacy();
     });
 });
-
-// Phone menu: the links open as a panel under the bar.
-(function () {
-    var nav = document.getElementById('nav') || document.querySelector('.nav');
-    var btn = nav && nav.querySelector('.menu');
-    if (!btn) return;
-    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-    btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
-    nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-})();
