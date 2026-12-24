@@ -148,8 +148,11 @@ body.home {
 .svc-stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .svc-track { display: flex; gap: clamp(16px, 2vw, 32px); margin: 0; padding: 0 var(--pad); list-style: none; width: max-content; will-change: transform; }
 .svc { position: relative; flex: none; width: clamp(260px, 25vw, 400px); aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--bg); color: var(--cream);
-    transform: rotate(var(--rot, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 80%; }
-.svc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 80%; opacity: var(--op, 1); }
+.svc img { position: absolute; top: 0; bottom: 0; left: -14%; width: 128%; height: 100%; max-width: none; object-fit: cover; transform: translate3d(var(--px, 0px), 0, 0) skewX(var(--sk, 0deg)) scale(var(--zm, 1)); transition: scale .8s var(--ease); will-change: transform; }
+.svc:hover img { scale: 1.05; }
+.svc-t { transform: translate3d(var(--tx, 0px), 0, 0); }
+.svc-t p, .svc-t .svc-k { opacity: var(--tv, 1); transform: translateY(calc((1 - var(--tv, 1)) * 14px)); }
 .svc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 28, 20, 0) 45%, rgba(8, 28, 20, .82) 100%); }
 .svc-t { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(18px, 1.8vw, 28px); }
 .svc-n { font: 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--lime); }
@@ -270,7 +273,9 @@ body.home {
     .svc-stick { position: static; height: auto; overflow: visible; }
     .svc-track { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; transform: none !important; }
     .svc-track::-webkit-scrollbar { display: none; }
-    .svc { width: 72vw; scroll-snap-align: center; transform: none !important; }
+    .svc { width: 72vw; scroll-snap-align: center; transform: none !important; opacity: 1 !important; }
+    .svc img { left: 0; width: 100%; transform: none !important; }
+    .svc-t, .svc-t p, .svc-t .svc-k { transform: none !important; opacity: 1 !important; }
     .svc-prog { display: none; }
 }
 @media (max-width: 760px) {
