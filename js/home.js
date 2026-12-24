@@ -180,3 +180,12 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
+
+// Local time in Islamabad, next to the city name in the hero.
+(function () {
+    var el = document.getElementById('clock');
+    if (!el || !window.Intl) return;
+    var f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Karachi' });
+    function tick() { el.textContent = '· ' + f.format(new Date()); }
+    tick(); setInterval(tick, 20000);
+})();
