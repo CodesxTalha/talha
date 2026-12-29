@@ -8,13 +8,14 @@
 <g clip-path="url(#c)">
 <rect width="64" height="64" fill="url(#g)"/>
 <ellipse cx="35" cy="50" rx="31" ry="27" fill="#000" opacity=".22"/>
-<path d="M13 40 14.500 13q.8-5 5-2.500L34 21q7-1.500 13 .5L60 11q4-2.500 4.500 2.500L66 40q3 6 3 14v14H9V54q0-8 4-14Z" fill="url(#f)"/>
-<path d="M14 37 15.300 13.500q.7-4.200 4.200-2.200L33 21" fill="none" stroke="#a9c750" stroke-width="1.300" stroke-linecap="round" opacity=".75"/>
-<path d="M17.500 30 18.500 17q.4-2 2-1L29 22.500q-7 2-11.500 7.500ZM61.500 29 61 17q-.4-2-2-1l-8 6.500q6 1.500 10.500 6.500Z" fill="#f58aad"/>
-<ellipse cx="26.500" cy="39" rx="10.500" ry="11.500" fill="url(#e)"/><ellipse cx="52" cy="38.500" rx="8.800" ry="11" fill="url(#e)"/>
-<ellipse cx="25.500" cy="39.500" rx="6" ry="8.600" fill="#121116"/><ellipse cx="50.800" cy="39" rx="5" ry="8.200" fill="#121116"/>
-<circle cx="22.800" cy="35" r="3" fill="#fff"/><circle cx="48.600" cy="34.500" r="2.600" fill="#fff"/><circle cx="28.500" cy="44.500" r="1.400" fill="#fff" opacity=".8"/><circle cx="53" cy="43.500" r="1.200" fill="#fff" opacity=".8"/>
-<path d="M36.500 50.500h6q1.600.3.6 1.600l-2.600 2.700q-1 .8-2 0l-2.600-2.700q-1-1.300.6-1.600Z" fill="#f58aad"/>
-<path d="M14 60q24 9 52-1v8q-27 8-52 0Z" fill="#e6483a"/><circle cx="39" cy="64" r="3.600" fill="#ffd24a"/>
+<path d="M10 46Q9 36 14 29L13 7q.3-3.500 3.500-2L30 19q8-2.500 16 0L59.500 5q3.200-1.500 3.500 2L62 29q6 7 6 17 0 12-10 17H19Q10 57 10 46Z" fill="url(#f)"/>
+<path d="M17 24 16.300 10.500 26 20.500q-5 .8-9 3.500ZM59 24l.7-13.500L50 20.500q5 .8 9 3.500Z" fill="#f58aad"/>
+<path d="M17.500 39q8-10.500 17-.5-8 8.500-17 .5ZM44 38.500q9-10 17 .5-9 8-17-.5Z" fill="url(#e)"/>
+<ellipse cx="27" cy="38.600" rx="2.500" ry="4.900" fill="#121116"/><ellipse cx="51.500" cy="38.600" rx="2.500" ry="4.900" fill="#121116"/>
+<circle cx="25.600" cy="36.400" r="1.300" fill="#fff"/><circle cx="50.100" cy="36.400" r="1.300" fill="#fff"/>
+<path d="M36.700 46.500h4.800q1.200.2.500 1.200l-2 2.100q-.9.700-1.800 0l-2-2.100q-.700-1 .5-1.200Z" fill="#f58aad"/>
+<path d="M39 50v2.500q-2.500 3.500-6 1.200M39 52.500q2.500 3.500 6 1.200" fill="none" stroke="#f4f1e6" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 47.500 7 43.500M29 51 8 53.500M49 47.500 66 43.500M49 51l17 2.500" stroke="#f4f1e6" stroke-width="1.200" stroke-linecap="round" opacity=".85"/>
+<path d="M16 60q23 9 46 0l1 6q-24 9-48 0Z" fill="#e6483a"/><circle cx="39" cy="64" r="3.200" fill="#ffd24a"/>
 </g>
 </svg>
