@@ -60,10 +60,11 @@ body{cursor:var(--cur,auto)}
 .copy{position:relative;z-index:1;width:fit-content;max-width:100%;padding:clamp(4px,2vh,22px) var(--gut) 0;pointer-events:none}
 .copy h1{font-weight:800;font-size:clamp(36px,min(10.4vw,2.9vw + 26px,10vh),74px);line-height:1.02;letter-spacing:-.022em;max-width:9em;color:var(--grass)}
 .copy p{margin-top:clamp(12px,2.2vh,22px);max-width:25em;font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:var(--moss);text-wrap:pretty}
-.go{position:relative;z-index:6;display:flex;align-items:center;gap:22px;width:fit-content;padding:clamp(14px,2.4vh,24px) var(--gut) 0}
+.go{position:relative;z-index:6;display:flex;align-items:center;gap:16px;width:fit-content;padding:clamp(14px,2.4vh,24px) var(--gut) 0}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
 .btn:hover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}
 .btn:active{transform:translate(-4px,5px);box-shadow:0 0 0 var(--shade)}
+.btn.soft{background:rgba(255,254,246,.66);color:var(--ink)}.btn.soft:hover{background:var(--paper)}
 .txt{padding:0;border:0;background:none;text-decoration:underline;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(52,80,15,.45)}
 .txt:hover{text-decoration-color:currentColor}
 /* a sheet of paper on the lawn: everything that is about work lives here */
@@ -141,10 +142,10 @@ body{cursor:var(--cur,auto)}
     <nav aria-label="Main"><a href="#do">What I do</a><a href="#work">Work</a><a href="https://codesxtalha.github.io/Talha_Khalid_Resume.pdf" target="_blank" rel="noopener">Résumé</a></nav>
   </header>
   <div class="copy">
-    <h1>Out touching grass</h1>
-    <p>A bit of code, a bit of coffee, and a cat who keeps sitting on my keyboard. I’m Talha, and most of my websites start on a day like this.</p>
+    <h1>Coffee and fresh air</h1>
+    <p>I’m Talha. I design and build websites and apps.</p>
   </div>
-  <div class="go"><a class="btn" href="#contact">Say hi</a><a class="txt" href="#work">See my work</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
+  <div class="go"><a class="btn" href="#contact">Say hi</a><a class="btn soft" href="#work">See my work</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
   <canvas id="gl" role="img" aria-label="A lawn seen from above. Talha lies on a picnic blanket with his laptop and a coffee while Nori, a black cat, and Mochi, a white duck, play with a football, a ball of yarn, a cardboard box, a tree stump and a skateboard."></canvas>
   <canvas id="shade" aria-hidden="true"></canvas>
   <div id="words" aria-hidden="true"></div>
