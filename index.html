@@ -434,13 +434,15 @@ const ring=(x,z,r=6,g=46,l=1.1)=>{if(rings.length<24)rings.push({x,z,r:r*S,g:g*S
 /* ───────── sound: recordings (CC0, from BigSoundBank and OpenGameArt) in one small file, fetched only if someone turns it on ───────── */
 const CLIP={                                                   // [where it starts, how long, how loud, whose voice]
   quack:[21.25,.4,.4,'duck'],quack2:[21.9,.82,.4,'duck'],mutter:[22.97,.55,.35,'duck'],mutter2:[23.77,.4,.35,'duck'],excited:[24.42,1.5,.4,'duck'],
-  // every cat call is one of two clean meows, a long one and a little one, at its own pitch (the last number)
-  meow:[26.17,1.45,.6,'cat'],call:[26.17,1.45,.6,'cat',.93],little:[27.87,.528,.7,'cat'],mew:[27.87,.528,.7,'cat'],trill:[27.87,.528,.6,'cat',1.22],chirp:[27.87,.528,.55,'cat',1.33],ask:[27.87,.528,.6,'cat',.87],purr:[28.648,3.6,.7,'purr'],hello:[27.87,.528,.38,'touch',1.06]},   // hello: what a click on him gets, soft
+  // Nori's own voices: kitten mews, soft mews, fuller meows and two long ones
+  k1:[26.17,0.47,0.4,'cat'],k2:[26.89,0.33,0.4,'cat'],k3:[27.47,0.63,0.4,'cat'],s1:[28.35,0.894,0.45,'cat'],s2:[29.494,0.46,0.5,'cat'],m1:[30.204,0.65,0.6,'cat'],m2:[31.104,0.59,0.6,'cat'],l1:[31.944,1.34,0.55,'cat'],l2:[33.534,1.08,0.55,'cat'],purr:[34.864,3.6,.7,'purr']},
+  VOICES={hello:['k1','s1','s2','k3'],meow:['l1','m1'],call:['l2','l1'],mew:['m2','s2','k2'],trill:['k2','k1'],chirp:['k3','k2'],ask:['m1','s1']},used={},   // several for each moment, never the same one twice running
   HUSH={duck:.5,cat:1,purr:2,touch:.3},WORDS={'meow':'meow','!':'mew','?':'ask','boo':'chirp'},heard={},SND={on:false};   // HUSH: quiet after each voice; WORDS: what a speech word sounds like
 const live=()=>SND.on&&SND.buf&&SND.ctx.state==='running';
 function snd(name,odds=1){                                     // one voice per animal, never on top of itself
-  if(!live()||Math.random()>odds)return;const[at,len,vol,who,rate=1]=CLIP[name],t=SND.ctx.currentTime;if(t<(heard[who]||0))return;heard[who]=t+len+HUSH[who];
-  const n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();n.buffer=SND.buf;n.playbackRate.value=rate*(.97+Math.random()*.06);g.gain.value=vol;n.connect(g).connect(SND.ctx.destination);n.start(0,at,len)}
+  if(!live()||Math.random()>odds)return;const touch=name==='hello';if(touch)name=VOICES.hello[(used.n=(used.n??-1)+1)%VOICES.hello.length];else if(VOICES[name]){const l=VOICES[name].filter(v=>v!==used.cat);name=l[Math.floor(Math.random()*l.length)]}
+  const[at,len,vol,own,rate=1]=CLIP[name],who=touch?'touch':own,t=SND.ctx.currentTime;if(t<(heard[who]||0))return;heard[who]=t+len+HUSH[who];if(own==='cat')used.cat=name;
+  const n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();n.buffer=SND.buf;n.playbackRate.value=rate*(.97+Math.random()*.06);g.gain.value=touch?vol*.75:vol;n.connect(g).connect(SND.ctx.destination);n.start(0,at,len)}
 /* wings, feet, water and the ball are made on the spot: a breath of filtered noise, or one low knock */
 function rustle(type,from,to,len,vol){if(!live())return;const c=SND.ctx,t=c.currentTime,g=c.createGain(),f=c.createBiquadFilter(),n=c.createBufferSource();
   if(!SND.noise){SND.noise=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=SND.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -1426,7 +1428,7 @@ setTimeout(()=>{if(!playing||mine)return;let n=0;try{n=+localStorage['ball-tip']
 const sb=$('#snd'),sndNap=()=>{if(SND.ctx)SND.ctx[SND.on&&visible&&!document.hidden?'resume':'suspend']()};
 const sndSet=async on=>{SND.on=on;sb.setAttribute('aria-pressed',on);try{localStorage['lawn-sound']=on?1:''}catch{}
   if(on&&!SND.ctx){SND.ctx=new(window.AudioContext||window.webkitAudioContext)();SND.ctx.resume();
-    try{const b=await SND.ctx.decodeAudioData(await(await fetch('media/lawn-sounds.mp3?4')).arrayBuffer()),n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();SND.buf=b;n.buffer=b;n.loop=true;n.loopStart=.5;n.loopEnd=20.5;   // air and birds, round and round
+    try{const b=await SND.ctx.decodeAudioData(await(await fetch('media/lawn-sounds.mp3?5')).arrayBuffer()),n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();SND.buf=b;n.buffer=b;n.loop=true;n.loopStart=.5;n.loopEnd=20.5;   // air and birds, round and round
       g.gain.setValueAtTime(0,SND.ctx.currentTime);g.gain.linearRampToValueAtTime(.7,SND.ctx.currentTime+3);n.connect(g).connect(SND.ctx.destination);n.start(0,.5)}catch{SND.ctx.close();SND.ctx=null;SND.on=false;sb.setAttribute('aria-pressed',false);return}}
   sndNap()};
 sb.addEventListener('click',()=>sndSet(!SND.on));document.addEventListener('visibilitychange',sndNap);
