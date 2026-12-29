@@ -873,7 +873,7 @@ const idle=(s=2.2)=>ptr.still>s||fine&&!mine,nope={};              // nobody is 
 const mind=cat.mind={energy:.85,play:.75,love:.35,hunger:.3,thirst:.25,itch:.2,curious:.6,social:.5,focus:.5,fun:1,over:0,bored:0,frus:0,why:''},seen={};
 const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z),angTo=(a,b)=>atan2(b.z-a.z,b.x-a.x),duckFree=()=>duck.water<.4&&['graze','follow','preen','bob','march','flutter'].includes(duck.state)&&!duck.in&&!duck.air;
 const WANT={
-  chase:m=>ball.gone?0:(.15+.85*m.play)*m.focus*(.5+.5*m.energy)*1.2*(now<(cat.wet||0)&&pondD(ball.x,ball.z)<1.04?.15:1)*(now<m.over?.12:1),   // not going in after it twice
+  chase:m=>ball.gone?0:(.15+.85*m.play)*m.focus*(.5+.5*m.energy)*.8*(now<(cat.wet||0)&&pondD(ball.x,ball.z)<1.04?.15:1)*(now<m.over?.12:1),   // not going in after it twice
   ambush:m=>ball.gone||m.focus<.3?0:.45*m.play*m.focus+.4*min(1,m.frus),
   sulk:m=>m.frus>1?.95:0,
   beg:m=>bowl.level<=0&&m.hunger>.72?m.hunger*.95:0,
@@ -892,7 +892,7 @@ const WANT={
   butterfly:m=>hypot(bf.x-cat.x,bf.z-cat.z)<420*S?.2+.6*m.curious:.1,
   gift:m=>fl.grow>=1?.16+.3*m.love:0,
   watchDuck:m=>duck.water>.5?.2+.35*m.curious:0,
-  soccer:m=>ball.gone||!idle(5)||pondD(ball.x,ball.z)<1.05?0:(.24+.5*m.play)*(now<m.over?.2:1),
+  soccer:m=>ball.gone||!idle(5)||pondD(ball.x,ball.z)<1.05?0:now<m.over?0:.12+.3*m.play,
   skate:m=>board.cool>now||board.goal||cat.y>4?0:.26+.42*m.play*m.energy+.12*m.curious,
   heave:m=>(box.cool||0)>now||cat.y>4||drag?0:.2+.34*m.play+.12*m.curious,
   stump:m=>duck.up===stump?0:.22+.5*m.itch+.2*m.curious,
@@ -907,7 +907,7 @@ const FREE=new Set(['sit','off','heave','groom','stretch','race','greet','tag','
 const go=(s,d={})=>{if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>go(onWords(cat)?'off':decide());
 function feel(dt){
   const m=mind,s=cat.state,sp=hypot(cat.vx,cat.vz)/S,rest=['nap','perch'].includes(s)&&cat.t>2||cat.d.sleep,b=ball,up=(k,v)=>m[k]=clamp(m[k]+v*dt,0,1);
-  up('energy',rest?.042:s==='sit'||s==='sulk'?.01:-.006-.017*min(1.3,sp/300));if(['chase','kick','hug','snatch'].includes(s)){m.fun-=dt/15;if(m.fun<0){m.fun=1;m.over=now+rand(16,30)}}else m.fun=min(1,m.fun+dt/40);if(ptr.shake>.9)m.over=0;   // shake it at him and he's back
+  up('energy',rest?.042:s==='sit'||s==='sulk'?.01:-.006-.017*min(1.3,sp/300));if(['chase','kick','hug','snatch','soccer'].includes(s)){m.fun-=dt/9;if(m.fun<0){m.fun=1;m.over=now+rand(35,60)}}else m.fun=min(1,m.fun+dt/40);if(ptr.shake>.9)m.over=0;   // shake it at him and he's back
   up('play',rest?.02:.011);up('love',rest||s==='pet'?-.05:.0085);up('hunger',.0062);up('thirst',.0055);up('itch',.0085);up('curious',.012);up('social',s==='greet'||s==='nap'?-.08:.009);
   if(b.gone||b.caught&&m.fun>.1){m.focus*=exp(-dt*(b.gone?1.2:0));m.bored*=exp(-dt*.1);return}
   const mv=min(1,b.speed/(380*S)),close=exp(-dist(cat,b)/(420*S)),pull=mv*.95+ptr.shake*.5+close*.22;m.focus=clamp(m.focus+(pull*1.7*(1-m.focus)*(1-m.bored*.7)-(mv<.05?.17:.035)*m.focus-m.bored*.06)*dt,0,1);
@@ -921,6 +921,7 @@ const RUN=430,TROT=190,WALK=84;
 function boot(tx,tz,pw=1){const b=ball,dx=tx-b.x,dz=tz-b.z,d=hypot(dx,dz)||1,t=clamp(d/(760*S),.42,.95)/pw,v=d/(t*1.75);b.held=false;b.caught=false;b.grace=.8;b.vx=dx/d*v;b.vz=dz/d*v;b.vh=t*760*S*.74;b.h+=1;b.on=null;b.loose=now+.3;b.sq=.8;ptr.tug=0;puff('grass',[b.x,b.h,b.z],6,{s:90,up:120,vx:dx/d*70*S,vz:dz/d*70*S})}
 const open=(x,z)=>x>46*S&&x<W-46*S&&z>ZT+24*S&&z<ZB-22*S&&OBS.every(o=>sdf(o,x,z)>28*S);
 const aim=(e,w=2)=>{                                            // somewhere far, but never back through whoever is hitting it
+  if(ball.x<90*S||ball.x>W-90*S||ball.z>ZB-70*S)return[W*rand(.35,.65),lerp(ZT,ZB,rand(.35,.65))];   // out of the corner
   let b=null,m=-1e9;for(let i=0;i<30;i++){const a=e.yaw+rand(-w,w),r=rand(220,950)*S,x=ball.x+cos(a)*r,z=ball.z+sin(a)*r;if(!open(x,z))continue;const s=r/S*.5+(ball.x<W*.5===x>W*.5?260:0)-abs(wrap(a-e.yaw))*70+rand(140);if(s>m){m=s;b=[x,z]}}return b||[clamp(ball.x+cos(e.yaw)*160*S,40*S,W-40*S),clamp(ball.z+sin(e.yaw)*160*S,ZT,ZB)]};
 const short=(o,k)=>{const a=angTo(ball,o);return[o.x-cos(a)*k*S,o.z-sin(a)*k*S]};
 const farSide=()=>{for(let i=0;i<30;i++){const x=(ball.x<W*.5?rand(.55,.95):rand(.05,.45))*W,z=rand(ZT,ZB);if(open(x,z))return[x,z]}return[W*.5,ZB-60*S]};
@@ -1036,7 +1037,7 @@ const A={
     if(travel(p.x,p.z,WALK*1.05,12)&&++d.i>2||t>24){mind.social=max(0,mind.social-.4);dgo('bob');Math.random()<.5?go('greet'):mind.energy<.6?go('nap'):next()}},
   off(t){                                                      // not on the text: he finds a free bit of lawn first
     const d=cat.d;if(!d.p){const x=clamp(cat.x,60*S,W-60*S),z=HY/K+58*S,r=HX+58*S;d.p=r<W-60*S&&r-cat.x<z-cat.z?[r,max(cat.z,ZT+10*S)]:[x,z]}T.tA=1.2;lookAt(d.p[0],20*S,d.p[1]);if(travel(...d.p,TROT*.8,14)||t>5)go(decide())},
-  soccer(){mind.focus=max(mind.focus,.72);mind.over=0;go('chase')},
+  soccer(){mind.focus=max(mind.focus,.72);go('chase')},
   tease(t){                                                    // somebody is dragging the yarn past his nose
     const d=cat.d,y=yarn,q=dist(cat,y),a=angTo(cat,y);lookAt(y.x,y.h+y.r,y.z);T.pup=1;T.tA=.6;if(!y.held){if(t<.4)return;y.cool=0;return q<90*S?go('yarnHug'):go('yarn')}if(t>16)return next();
     if(d.p){const k=(t-d.p)/.36;stop();cat.fy=a;pose('rear',{pup:1,cy:48});paw(d.i,lerp(26,46,smooth(.2,.6,k)),lerp(44,8,smooth(.2,.7,k)),d.i?3:-3,1);if(k>1){d.p=0;d.i=1-d.i;d.n=(d.n||0)+1}return}
