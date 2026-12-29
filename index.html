@@ -297,8 +297,8 @@ const FS=`#version 300 es
 precision highp float;in vec3 r,rn,w,wp;out vec4 o;uniform vec4 page,cam,rug,shc;uniform vec3 sun,H,C0,CA;uniform vec4 eye,lid,mo,occ[7];uniform float kind,soft,floorY;uniform sampler2D tex;
 float aa(float d){return 1.-smoothstep(-soft,soft,d);}
 float arc(vec2 e,float c,float hw,float th){return max(abs(e.y-c*e.x*e.x)-th,abs(e.x)-hw);}
-float drop(vec2 p,vec2 a,vec2 b,float ra,float rb){p-=a;b-=a;float h=dot(b,b),d=ra-rb;vec2 q=vec2(abs(dot(p,vec2(b.y,-b.x))),dot(p,b))/h,c=vec2(sqrt(h-d*d),d);float k=c.x*q.y-c.y*q.x,n=dot(q,q);
- if(k<0.)return sqrt(h*n)-ra;if(k>c.x)return sqrt(h*(n+1.-2.*q.y))-rb;return dot(c,q)-ra;}
+float poly(vec2 p,vec2 v[13]){float d=1e9,s=1.;for(int i=0,j=12;i<13;j=i,i++){vec2 e=v[j]-v[i],w=p-v[i],b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.);d=min(d,dot(b,b));
+ bvec3 c=bvec3(p.y>=v[i].y,p.y<v[j].y,e.x*w.y>e.y*w.x);if(all(c)||all(not(c)))s=-s;}return s*sqrt(d);}
 float dim(){float k=0.;for(int i=0;i<7;i++){vec4 q=occ[i];if(q.w<=0.)continue;vec3 d=q.xyz-wp;float t=dot(d,sun);if(t<q.w*.3)continue;k=max(k,1.-smoothstep(q.w*.84,q.w,sqrt(max(dot(d,d)-t*t,0.))));}return k;}
 vec3 food(vec2 p){vec2 i=floor(p),f=fract(p);float m=9.,id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y));float h=fract(sin(dot(i+g,vec2(12.9,78.2)))*43758.5);vec2 q=g+vec2(.25+.5*h,.25+.5*fract(h*57.3))-f;float d=dot(q,q);if(d<m){m=d;id=h;}}return mix(mix(vec3(.80,.54,.30),vec3(.69,.43,.23),step(.5,id)),vec3(.47,.28,.14),smoothstep(.17,.30,m));}
 vec3 ballCol(vec3 n){vec3 a=abs(n);float P=max(max(a.y*.5257+a.z*.8507,a.x*.5257+a.y*.8507),a.z*.5257+a.x*.8507)/2.3274;
@@ -307,16 +307,11 @@ vec3 ballCol(vec3 n){vec3 a=abs(n);float P=max(max(a.y*.5257+a.z*.8507,a.x*.5257
  vec3 c=mix(vec3(.99,.99,.97),vec3(.62,.66,.62),(1.-smoothstep(.006,.013,m-q))*.9);return mix(c,vec3(.13,.14,.16),smoothstep(-.004,.004,P-m));}
 void main(){
  if(wp.y<floorY)discard;
- if(kind>6.5&&kind<7.5){vec2 e=r.xy;                      // butterfly: long forewing, round hindwing, slim body, two antennae
-  float fw=drop(e,vec2(.08,-.8),vec2(.36,.3),.1,.46),hw=drop(e,vec2(-.08,-.8),vec2(-.46,-.26),.1,.4);
-  float body=min(drop(e,vec2(-.52,-.86),vec2(.26,-.86),.07,.13),length(e-vec2(.42,-.86))-.14);
-  vec2 q=e-vec2(.48,-.8),t=vec2(.44,.38);float ant=min(length(q-t*clamp(dot(q,t)/dot(t,t),0.,1.))-.03,length(q-t)-.08);
-  float w=min(fw,hw),ink=min(body,ant);if(min(w,ink)>0.)discard;
-  if(page.z<.5){vec3 g=fw<=hw?mix(vec3(.55,.50,.90),vec3(.77,.74,1.),smoothstep(-.6,.3,e.y)):vec3(.69,.64,.96);
-   if(w>-.075)g=vec3(.38,.33,.70);
-   if(fw<=hw&&min(length(e-vec2(.54,.46))-.085,length(e-vec2(.27,.58))-.062)<0.)g=vec3(1.,.96,.86);
-   if(fw>hw&&length(e-vec2(-.54,-.3))<.1)g=vec3(1.,.96,.86);
-   o=vec4(ink<0.?vec3(.20,.17,.28):g,1.);return;}}
+ if(kind>6.5&&kind<7.5){vec2 e=r.xy,p=vec2(171.+(e.y+.86)*31.,164.-e.x*28.5);   // butterfly: the outline, traced from a plain silhouette
+  float fw=poly(p,vec2[13](vec2(172.0,169.0),vec2(172.0,162.0),vec2(175.0,153.0),vec2(181.0,144.0),vec2(188.0,138.0),vec2(196.0,135.6),vec2(204.0,136.2),vec2(209.5,139.0),vec2(209.0,147.0),vec2(204.5,157.0),vec2(198.0,165.0),vec2(191.0,170.0),vec2(182.0,170.5))),hw=poly(p,vec2[13](vec2(172.0,170.0),vec2(178.0,169.0),vec2(184.0,168.6),vec2(191.0,170.0),vec2(194.0,172.5),vec2(195.5,177.0),vec2(194.5,183.0),vec2(192.0,187.0),vec2(188.5,190.5),vec2(184.0,192.6),vec2(179.0,192.6),vec2(174.0,189.0),vec2(172.0,182.0)));
+  if(min(fw,hw)>.5)discard;
+  if(page.z<.5){vec3 g=fw<=.5?mix(vec3(.56,.51,.91),vec3(.75,.72,1.),smoothstep(172.,205.,p.x)):vec3(.60,.55,.92);
+   o=vec4(g,1.);return;}}
  if(kind>7.5&&kind<8.5){vec2 e=r.xy;vec2 h=e-vec2(0.,.42);float a=atan(h.y,h.x),L=length(h),pet=L-(.36+.14*cos(a*8.)),stem=max(abs(e.x-.1*sin(e.y*2.))-.045,max(e.y-.2,-.98-e.y));if(min(pet,stem)>0.)discard;if(page.z<.5){o=vec4(L<.17?vec3(1.,.8,.25):pet<0.?vec3(1.):vec3(.35,.55,.18),1.);return;}}
  if(page.z>.5){if(shc.a>0.){o=shc;return;}vec2 g=wp.xz+wp.y*cam.zw-rug.xy,b=vec2(g.x*rug.z+g.y*rug.w,g.y*rug.z-g.x*rug.w);o=b.x>-108.&&b.x<142.&&abs(b.y)<62.?vec4(.13,.23,.47,1.)*.36:vec4(.215,.35,.07,1.)*.40;return;}
  vec3 N=normalize(w),V=vec3(0.,cam.x,cam.y),q=r-H,c=vec3(1.);float df=dot(N,sun),v=max(dot(N,V),0.),edge=pow(1.-v,3.);
@@ -1314,7 +1309,7 @@ function draw(){
   list.push({m:sackM.lay(sackAxes(sack,bowl.x,bowl.z,S),sack.open),k:12,occ:occ(...cs,bs,...ds)},
     {m:padM.set([pad.x,0,pad.z],[S,0,0],[0,S,0],[0,0,S]),k:13,occ:occ(...cs,bs,...ds)},{m:domeM.set([pad.x,(3.4-pad.down*3.1)*S,pad.z],[S,0,0],[0,S,0],[0,0,S]),k:14,C0:[.93,.30,.21],occ:occ(...cs,bs,...ds)});
   if(bowl.level>.02)list.push({m:moundM.set([bowl.x,5.5*S,bowl.z],[13*S,0,0],[0,(1+bowl.level*5)*S,0],[0,0,13*S]),k:6,noShadow:true});
-  {const b=bf,s=S*9,c=cos(b.yaw),n=sin(b.yaw);for(const[m,k]of[[wingR,1],[wingL,-1]]){const a=.42+b.flap*.7,f=[c*s*.9,s*.12,n*s*.9],o=[-n*k*cos(a)*s,sin(a)*s,c*k*cos(a)*s];list.push({m:m.set(add([b.x,b.y,b.z],o,.86),f,o,[0,1,0]),k:7})}}
+  {const b=bf,s=S*9,c=cos(b.yaw),n=sin(b.yaw);for(const[m,k]of[[wingR,1],[wingL,-1]]){const a=.08+b.flap*.46,f=[c*s*.9,s*.12,n*s*.9],o=[-n*k*cos(a)*s,sin(a)*s,c*k*cos(a)*s];list.push({m:m.set(add([b.x,b.y,b.z],o,.86),f,o,[0,1,0]),k:7})}}
   if(fl.grow>.02||fl.held){const s=13*S*(fl.held||fl.give>0?1:smooth(0,1,fl.grow)),y=fl.y+s*(fl.held?.6:.95);list.push({m:daisyM.set([fl.x,y,fl.z],[s*.8,0,0],Yv.map(n=>n*s),[0,K,CU]),k:8})}
   const parts=bits.filter(p=>!(p.wait>0)).map(p=>{const k=p.t/p.life,q=[p.x,p.y,p.z],s=pr(q),r=({kib:2.6,steam:4.6+k*5,drop:1.9,grass:3.8,crumb:2.3,heart:6,z:4.4}[p.kind])*S*p.r*(p.kind==='heart'?min(1,p.t*7)*(.8+k*.25):p.kind==='z'?.7+k*.7:1);return[...s,p.z*CU+p.y*K+(p.kind==='heart'||p.kind==='z'?60:4),r,p.a,KIND[p.kind],p.kind==='grass'&&p.r>1?[.5,.64,.18]:HUES[p.kind],p.kind==='steam'?.24*sin(min(1,k)*PI):k>.6?max(0,(1-k)/.4):1]});
   for(let i=0;i<yarn.str.length-1;i++){const a=yarn.str[i],b=yarn.str[i+1];for(let j=0;j<3;j++){const t=j/3,q=[lerp(a.x,b.x,t),lerp(a.h,b.h,t)+.8*S,lerp(a.z,b.z,t)],s=pr(q);parts.push([...s,q[2]*CU+q[1]*K+.5,1.5*S,0,0,[.91,.47,.56],1])}}
