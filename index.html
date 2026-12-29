@@ -1242,13 +1242,17 @@ function drawShade(){
 /* ───────── the lawn, painted once ───────── */
 const pondPath=(g,k,dx=0,dy=0)=>{g.beginPath();for(let i=0;i<=72;i++){const a=i/72*TAU,r=pondR(a)*k;g.lineTo(pond.x+cos(a)*pond.rx*r+dx,(pond.z+sin(a)*pond.rz*r)*K+dy)}g.closePath()};
 let BD=1;
+// a small tile of fine blades, drawn once: the lawn's texture costs nothing per frame
+const GRAIN=(()=>{const c=document.createElement('canvas'),g=c.getContext('2d'),N=256;c.width=c.height=N;let n=7;const r=()=>(n=(n*16807)%2147483647)/2147483647;g.lineCap='round';
+  for(let i=0;i<1100;i++){const x=r()*N,y=r()*N,h=2.5+r()*4,l=(r()-.5)*3;g.strokeStyle=i%2?'rgba(70,105,15,.2)':'rgba(236,250,160,.24)';g.lineWidth=.8+r()*.7;for(const dx of[-N,0,N])for(const dy of[-N,0,N]){g.beginPath();g.moveTo(x+dx,y+dy);g.lineTo(x+dx+l,y+dy-h);g.stroke()}}return c})();
+document.body.style.backgroundImage=`url(${GRAIN.toDataURL()})`;
 function garden(g,k){                                          // a few small things that grow or lie about, always close to something solid, so nobody walks through them
   const oval=(x,y,a,b,c,t=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,t,0,TAU);g.fill()};
   const stone=(a,q,w,c)=>{const p=pondR(a)*q,x=pond.x+cos(a)*pond.rx*p,y=(pond.z+sin(a)*pond.rz*p)*K;oval(x-2.4*k,y+2.6*k,w*k,w*.66*k,'rgba(56,90,18,.4)');oval(x,y,w*k,w*.66*k,'#aab29b');oval(x+.6*k,y-1.7*k,w*.86*k,w*.5*k,c)};stone(.5,1.085,11,'#c9cfba');stone(.72,1.1,7.5,'#d5d9c8');stone(.32,1.1,6,'#bfc6b0');stone(3.5,1.1,8,'#c9cfba');
   const shroom=(dx,dz,s)=>{const x=stump.x+dx*S,y=(stump.z+dz*S)*K,h=9*s*S,w=6.4*s*S;oval(x-4*s*S,y+2.4*s*S,w*.95,w*.55,'rgba(56,90,18,.42)');g.strokeStyle='#fff6e2';g.lineWidth=4.2*s*S;g.beginPath();g.moveTo(x,y);g.lineTo(x+.4*S,y-h);g.stroke();oval(x+.4*S,y-h,w,w*.72,'#e6483a');oval(x+.4*S,y-h-w*.16,w*.9,w*.52,'#f0614f');for(const[a,b,c]of[[-.4,-.1,.17],[.3,-.3,.2],[.12,.22,.15],[.66,.06,.12]])oval(x+.4*S+a*w,y-h+b*w,c*w,c*w*.76,'#fff6e2')};shroom(-29,13,1);shroom(-36,20,.66);shroom(27,17,.74);
 }
 function paintBack(){
-  const g=B,k=SG*.8,r=seeded(9);g.setTransform(BD,0,0,BD,0,0);g.fillStyle='#a9c750';g.fillRect(0,0,W,H);g.lineCap='round';
+  const g=B,k=SG*.8,r=seeded(9);g.setTransform(BD,0,0,BD,0,0);g.fillStyle='#a9c750';g.fillRect(0,0,W,H);g.fillStyle=g.createPattern(GRAIN,'repeat');g.fillRect(0,0,W,H);g.lineCap='round';
   for(const[u,v]of[[.34,.4],[.52,.18],[.63,.72],[.44,.66],[.72,.88],[.9,.92],[.05,.43],[.36,.9]]){const x=u*W,y=v*H,h=8*k;if(x<HX+14&&y<HY+14||upright()&&y<H*.4)continue;g.strokeStyle='#94b641';g.lineWidth=1.8*k;g.beginPath();for(const o of[-1,0,1]){g.moveTo(x+o*1.8*k,y);g.quadraticCurveTo(x+o*2.6*k,y-h*.6,x+o*4.4*k,y-h*(o?.8:1.15))}g.stroke()}
   for(const[u,v]of upright()?[[.5,.475],[.47,.955],[.07,.67]]:[[.655,.76],[.625,.2],[.93,.8]])for(let i=0;i<5;i++){const x=u*W+(r()-.5)*70*k,y=v*H+(r()-.5)*36*k;g.fillStyle='rgba(70,100,20,.25)';g.beginPath();g.arc(x-1.4*k,y+1.6*k,2.2*k,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.2*k,0,TAU);g.fill();g.fillStyle='#f7b52c';g.beginPath();g.arc(x,y,.9*k,0,TAU);g.fill()}
   pondPath(g,1.07,0,1*k);g.fillStyle='#93b340';g.fill();pondPath(g,1.03);g.fillStyle='#d9cf9c';g.fill();pondPath(g,1);g.fillStyle='#52acba';g.fill();g.save();g.clip();pondPath(g,1,-7*k,8*k);g.fillStyle='#66bfca';g.fill();g.restore();
