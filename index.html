@@ -898,13 +898,19 @@ const WANT={
   stump:m=>duck.up===stump?0:.22+.5*m.itch+.2*m.curious,
   sit:()=>.12,
 };
+/* games tire him; and the two things a visitor should see (a cuddle on Talha, the push at the cup) are booked, not left to luck */
+const PLAY=new Set(['chase','kick','hug','snatch','soccer','ambush','pounce','wiggle','skate','yarn','yarnHug','box','heave','race','tag','butterfly','stump','tease','keys']);
+const shows={n:0,in:1+floor(Math.random()*2)};let games=0,longAt=1+floor(Math.random()*3);
+const booked=k=>{if((shows.n%2?'cup':'perch')===k){shows.n++;shows.in=shows.n<2?1+floor(rand(2)):5+floor(rand(4))}};   // it counts once it has really happened
 function decide(){
+  if(shows.in<=0){const k=shows.n%2?'cup':'perch';if(k==='perch'||mug.cool<0&&!mug.by){seen[k]=now;mind.why='booked '+k;return k}}
+  shows.in--;
   const c=Object.keys(WANT).map(k=>[k,(nope[k]>now?0:1)*WANT[k](mind)*(k==='chase'?1:1-.8*exp(-(now-(seen[k]??-99))/26))*rand(.85,1.15)]).sort((a,b)=>b[1]-a[1]).slice(0,3),w=c.map(q=>q[1]**3);let r=rand(w[0]+w[1]+w[2]),i=0;while(i<2&&(r-=w[i])>0)i++;
   seen[c[i][0]]=now;mind.why=c.map(q=>q[0]+' '+q[1].toFixed(2)).join(' · ');return c[i][0];
 }
-const HOLD={off:.3,heave:.9,cup:.85,skate:.95,stump:.66,tease:.9,beg:.8,yarn:.72,yarnHug:.8,box:.72,stroll:.6,butterfly:.5,gift:.7,race:.6,dip:1.4,shore:1.4,nap:.8,perch:.62,keys:.6,sulk:1.2,groom:.45,yum:.6,shadow:.7,tag:.6,fleeDuck:2,lost:.2,sit:.15,greet:.55,drink:.7,watchDuck:.35};   // how much it takes to pull him away
-const FREE=new Set(['sit','off','heave','groom','stretch','race','greet','tag','wiggle','nap','perch','keys','lost','shore','dip','daze','shadow','nibbled','boop','pet','beg','drink','butterfly','gift','yarn','yarnHug','cup','tiptoe','box','stroll','watchDuck','sulk','ambush','fleeDuck','chase','skate','stump','tease']);
-const go=(s,d={})=>{if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>go(onWords(cat)?'off':decide());
+const HOLD={off:.3,heave:.9,cup:.85,skate:.95,stump:.66,tease:.9,beg:.8,yarn:.72,yarnHug:.8,box:.72,stroll:.6,butterfly:.5,gift:.7,race:.6,dip:1.4,shore:1.4,nap:.8,perch:1.2,rest:1.6,keys:.6,sulk:1.2,groom:.45,yum:.6,shadow:.7,tag:.6,fleeDuck:2,lost:.2,sit:.15,greet:.55,drink:.7,watchDuck:.35};   // how much it takes to pull him away
+const FREE=new Set(['rest','sit','off','heave','groom','stretch','race','greet','tag','wiggle','nap','perch','keys','lost','shore','dip','daze','shadow','nibbled','boop','pet','beg','drink','butterfly','gift','yarn','yarnHug','cup','tiptoe','box','stroll','watchDuck','sulk','ambush','fleeDuck','chase','skate','stump','tease']);
+const go=(s,d={})=>{if(PLAY.has(s))cat.tired=true;if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>{if(onWords(cat))return go('off');if(!cat.tired)return go(decide());cat.tired=false;const long=++games>=longAt;if(long){games=0;longAt=1+floor(Math.random()*3)}go('rest',{long,T:long?rand(14,22):rand(4,7)})};
 function feel(dt){
   const m=mind,s=cat.state,sp=hypot(cat.vx,cat.vz)/S,rest=['nap','perch'].includes(s)&&cat.t>2||cat.d.sleep,b=ball,up=(k,v)=>m[k]=clamp(m[k]+v*dt,0,1);
   up('energy',rest?.042:s==='sit'||s==='sulk'?.01:-.006-.017*min(1.3,sp/300));if(['chase','kick','hug','snatch','soccer'].includes(s)){m.fun-=dt/9;if(m.fun<0){m.fun=1;m.over=now+rand(35,60)}}else m.fun=min(1,m.fun+dt/40);if(ptr.shake>.9)m.over=0;   // shake it at him and he's back
@@ -991,7 +997,7 @@ const A={
     if(k<1.3){cat.fy=d.y+k*2.6;pose('crouch',{tL:.2,tA:.1});return}asleep(d,k-1.3);if(k>2.4)d.sleep=1;if(k>2&&!d.s&&duckFree()&&cat.y<4){d.s=1;dgo('snuggle')}if(k>3&&k%1.8<.02)puff('z',headUp(16,8),1,{s:4,up:30,life:2.4,w:1,r:1.3});if(k>13&&mind.energy>.86||k>26){if(duck.state==='snuggle')dgo('bob');go('stretch')}},
   /* ─ the guy ─ */
   perch(t){                                                    // up on his back for a knead and a loaf
-    const d=cat.d;if(!d.up){const[x,z]=gSpot(32,0);lookAt(...guy.head);T.tA=1.4;T.tC=.08;travel(x,z,WALK*2,8);if(cat.y>8*SG&&!cat.air&&!cat.hop){d.up=1;cat.t=0}else if(t>12)next();return}
+    const d=cat.d;if(!d.up){const[x,z]=gSpot(32,0);lookAt(...guy.head);T.tA=1.4;T.tC=.08;travel(x,z,WALK*2,8);if(cat.y>8*SG&&!cat.air&&!cat.hop){d.up=1;cat.t=0;booked('perch')}else if(t>12)next();return}
     const[x,z]=gSpot(34,3);cat.back=true;cat.wx=(x-cat.x)*3;cat.wz=(z-cat.z)*3;toward(1.15);cat.quick=.16;if(d.look&&t<3){pose('loaf',{pup:.9,hy:18});lookAt(...duck.head);return}
     if(t<4.5){pose('stand',{py:28,cy:26,hy:17,smile:t>.7?1:0});const k=t*6.2;paw(0,24,max(0,sin(k))*8,8,1);paw(1,24,max(0,-sin(k))*8,-8,1);lookMe();T.nod=sin(k)*.05;if(t>1.2&&t%1.4<.02)hearts(1);if(t%.5<.02)guy.jv+=.5}
     else{pose('loaf',{lid:t>7?0:1});lookMe();cat.swish=.4;if(mind.love<.12||t>16)next()}},
@@ -1007,7 +1013,7 @@ const A={
     const d=cat.d,U=mug.home[0],W0=mug.home[1];cat.gentle=true;const[mu,mw]=gLocal(mug.x,mug.z);if(mug.by)return next();
     if(!d.on){if(!d.s)d.s=hypot(mu-U,mw-W0)>8?1:-1;lookAt(mug.x,8*SG,mug.z);T.tA=1.1;T.pup=.85;T.earB=-.05;const far=!inQuiet(cat.x,cat.z,8);if(travel(...gSpot(mu+31,mw+d.s*-6),far?WALK*1.2:46,7)){d.on=1;cat.t=0;d.n=0}else if(t>16)next();return}   // d.s: +1 brings it home, −1 moves it aside
     cat.back=true;const[x,z]=gSpot(mu+31,mw+d.s*-6);if(d.n===0||d.k>1.5){cat.wx=(x-cat.x)*3;cat.wz=(z-cat.z)*3}else stop();toward(guy.yaw+PI);pose('sit',{pup:.8,cy:34,hx:11});cat.swish=.5;d.k=(d.k||0)+cat.dt;
-    if(d.n===0){d.k<.9?lookAt(mug.x,8*SG,mug.z):lookAt(...guy.head);if(d.k>1.8){d.n=1;d.k=0}return}
+    if(d.n===0){d.k<.9?lookAt(mug.x,8*SG,mug.z):lookAt(...guy.head);if(d.k>1.8){d.n=1;d.k=0;booked('cup')}return}
     if(d.n<=3){const k=d.k,a=smooth(0,.45,k),b=smooth(.55,1.35,k),c=smooth(1.4,1.75,k),q=gDir(0,0,1),reach=gLocal(cat.x,cat.z);lookAt(mug.x,8*SG,mug.z);T.hroll=sin(k*2)*.08;
       if(!d.p)d.p=[mu,mw];const w=d.p[1]-d.s*(11.5-9*b),f=gAt(d.p[0]-1.5,7,w),L=[(f[0]-cat.x)/S,f[1]/S,(f[2]-cat.z)/S],cy=cos(cat.yaw),sy=sin(cat.yaw);paw(0,(L[0]*cy+L[2]*sy)/cat.kx,lerp(8,L[1]/cat.ky,a),(-L[0]*sy+L[2]*cy)/cat.kz,a*(1-c));
       if(k>1.9){d.p=null;d.k=0;d.n++;if(d.n===3&&d.s<0){mood('look');say('guy',pick(['Nori...','hey','I saw that']),1.1)}}else if(k>1.5)lookAt(...guy.head);return}
@@ -1071,6 +1077,7 @@ const A={
     const d=cat.d,P=[[-126,-78],[-126,78],[150,78],[150,-78]];if(d.i===undefined){let m=1e9;P.forEach((p,i)=>{const q=gSpot(...p),k=hypot(q[0]-cat.x,q[1]-cat.z);if(k<m){m=k;d.i=i}});d.dir=Math.random()<.5?1:3;d.n=0;if(duckFree())dgo('race')}const q=gSpot(...P[d.i]);T.pup=1;T.earB=.2;T.tA=1.1;lookAt(q[0],20*S,q[1]);if(goTo(cat,clamp(q[0],50*S,W-50*S),clamp(q[1],ZT+20*S,ZB-20*S),RUN*1.1,46)){d.i=(d.i+d.dir)%4;d.n++}if(d.n>6||t>9){mind.play=max(0,mind.play-.25);next()}},
   daze(t){stop();lookMe();pose(cat.y>4?'loaf':'sit',{pup:.05,earB:.3,hroll:sin(t*7)*.3*(1-t/3),hx:9+cos(t*7)*4});cat.stars=1;if(t>1.8)next()},
   groom(t){stop();toward(cos(cat.fy)>=0?.95:PI-.95);if(cat.y>4){cat.fy=1.15}pose('sit',{lid:.05});lookMe();const w=t%2.2<1.2;if(w){paw(0,27,40+sin(t*13)*2.5,4,smooth(0,.25,t));T.nod=-.42+sin(t*13)*.1;T.tongue=.9;T.hy=18}else{const k=(t%2.2-1.2)*6;paw(0,25+sin(k)*3,54+cos(k)*8,11,1);T.nod=-.36;T.hroll=.22;T.earB=.25}mind.itch=max(0,mind.itch-.004);if(t>3&&mind.itch<=0||t>6)next()},
+  rest(t){stop();const d=cat.d;if(d.long){pose('loaf',{lid:t>3&&t<d.T-1.5?1:0});cat.swish=.25;if(t<3)lookMe()}else{pose('sit',{pup:.6});cat.swish=.5;t%4<2?lookMe():lookAt(...duck.head)}if(t>d.T)next()},   // a breather; every few games a proper lie down
   sit(t){stop();pose(cat.y>4?'loaf':'sit',{pup:.6});if(cat.d.look&&t<2.4)lookAt(...duck.head);else if(t<1.4)lookMe();else if(!ball.gone)lookBall();else lookAt(...duck.head);if(!cat.d.look)toward(cat.d.f??=cos(cat.yaw)>0?.95:PI-.95);if(t>2.8)next()},
   stretch(t){stop();lookMe();if(t<1.4){pose('bow',{cy:14,hy:12,lid:.06,mouth:smooth(.25,.6,t)*.95*(1-smooth(1.05,1.3,t)),earB:.35});cat.swish=0}if(t>1.8)next()},
   shadow(t){if(!plane.on||t>6)return next();const z=plane.y/K,d=hypot(plane.x-cat.x,z-cat.z);lookAt(plane.x,0,z);T.pup=1;if(d>340*S&&!cat.d.r){stop();cat.fy=atan2(z-cat.z,plane.x-cat.x);pose('crouch',{cy:26,hy:17,pup:1});return}cat.d.r=1;if(plane.x<20||plane.x>W-20)return go('sit');travel(plane.x-cos(plane.a)*70*S,z,RUN,20)},
