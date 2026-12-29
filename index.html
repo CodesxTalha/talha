@@ -1601,9 +1601,9 @@ const SCENES={
   /* and the day is over */
   nap:()=>({cat:nori(),duck:mochi(),z:[],shade:ink([0,0,0],.24),len:1e9,
     lay(c){c.s=c.w>480?2.1:1.6;c.ax=c.w*.5;c.ay=c.h*.62},
-    step(c,h){const s=c.s,e=this.cat.e,q=this.duck.e;e.x=c.ax+24*s;e.z=c.ay/K-4*s;e.yaw=.06;e.cs=1;q.x=c.ax-34*s;q.z=c.ay/K-8*s;q.yaw=.2;const awake=c.hover&&c.w>0;this.wk=lerp(this.wk||0,awake?1:0,min(1,h*2));acts(this.cat,h,'curl',{lid:this.wk>.6?.55:0,hroll:-.1*(1-this.wk)},{hy:PI/2+.42-this.wk*.3,hp:.36+this.wk*.25,sw:.1});this.cat.e.breath-=h*.9;waddles(this.duck,h,{sit:1,nx:1,ny:31,lid:0,hp:-.25},{tuck:1});
+    step(c,h){const s=c.s,e=this.cat.e,q=this.duck.e;e.x=c.ax+24*s;e.z=c.ay/K-4*s;e.yaw=.06;e.cs=1;q.x=c.ax-34*s;q.z=c.ay/K-8*s;q.yaw=.2;const awake=c.hover&&c.w>0;this.wk=lerp(this.wk||0,awake?1:0,min(1,h*2));acts(this.cat,h,'curl',{lid:this.wk>.6?.55:0,hroll:-.1*(1-this.wk)},{hy:PI/2+.42-this.wk*.3,hp:.36+this.wk*.25,sw:.1});this.cat.e.breath-=h*.9;waddles(this.duck,h,{sit:1,nx:19,ny:41,lid:0,hp:-.28},{hy:q.yaw+.85});   // head low and in view, eyes shut
       if((this.zt=(this.zt||0)-h)<0){this.zt=1.7;this.z.push({t:0,x:e.head[0]+12*s,y:e.head[1]+16*s,z:e.head[2],a:rand(-.2,.2)})}for(const z of this.z){z.t+=h;z.y+=22*s*h*.8;z.x+=sin(z.t*2.4)*9*s*h}this.z=this.z.filter(z=>z.t<2.8)},
-    list(c){const s=S,r=9.5*s;return[catItem(this.cat),duckItem(this.duck),{m:yarnM.set([c.ax-92*s,r,c.ay/K-20*s],[r*.8,0,r*.6],[0,r,0],[-r*.6,0,r*.8]),k:9,sc:r}]},
+    list(c){const s=S,r=9.5*s;return[catItem(this.cat),duckItem(this.duck),{m:orbM.set([c.ax-92*s,r,c.ay/K-20*s],[r*.8,0,r*.6],[r*.36,r*.8,-r*.48],[-r*.48,r*.6,r*.64]),k:3,sc:r}]},
     parts(){return this.z.map(z=>speck([z.x,z.y,z.z],(3.6+z.t*1.6)*S,z.a,4,[.16,.30,.08],min(1,z.t*3)*(1-smooth(1.8,2.8,z.t)),60))},under(){},over(){}}),
 };
 const stages=[];
