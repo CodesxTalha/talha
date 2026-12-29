@@ -71,6 +71,7 @@ body{cursor:var(--cur,auto)}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
 .btn:hover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}
 .btn:active{transform:translate(-4px,5px);box-shadow:0 0 0 var(--shade)}
+@media(min-width:720px) and (pointer:fine){.hero .go{position:static}#hi{position:absolute;z-index:6;right:max(13px,4.4vw);bottom:9%}}   /* on its own at the right, where Nori can get hold of it */
 .btn.soft{background:rgba(255,254,246,.66);color:var(--ink)}.btn.soft:hover{background:var(--paper)}
 .txt{padding:0;border:0;background:none;text-decoration:underline;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(52,80,15,.45)}
 .txt:hover{text-decoration-color:currentColor}
@@ -155,7 +156,7 @@ body{cursor:var(--cur,auto)}
     <h1>Maybe out touching grass</h1>
     <p>I’m Talha, a curious developer. I like figuring out how things work, then building websites and apps that feel good to use.</p>
   </div>
-  <div class="go"><a class="btn" href="#contact">Say hi</a><a class="btn soft" href="#work">See my work</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
+  <div class="go"><a class="btn" id="hi" href="#contact">Say hi</a><a class="btn soft" href="#work">See my work</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
   <canvas id="gl" role="img" aria-label="A lawn seen from above. Talha lies on a picnic blanket with his laptop and a coffee while Nori, a black cat, and Mochi, a white duck, play with a football, a ball of yarn, a cardboard box, a tree stump and a skateboard."></canvas>
   <canvas id="shade" aria-hidden="true"></canvas>
   <div id="words" aria-hidden="true"></div>
@@ -962,7 +963,7 @@ function decide(){
 }
 const HOLD={off:.3,heave:.9,cup:.85,skate:.95,stump:.66,tease:.9,beg:.8,yarn:.72,yarnHug:.8,box:.72,stroll:.6,butterfly:.5,gift:.7,race:.6,dip:1.4,shore:1.4,nap:.8,perch:1.2,rest:1.6,keys:.6,sulk:1.2,groom:.45,yum:.6,shadow:.7,tag:.6,fleeDuck:2,lost:.2,sit:.15,greet:.55,drink:.7,watchDuck:.35};   // how much it takes to pull him away
 const FREE=new Set(['rest','sit','off','heave','groom','stretch','race','greet','tag','wiggle','nap','perch','keys','lost','shore','dip','daze','shadow','nibbled','boop','pet','beg','drink','butterfly','gift','yarn','yarnHug','cup','tiptoe','box','stroll','watchDuck','sulk','ambush','fleeDuck','chase','skate','stump','tease']);
-const HEARD={greet:['trill'],gift:['trill'],tag:['trill',.8],chase:['trill',.85],wiggle:['chirp',.5],pounce:['mew',.6],beg:['call'],sniff:['meow'],sulk:['ask'],lost:['ask'],butterfly:['chirp'],shadow:['chirp'],watchDuck:['ask',.6],
+const HEARD={greet:['trill'],gift:['trill'],tag:['trill',.8],chase:['trill',.85],bring:['trill'],wiggle:['chirp',.5],pounce:['mew',.6],beg:['call'],sniff:['meow'],sulk:['ask'],lost:['ask'],butterfly:['chirp'],shadow:['chirp'],watchDuck:['ask',.6],
   keys:['purr'],yarnHug:['purr',.7],box:['trill',.7],stretch:['mew',.7],nibbled:['mew'],boop:['trill'],daze:['mew'],fleeDuck:['call'],yum:['trill']},
   DHEARD={flee:['excited'],charge:['excited',.7],fetch:['quack',.8],nudge:['quack',.5],ballrun:['quack',.6],booped:['quack'],press:['quack2',.7],ride:['quack2',.7],podium:['quack2'],peekbox:['mutter'],yarn:['mutter',.6],parade:['quack2',.6]};
 const go=(s,d={})=>{if(s!==cat.state&&HEARD[s])snd(...HEARD[s]);if(PLAY.has(s))cat.tired=true;if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>{if(onWords(cat))return go('off');if(!cat.tired)return go(decide());cat.tired=false;const long=++games>=longAt;if(long){games=0;longAt=1+floor(Math.random()*3)}go('rest',{long,T:long?rand(14,22):rand(4,7)})};
@@ -1151,8 +1152,32 @@ const A={
   lost(t){const d=cat.d;stop();const p=cat.y>4?'loaf':'sit';if(t<1.1){cat.fy=atan2(d.z-cat.z,d.x-cat.x);lookAt(d.x,10*S,d.z);T.hy=25;T.cy=42;T.pup=1;T.earB=-.1;T.tA=1.3;if(!d.q){d.q=1;say('cat','!',.8)}}
     else if(t<1.9){pose(p,{hy:22,pup:.8,hroll:.2});lookAt(cat.x-400,cat.head[1],cat.z);if(d.q<2){d.q=2;say('cat','?',1.5)}}else if(t<2.6){pose(p,{hy:22,pup:.8,hroll:-.2});lookAt(cat.x+400,cat.head[1],cat.z-60)}else if(t<3.7){pose(p,{hroll:.22,mouth:t>2.8&&t<3.2?.6:0});toward(PI/2);lookMe();if(t>2.8&&d.q<3){d.q=3;say('cat','meow',.9)}}else next()},
   perk(t){lookBall();T.pup=1;T.earB=-.15;T.hy=23;T.cy=42;stop();cat.fy=angTo(cat,ball);if(!cat.d.s){cat.d.s=1;say('cat','!',.6);if(cat.y<2&&cat.d.hop){cat.vy=(cat.d.hop===2?300:170)*S;cat.air=true;cat.vx=cat.vz=0}}if(cat.d.hop===2)pose(cat.air?'tuck':'crouch',{puff:1,pup:1,earB:.5,my:8});if(t>(cat.d.hop===2?.6:.26))go('chase')},
+  bring(t){                                                    // "click this one": he takes the Say hi button to your cursor
+    const d=cat.d,[bx,by]=hiAt();
+    if(!d.got){lookAt(bx,8*S,by/K);if(travel(bx+(ptr.x<bx?-1:1)*(hiEl.offsetWidth/2+22*S),(by+14*S)/K,TROT,9)){d.got=t;d.side=rand(-1,1)<0?-1:1;d.miss=[rand(-18,18),rand(-10,14)];snd('meow')}else if(t>10)next();return}
+    const k=t-d.got;if(k>13)return next();
+    const tx=clamp(ptr.x+d.side*96*S+d.miss[0],50*S,W-50*S),ty=clamp(ptr.y+44*S+d.miss[1],90,H-30);let gx=tx,gz=clamp(ty/K,ZT+8*S,ZB-8*S);if(!lawn(gx,gz))gx=max(gx,HX+70*S);
+    const far=hypot(gx-cat.x,(gz-cat.z)*K);if(d.there&&far>190*S)d.there=0;
+    if(!d.there){T.pup=1;T.tA=1.4;if(hi.over){stop();lookMe();pose('sit');return}if(travel(gx,gz,150,14)||far<22*S){d.there=t;snd('meow')}return}
+    stop();cat.fy=angTo(cat,{x:ptr.x,z:ptr.y/K});lookMe();pose('sit',{pup:1,smile:k%3>2.2?1:0,hroll:sin(t*2.4)*.14});if((t-d.there)%2.6>2.2)paw(0,40,20,6,1);if(k%4<cat.dt)snd('ask',.7)},
   pet(t){stop();toward(PI/2);lookMe();pose(cat.y>4?'loaf':'sit',{smile:1,hroll:sin(t*2.6)*.18});T.hy+=sin(t*3)*1.2;if(floor(t*2.2)>(cat.d.n||0)){cat.d.n=floor(t*2.2);hearts(1)}if(t>1.9)next()},
 };
+/* the Say hi button can be towed: hi.x, hi.y are how far it is from its own place */
+const hiEl=$('#hi'),hi={x:0,y:0,tilt:0,over:false,wait:rand(16,28),idle:0};
+const hiAt=()=>[hiEl.offsetLeft+hiEl.offsetWidth/2+hi.x,hiEl.offsetTop+hiEl.offsetHeight/2+hi.y];
+hiEl.addEventListener('pointerenter',()=>hi.over=true);hiEl.addEventListener('pointerleave',()=>hi.over=false);
+hiEl.addEventListener('click',()=>{hi.over=false;hi.x=hi.y=hi.tilt=0;hiEl.style.translate=hiEl.style.rotate='';hi.wait=rand(90,150);if(cat.state==='bring'){hearts(3);go('stretch')}});
+function hiStep(dt){
+  const on=cat.state==='bring',px=hi.x;
+  if(!on&&(hi.wait-=dt)<=0){hi.wait=4;                        // now and then, when he has nothing on and you are up here
+    if(fine&&ptr.seen&&!mine&&!hi.x&&scrollY<H*.25&&FREE.has(cat.state)&&!['pet','beg','drink','sniff','nap','perch'].includes(cat.state)&&!cat.up&&!cat.in&&!cat.air&&!cat.hop&&getComputedStyle(hiEl).position==='absolute'){hi.wait=rand(55,110);go('bring')}}
+  if(on&&cat.d.got&&!hi.over){const d=cat.d,[bx,by]=hiAt();let wx,wy;
+    if(d.there){wx=ptr.x+d.side*(hiEl.offsetWidth/2+14)+d.miss[0];wy=ptr.y+34+d.miss[1]}       // set down just under your hand, never on it
+    else{const c=cos(cat.yaw),n=sin(cat.yaw),L=hiEl.offsetWidth/2*abs(c)+30*S+(n>0?34*S*n:0);wx=cat.x-c*L;wy=cat.z*K-n*K*L-14*S}   // dragged along behind him
+    const f=1-exp(-dt*(d.there?3.5:6));hi.x+=(clamp(wx,70,W-70)-bx)*f;hi.y+=(clamp(wy,96,H-34)-by)*f;hi.idle=0}
+  else if(!on&&(hi.x||hi.y)&&!hi.over&&(hi.idle+=dt)>3.5){const f=exp(-dt*3);hi.x*=f;hi.y*=f;if(abs(hi.x)+abs(hi.y)<1)hi.x=hi.y=0}
+  hi.tilt+=(clamp((hi.x-px)/max(dt,.001)*.045,-9,9)-hi.tilt)*min(1,dt*8);
+  hiEl.style.translate=hi.x||hi.y?hi.x.toFixed(1)+'px '+hi.y.toFixed(1)+'px':'';hiEl.style.rotate=abs(hi.tilt)>.2?hi.tilt.toFixed(1)+'deg':''}
 function think(dt){
   const e=cat,s=e.state;e.gentle=false;e.t+=dt;e.dt=dt;e.cool-=dt;Object.assign(T,BASE);e.feet.forEach((f,i)=>{f.ov=0;f.t=[...POSE.stand.f[i]]});e.swish=.8;e.stars=0;e.back=e.loose=e.fyLock=false;e.fix=null;e.quick=.13;feel(dt);
   e.ease=['keys','gift','greet','toBowl','beg','perch'].includes(s)?46:16;
@@ -1378,7 +1403,7 @@ function draw(){
 function step(dt){
   ptr.still+=dt;if(fine&&mine&&ball.held&&!ptr.ui&&hintT<7&&(hintT+=dt)>=7)hint('drop','middle click to let go of the ball');const held=ball.held||ball.gone||ball.caught;if(held)ballStep(dt);const n=max(1,Math.ceil(dt/.0084)),h=dt/n;
   for(let i=0;i<n;i++){now+=h;if(!held)ballStep(h);if(!i){think(dt);thinkD(dt)}catBody(h);duckBody(h)}sndTick(dt);
-  if(drag?.o===box)dragStep(dt);knock();boardStep(dt);if(now-kept>2.5)keep();guyStep(dt);bfStep(dt,bf);bfStep(dt,bf2);flStep(dt);shadeStep(dt);rest(dt);yarnStep(dt);cupStep(dt);collide();
+  if(drag?.o===box)dragStep(dt);knock();boardStep(dt);if(now-kept>2.5)keep();guyStep(dt);bfStep(dt,bf);bfStep(dt,bf2);flStep(dt);shadeStep(dt);rest(dt);hiStep(dt);yarnStep(dt);cupStep(dt);collide();
 }
 const thrift={sum:0,n:0,gap:1,wait:0,i:0};let peep=1;
 let raf=0,prev=0,playing=false,visible=true,cost=0,odd=0;
@@ -1517,7 +1542,7 @@ class Stage{
     S=s0;SG=g0}
 }
 size();makeCat();makeDuck();makeGuy();drawScreen();for(const c of document.querySelectorAll('[data-stage]'))stages.push(new Stage(c));if(gl)startGL();plant();fit.observe(hero);guy.F=norm(gDir(.9,-.43,0));for(let i=0;i<50;i++){go('sit');dgo('bob');step(1/60)}plane.t=9;words.forEach(w=>w.t=0);draw();drawShade();dgo('graze');go('sit');run(!mq.matches);document.fonts?.ready.then(()=>{size();plant();for(const c of stages)c.size();if(!raf){draw();drawShade()}});
-window.lawn={stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball,ptr,bowl,pond,plane,bf,bf2,fl,bits,mind,yarn,box,mug,jar,pad,stump,board,sack,roll,rideTo,boxGoal,roomy,moveBox,keep,get drag(){return drag},hopDown,duckDown,clear,side,reach,layRoads,letGo,takeBack,over,nope,get mine(){return mine},quiet,inQuiet,way,sdf,get OBS(){return OBS},hopOut,onWords,V,T,DV,A,D,go,dgo,feed,step,draw,drawShade,run,gSpot,gLocal,gAt,terrain,pondD,pace,catSkin,duckSkin,guySkin,get S(){return S},get SG(){return SG},K,cost:()=>cost};   // open the console and try lawn.mind.why
+window.lawn={hi,hiEl,stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball,ptr,bowl,pond,plane,bf,bf2,fl,bits,mind,yarn,box,mug,jar,pad,stump,board,sack,roll,rideTo,boxGoal,roomy,moveBox,keep,get drag(){return drag},hopDown,duckDown,clear,side,reach,layRoads,letGo,takeBack,over,nope,get mine(){return mine},quiet,inQuiet,way,sdf,get OBS(){return OBS},hopOut,onWords,V,T,DV,A,D,go,dgo,feed,step,draw,drawShade,run,gSpot,gLocal,gAt,terrain,pondD,pace,catSkin,duckSkin,guySkin,get S(){return S},get SG(){return SG},K,cost:()=>cost};   // open the console and try lawn.mind.why
 }
 </script>
 </body>
