@@ -39,7 +39,7 @@ body{cursor:var(--cur,auto)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hero #water{inset:auto}
 #gl{z-index:3}
-#shade{z-index:4;opacity:.22}
+#shade{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));z-index:4;opacity:.22}
 #words{position:absolute;inset:0;z-index:5;pointer-events:none}
 #words span{position:absolute;left:0;top:0;font-weight:700;font-size:20px;line-height:1;white-space:nowrap;opacity:0;will-change:transform,opacity}
 #grip,#grip2{position:absolute;left:-39px;top:-39px;width:78px;height:78px;z-index:5;border-radius:50%;touch-action:none;display:none}
@@ -1421,7 +1421,7 @@ for(const end of[false,true]){                                // the two seams b
   if(end){g.translate(0,H);g.scale(1,-1)}                     // before the footer the same fringe points up
   const row=(base,lo,hi,step)=>{const q=new Path2D();q.rect(0,0,W,base);for(let x=0;x<W;x+=step*(.6+r()*.8)){const h=lo+(hi-lo)*r()**2,w=3+r()*2.5,l=(r()-.5)*7;
       for(const dx of[-W,0,W]){q.moveTo(x+dx-w,base-1);q.quadraticCurveTo(x+dx-w*.3,base+h*.55,x+dx+l,base+h);q.quadraticCurveTo(x+dx+w*.5,base+h*.45,x+dx+w,base-1);q.closePath()}}return q};
-  g.fillStyle='#97b93f';g.fill(row(8,7,19,6.5));const front=row(7,4,16,5.5);g.fillStyle='#a9c750';g.fill(front);g.fillStyle=g.createPattern(GRAIN,'repeat');g.fill(front);
+  g.fillStyle='#97b93f';g.fill(row(6,9,21,6.5));const front=row(7,4,16,5.5);g.fillStyle='#a9c750';g.fill(front);g.fillStyle=g.createPattern(GRAIN,'repeat');g.fill(front);
   document.documentElement.style.setProperty(end?'--seam-end':'--seam-top',`url(${c.toDataURL()})`)}
 function garden(g,k){                                          // a few small things that grow or lie about, always close to something solid, so nobody walks through them
   const oval=(x,y,a,b,c,t=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,t,0,TAU);g.fill()};
