@@ -24,9 +24,10 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 img{width:min(350px,86vw);height:auto;margin-bottom:28px}
 h1{margin:0;font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.022em;color:var(--grass);text-wrap:balance}
 p{margin:14px 0 28px;max-width:27em;font-size:clamp(17px,1.35vw,20px);color:var(--moss);text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
-.btn:hover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}
-.btn:active{transform:translate(-4px,5px);box-shadow:0 0 0 var(--shade)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;position:relative;isolation:isolate;--bg:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;transition:transform .16s}
+.btn::before,.btn::after{content:'';position:absolute;z-index:-1;pointer-events:none;transition:inset .16s,border-radius .16s,background .16s}.btn::before{inset:5px 4px -5px -4px;border-radius:20.5px;background:rgba(0,0,0,.2)}.btn::after{inset:0;border-radius:inherit;background:var(--bg)}
+.btn:hover{transform:translate(-2px,2px)}.btn:hover::before{inset:3px 2px -3px -2px;border-radius:18.5px}
+.btn:active{transform:translate(-4px,5px)}.btn:active::before{inset:0;border-radius:16px}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>

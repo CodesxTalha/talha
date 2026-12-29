@@ -67,13 +67,14 @@ body{cursor:var(--cur,auto)}
 .copy{position:relative;z-index:1;width:fit-content;max-width:100%;padding:clamp(4px,2vh,22px) var(--gut) 0;pointer-events:none}
 .copy h1{font-weight:800;font-size:clamp(36px,min(10.4vw,2.9vw + 26px,10vh),74px);line-height:1.02;letter-spacing:-.022em;max-width:9em;text-wrap:balance;color:var(--grass)}
 .copy p{margin-top:clamp(12px,2.2vh,22px);max-width:25em;font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:var(--moss);text-wrap:pretty}
-.hero.nabbed,.hero.nabbed *{cursor:none!important}.btn.vhover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}#fake{display:none;position:absolute;left:0;top:0;z-index:10;width:32px;height:32px;background-size:32px 32px;transform-origin:4px 3px;pointer-events:none}.nabbed #fake{display:block}
-.go>.btn,.go>.txt{position:relative;z-index:6}.go>#hi.under{z-index:2}.go>#hi.towed{background:#3f6d25;transition:background .2s}   /* carried, it lies under Nori */
+.hero.nabbed,.hero.nabbed *{cursor:none!important}.btn.vhover{transform:translate(-2px,2px)}.btn.vhover::before{inset:3px 2px -3px -2px;border-radius:18.5px}#fake{display:none;position:absolute;left:0;top:0;z-index:10;width:32px;height:32px;background-size:32px 32px;transform-origin:4px 3px;pointer-events:none}.nabbed #fake{display:block}
+.go>.btn,.go>.txt{position:relative;z-index:6}.go>#hi.under{z-index:2}.go>#hi.towed{--bg:#3f6d25}   /* carried, it lies under Nori */
 .go{position:relative;display:flex;align-items:center;gap:16px;width:fit-content;padding:clamp(14px,2.4vh,24px) var(--gut) 0}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
-.btn:hover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}
-.btn:active{transform:translate(-4px,5px);box-shadow:0 0 0 var(--shade)}
-.btn.soft{background:#e2ebbe;color:var(--ink)}.btn.soft:hover,.btn.soft.vhover{background:#fff}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;position:relative;isolation:isolate;--bg:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;transition:transform .16s}
+.btn::before,.btn::after{content:'';position:absolute;z-index:-1;pointer-events:none;transition:inset .16s,border-radius .16s,background .16s}.btn::before{inset:5px 4px -5px -4px;border-radius:20.5px;background:rgba(0,0,0,.2)}.btn::after{inset:0;border-radius:inherit;background:var(--bg)}
+.btn:hover{transform:translate(-2px,2px)}.btn:hover::before{inset:3px 2px -3px -2px;border-radius:18.5px}
+.btn:active{transform:translate(-4px,5px)}.btn:active::before{inset:0;border-radius:16px}
+.btn.soft{--bg:#e2ebbe;color:var(--ink)}.btn.soft:hover,.btn.soft.vhover{--bg:#fff}
 #snd,#burger{transition:background .16s}#snd:hover,#burger:hover{background:#fff}
 .txt{padding:0;border:0;background:none;text-decoration:underline;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(52,80,15,.45)}
 .txt:hover{text-decoration-color:currentColor}
