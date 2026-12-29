@@ -67,7 +67,7 @@ body{cursor:var(--cur,auto)}
 .copy{position:relative;z-index:1;width:fit-content;max-width:100%;padding:clamp(4px,2vh,22px) var(--gut) 0;pointer-events:none}
 .copy h1{font-weight:800;font-size:clamp(36px,min(10.4vw,2.9vw + 26px,10vh),74px);line-height:1.02;letter-spacing:-.022em;max-width:9em;text-wrap:balance;color:var(--grass)}
 .copy p{margin-top:clamp(12px,2.2vh,22px);max-width:25em;font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:var(--moss);text-wrap:pretty}
-.hero.nabbed,.hero.nabbed *{cursor:none!important}#fake{display:none;position:absolute;left:0;top:0;z-index:7;width:32px;height:32px;background-size:32px 32px;pointer-events:none}.nabbed #fake{display:block}
+.hero.nabbed,.hero.nabbed *{cursor:none!important}.btn.vhover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}#fake{display:none;position:absolute;left:0;top:0;z-index:10;width:32px;height:32px;background-size:32px 32px;pointer-events:none}.nabbed #fake{display:block}
 .go>.btn,.go>.txt{position:relative;z-index:6}.go>#hi.towed{z-index:2;background:#3f6d25;transition:background .2s}   /* carried, it lies under Nori */
 .go{position:relative;display:flex;align-items:center;gap:16px;width:fit-content;padding:clamp(14px,2.4vh,24px) var(--gut) 0}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
@@ -1157,7 +1157,7 @@ const A={
     const d=cat.d,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2;d.ph||=(d.home?'fetch':'go');if(t>70)return next();
     const home=d.ph==='fetch'||d.ph==='back',[hx,hy]=hiHome();
     const wx=home?hx:clamp(ptr.x+(d.miss??=rand(-22,22)),hw+12,W-hw-12),wy=home?hy:clamp(ptr.y+44,100,H-40);          // where the button should end up
-    const paws=d.paws??=Math.random()<.75,hgt=paws?7:14;                                                  // front paws on it, or teeth in it
+    const paws=d.paws=!home,hgt=paws?7:14;                                                  // bringing it: lying on it. Taking it back: in his teeth
     const u=atan2(wy-by,wx-bx),L=paws?hw*.68+34*S:hw*.85+22*S;                                                                        // the way it has to go, and how far his nose is from its middle
     if(d.ph==='go'||d.ph==='fetch'){const gx=bx+cos(u)*L,gz=(by+sin(u)*L*.6+hgt*S*CU)/K;T.pup=1;T.tA=1.4;
       if(!d.near){lookAt(bx,8*S,by/K);if(travel(gx,gz,270,11)||hypot(gx-cat.x,gz-cat.z)<20*S)d.near=t;else if(t-(d.s||0)>16)next();return}
@@ -1176,7 +1176,7 @@ const A={
     if(d.ph==='wait'){const k=t-d.w;stop();cat.fy=angTo(cat,{x:ptr.x,z:ptr.y/K});lookMe();pose('sit',{pup:1,smile:k%3>2.2?1:0,hroll:sin(t*2.4)*.14});if(k%2.6>2.1)paw(0,40,20,6,1);
       if(k>.6&&k-cat.dt<=.6)snd('ask');if(hi.over)d.w=t-min(k,2);
       else if(k>1.2&&!d.again&&hypot(ptr.x-bx,ptr.y-by)>240){d.again=1;d.ph='go';d.near=0;d.s=t}                           // you moved: one more try
-      else if(k>5){d.ph='fetch';d.near=0;d.s=t;d.paws=Math.random()<.75}return}                                                                     // no takers: he puts it back
+      else if(k>5){d.ph='fetch';d.near=0;d.s=t}return}                                                                     // no takers: he puts it back
     next()},
   nab(t){                                                      // he bites your cursor and drags it over to Say hi
     const d=cat.d,[bx,by]=hiAt(),L=22*S;
@@ -1187,7 +1187,7 @@ const A={
     if(!d.drop){d.pull=d.pull*exp(-cat.dt*1.5)+hypot(ptr.x-d.lx,ptr.y-d.ly);d.lx=ptr.x;d.ly=ptr.y;if(d.pull>220){say('cat','!',.7);return next()}   // shake and it is yours again
       const[fx,fy]=d.tip,u=atan2(by-fy,bx-fx),left=hypot(bx-fx,by-fy),beat=((t-d.held)%.8)/.8,f=beat<.7?sin(beat/.7*PI):0;
       if(left<d.best-6){d.best=left;d.bt=t}
-      if(left<34){d.drop=t;return}if(t-d.bt>2.5||t-d.held>16)return next();
+      if(abs(bx-fx)<hiEl.offsetWidth/2-12&&abs(by-fy)<16){d.drop=t;return}if(t-d.bt>2.5||t-d.held>16)return next();
       if(t-d.held>.3){travel(fx+cos(u)*(L+60*S),(fy+sin(u)*(L+60*S)*.6+14*S*CU)/K,80+190*f,6);cat.back=true;if(hypot(cat.wx,cat.wz)>4)cat.fy=atan2(-cat.wz,-cat.wx)}else{stop();cat.back=true}
       pose('stand',{py:40+f*2,cy:31-f*3,px:-25-f*3,cx:21,hx:13,hy:12+f*2,nod:-.12,earB:.3+.2*f,mouth:.3,pup:.8,tilt:.25,tA:1.2});return}
     const k=t-d.drop;stop();lookMe();pose('sit',{pup:1,smile:1,hroll:sin(t*2.4)*.14});if(k>.3&&k-cat.dt<=.3)snd('ask');
@@ -1208,15 +1208,26 @@ function hiStep(dt){
 function pawsOn(d,f){                                          // lying on it with his front legs, rump up, hauling with the back two
   pose('bow',{py:33-f*3,cy:10+f,px:-24-f*5,cx:15,hx:3,hy:24+f*2,my:0,nod:.05,earB:.2+.15*f,lid:1-.25*f,pup:.8,tA:1.4,tC:.05});paw(0,d.reach+3,2,10);paw(1,d.reach+3,2,-10)}
 const fake=hero.appendChild(document.createElement('i'));fake.id='fake';   // the stand-in for your cursor: a page cannot move the real one
+/* Your cursor is drawn by this page while he has it, and afterwards: it stays where he leaves it, comes back under your hand
+   as you move (as the football does after a kick), and a click lands where the cursor is seen. */
+const cur={on:false,ox:0,oy:0,px:0,py:0};
+function cursorPut(x,y,turn){
+  const[bx,by]=hiAt();hiEl.classList.toggle('vhover',abs(x-bx)<hiEl.offsetWidth/2&&abs(y-by)<hiEl.offsetHeight/2);
+  fake.style.transform=turn===undefined?`translate(${x-4}px,${y-3}px)`:`translate(${x}px,${y}px) rotate(${turn}rad)`}
+function cursorDrop(){cur.on=false;cur.ox=cur.oy=0;hero.classList.remove('nabbed');hiEl.classList.remove('vhover')}
 function nabHold(){
-  const d=cat.d,on=cat.state==='nab'&&!!d.held;
-  if(on!==hero.classList.contains('nabbed')){hero.classList.toggle('nabbed',on);if(on){const u=getComputedStyle(document.documentElement).getPropertyValue('--cur').match(/url\([^)]*\)/g);fake.style.backgroundImage=u?u[u.length-1]:''}}
-  if(!on)return;const h=cat.hyaw,m=pr(add(cat.head,[cos(h)*9*S,-5*S,sin(h)*9*S]));let x,y,turn=0;
-  if(d.drop){const[bx,by]=hiAt();d.tip=[x,y]=[bx+8,by+4];fake.style.transform=`translate(${x-4}px,${y-3}px)`;return}
-  const a=atan2(sin(h)*K,cos(h));d.tip=[m[0]+cos(a)*24,m[1]+sin(a)*24];turn=a+PI*.75;
-  fake.style.transform=`translate(${m[0]+cos(a)*11-16}px,${m[1]+sin(a)*11-16}px) rotate(${turn}rad)`}
-const unbite=()=>{if(cat.state==='nab'&&cat.d.held){next();nabHold()}};
-hero.addEventListener('pointerdown',unbite,true);hero.addEventListener('pointerleave',unbite);addEventListener('scroll',unbite,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')unbite()});
+  const d=cat.d,held=cat.state==='nab'&&!!d.held&&!d.drop;
+  if(!held){if(cur.on)cursorPut(ptr.x+cur.ox,ptr.y+cur.oy);return}
+  if(!cur.on){cur.on=true;cur.px=ptr.x;cur.py=ptr.y;hero.classList.add('nabbed');const u=getComputedStyle(document.documentElement).getPropertyValue('--cur').match(/url\([^)]*\)/g);fake.style.backgroundImage=u?u[u.length-1]:''}
+  const h=cat.hyaw,m=pr(add(cat.head,[cos(h)*9*S,-5*S,sin(h)*9*S])),a=atan2(sin(h)*K,cos(h));d.tip=[m[0]+cos(a)*24,m[1]+sin(a)*24];cur.ox=d.tip[0]-ptr.x;cur.oy=d.tip[1]-ptr.y;
+  cursorPut(m[0]+cos(a)*11-16,m[1]+sin(a)*11-16,a+PI*.75);const[bx,by]=hiAt();hiEl.classList.toggle('vhover',abs(d.tip[0]-bx)<hiEl.offsetWidth/2&&abs(d.tip[1]-by)<hiEl.offsetHeight/2)}
+const cursorBack=()=>{if(cat.state==='nab'&&cat.d.held)next();cursorDrop()};
+hero.addEventListener('pointermove',e=>{if(!cur.on)return;const[x,y]=at(e),m=hypot(x-cur.px,y-cur.py);cur.px=x;cur.py=y;
+  if(cat.state==='nab'&&cat.d.held&&!cat.d.drop)return;const k=exp(-m/240);cur.ox*=k;cur.oy*=k;if(hypot(cur.ox,cur.oy)<4)cursorDrop();else cursorPut(x+cur.ox,y+cur.oy)});
+hero.addEventListener('pointerdown',e=>{if(cur.on&&e.pointerType==='mouse'){e.stopImmediatePropagation();e.preventDefault()}},true);
+hero.addEventListener('click',e=>{if(!cur.on||!e.detail)return;e.preventDefault();e.stopImmediatePropagation();
+  const r=hero.getBoundingClientRect(),el=document.elementFromPoint(r.left+ptr.x+cur.ox,r.top+ptr.y+cur.oy)?.closest('a,button');cursorBack();el?.click()},true);
+hero.addEventListener('pointerleave',cursorBack);addEventListener('scroll',cursorBack,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')cursorBack()});
 function hiHold(){
   nabHold();                                             // while it is in his mouth the button is wherever his mouth is, and nowhere else
   const d=cat.d,held=cat.state==='bring'&&d.held;let tilt=0;
