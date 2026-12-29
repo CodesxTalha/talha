@@ -1157,8 +1157,8 @@ const A={
     const d=cat.d,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2;d.ph||=(d.home?'fetch':'go');if(t>70)return next();
     const home=d.ph==='fetch'||d.ph==='back',[hx,hy]=hiHome();
     const wx=home?hx:clamp(ptr.x+(d.miss??=rand(-22,22)),hw+12,W-hw-12),wy=home?hy:clamp(ptr.y+44,100,H-40);          // where the button should end up
-    const paws=d.paws??=Math.random()<.6,hgt=paws?7:14;                                                  // front paws on it, or teeth in it
-    const u=atan2(wy-by,wx-bx),L=paws?hw*.62+34*S:hw*.85+22*S;                                                                        // the way it has to go, and how far his nose is from its middle
+    const paws=d.paws??=Math.random()<.75,hgt=paws?7:14;                                                  // front paws on it, or teeth in it
+    const u=atan2(wy-by,wx-bx),L=paws?hw*.68+34*S:hw*.85+22*S;                                                                        // the way it has to go, and how far his nose is from its middle
     if(d.ph==='go'||d.ph==='fetch'){const gx=bx+cos(u)*L,gz=(by+sin(u)*L*.6+hgt*S*CU)/K;T.pup=1;T.tA=1.4;
       if(!d.near){lookAt(bx,8*S,by/K);if(travel(gx,gz,270,11)||hypot(gx-cat.x,gz-cat.z)<20*S)d.near=t;else if(t-(d.s||0)>16)next();return}
       stop();cat.fy=angTo(cat,{x:bx,z:by/K});if(paws){d.reach=39;pawsOn(d,0)}else pose('crouch',{pup:1,hy:11,mouth:.5});
@@ -1176,7 +1176,7 @@ const A={
     if(d.ph==='wait'){const k=t-d.w;stop();cat.fy=angTo(cat,{x:ptr.x,z:ptr.y/K});lookMe();pose('sit',{pup:1,smile:k%3>2.2?1:0,hroll:sin(t*2.4)*.14});if(k%2.6>2.1)paw(0,40,20,6,1);
       if(k>.6&&k-cat.dt<=.6)snd('ask');if(hi.over)d.w=t-min(k,2);
       else if(k>1.2&&!d.again&&hypot(ptr.x-bx,ptr.y-by)>240){d.again=1;d.ph='go';d.near=0;d.s=t}                           // you moved: one more try
-      else if(k>5){d.ph='fetch';d.near=0;d.s=t;d.paws=Math.random()<.5}return}                                                                     // no takers: he puts it back
+      else if(k>5){d.ph='fetch';d.near=0;d.s=t;d.paws=Math.random()<.75}return}                                                                     // no takers: he puts it back
     next()},
   nab(t){                                                      // he bites your cursor and drags it over to Say hi
     const d=cat.d,[bx,by]=hiAt(),L=22*S;
@@ -1205,8 +1205,8 @@ function hiStep(dt){
   const away=!!(hi.x||hi.y);if(away&&cat.state!=='bring')hi.wait=min(hi.wait,4);       // left lying about: he owes it a trip home
   if(cat.state!=='bring'&&(hi.wait-=dt)<=0){hi.wait=3;                                 // now and then, when he has nothing on and you are up here
     if((away||fine&&ptr.seen&&!mine&&scrollY<H*.25)&&W>=720&&FREE.has(cat.state)&&!['pet','beg','drink','sniff','nap','perch'].includes(cat.state)&&!cat.up&&!cat.in&&!cat.air&&!cat.hop){const bite=!away&&!ptr.ui&&Math.random()<.35;go(bite?'nab':'bring',{home:away});hi.wait=rand(55,110)}}}
-function pawsOn(d,f){                                          // both front paws planted on it, the back legs do the work
-  pose('stand',{py:40-f*2,cy:25+f*2,px:-26-f*4,cx:17,hx:10,hy:31+f*2,nod:-.25,earB:.25,lid:1-.25*f,pup:.8,tA:1.35});paw(0,d.reach,9,9);paw(1,d.reach,9,-9)}
+function pawsOn(d,f){                                          // lying on it with his front legs, rump up, hauling with the back two
+  pose('bow',{py:33-f*3,cy:10+f,px:-24-f*5,cx:15,hx:3,hy:24+f*2,my:0,nod:.05,earB:.2+.15*f,lid:1-.25*f,pup:.8,tA:1.4,tC:.05});paw(0,d.reach+3,2,10);paw(1,d.reach+3,2,-10)}
 const fake=hero.appendChild(document.createElement('i'));fake.id='fake';   // the stand-in for your cursor: a page cannot move the real one
 function nabHold(){
   const d=cat.d,on=cat.state==='nab'&&!!d.held;
@@ -1220,8 +1220,8 @@ hero.addEventListener('pointerdown',unbite,true);hero.addEventListener('pointerl
 function hiHold(){
   nabHold();                                             // while it is in his mouth the button is wherever his mouth is, and nowhere else
   const d=cat.d,held=cat.state==='bring'&&d.held;let tilt=0;
-  if(held&&d.paws){const h=cat.yaw,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2,m=pr([cat.x+cos(h)*d.reach*cat.kx*S,9*S,cat.z+sin(h)*d.reach*cat.kx*S]);
-    const k=smooth(0,.3,cat.t-d.held),x=m[0]+cos(h)*hw*.62,y=m[1]+sin(h)*hiEl.offsetHeight*.3+3;
+  if(held&&d.paws){const h=cat.yaw,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2,m=pr([cat.x+cos(h)*d.reach*cat.kx*S,5*S,cat.z+sin(h)*d.reach*cat.kx*S]);
+    const k=smooth(0,.3,cat.t-d.held),x=m[0]+cos(h)*hw*.68,y=m[1]+sin(h)*hiEl.offsetHeight*.3;
     hi.x+=lerp(d.from[0],x,k)-bx;hi.y+=lerp(d.from[1],y,k)-by;tilt=cos(h)*5*k}
   else if(held){const h=cat.hyaw,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2,m=pr(add(cat.head,[cos(h)*9*S,-6*S,sin(h)*9*S]));
     const k=smooth(0,.3,cat.t-d.held),x=m[0]+cos(h)*hw*.8,y=m[1]+sin(h)*(hiEl.offsetHeight/2+6)+4;
