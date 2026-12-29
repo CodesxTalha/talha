@@ -312,11 +312,11 @@ void main(){
   float body=min(length(e-vec2(clamp(e.x,-.5,.3),-.86))-.085,length(e-vec2(.4,-.86))-.12);
   vec2 q=e-vec2(.46,-.82),t=vec2(.42,.34);float ink=min(body,min(length(q-t*clamp(dot(q,t)/dot(t,t),0.,1.))-.028,length(q-t)-.07));
   if(wing>.5&&ink>0.)discard;
-  if(page.z<.5){vec2 root=vec2(172.,170.);vec3 g=mix(vec3(.93,.38,.14),vec3(1.,.63,.22),smoothstep(4.,36.,length(p-root)));
+  if(page.z<.5){vec2 root=vec2(172.,170.);bool two=kind>7.1;vec3 g=two?mix(vec3(.98,.60,.12),vec3(1.,.82,.34),smoothstep(4.,36.,length(p-root))):mix(vec3(.93,.38,.14),vec3(1.,.63,.22),smoothstep(4.,36.,length(p-root)));
    vec2 tip[5]=vec2[5](vec2(204.,140.),vec2(204.,153.),vec2(194.,166.),vec2(192.,180.),vec2(183.,189.));       // veins out from the body
-   for(int i=0;i<5;i++){vec2 v=tip[i]-root,w=p-root;if(length(w-v*clamp(dot(w,v)/dot(v,v),0.,1.))<.9)g=vec3(.42,.14,.05);}
+   for(int i=0;i<5;i+=two?2:1){vec2 v=tip[i]-root,w=p-root;if(length(w-v*clamp(dot(w,v)/dot(v,v),0.,1.))<.9)g=vec3(.42,.14,.05);}
    if(wing>-4.5){g=vec3(.11,.08,.07);vec2 dot6[6]=vec2[6](vec2(197.,138.),vec2(205.,139.),vec2(206.5,148.),vec2(202.,157.),vec2(192.5,181.),vec2(186.,189.5));
-    for(int i=0;i<6;i++)if(length(p-dot6[i])<1.6)g=vec3(1.,.95,.84);}
+    for(int i=0;i<6;i+=two?2:1)if(length(p-dot6[i])<(two?2.3:1.6))g=vec3(1.,.95,.84);}
    o=vec4(ink<0.?vec3(.08,.06,.06):g,1.);return;}}
  if(kind>7.5&&kind<8.5){vec2 e=r.xy;vec2 h=e-vec2(0.,.42);float a=atan(h.y,h.x),L=length(h),pet=L-(.36+.14*cos(a*8.)),stem=max(abs(e.x-.1*sin(e.y*2.))-.045,max(e.y-.2,-.98-e.y));if(min(pet,stem)>0.)discard;if(page.z<.5){o=vec4(L<.17?vec3(1.,.8,.25):pet<0.?vec3(1.):vec3(.35,.55,.18),1.);return;}}
  if(page.z>.5){if(shc.a>0.){o=shc;return;}vec2 g=wp.xz+wp.y*cam.zw-rug.xy,b=vec2(g.x*rug.z+g.y*rug.w,g.y*rug.z-g.x*rug.w);o=b.x>-108.&&b.x<142.&&abs(b.y)<62.?vec4(.13,.23,.47,1.)*.36:vec4(.215,.35,.07,1.)*.40;return;}
@@ -973,7 +973,7 @@ const A={
   wiggle(t){const o=cat.d.duck?duck:cat.d.bf?bf:cat.d.yn?yarn:ball;stop();lookAt(o.x,o===bf?bf.y:8*S,o.z);cat.fy=angTo(cat,o);pose('crouch',{pup:1,tilt:.35,py:27,wob:sin(t*24)*4.4*smooth(.2,.5,t)});cat.swish=1.9;if(o===ball&&(ball.gone||dist(cat,o)>270*S))return next();if(t>(cat.d.T||(cat.d.T=rand(.75,1.2))))go('pounce',{...cat.d,x:o.x-cos(cat.fy)*24*S,z:o.z-sin(cat.fy)*24*S})},
   pounce(t){
     const d=cat.d,o=d.duck?duck:d.bf?bf:d.yn?yarn:ball;if(!d.up){d.up=1;[d.x,d.z]=reach(cat,d.x,d.z);cat.fy=atan2(d.z-cat.z,d.x-cat.x);leap(cat,d.x,d.z,clamp(hypot(d.x-cat.x,d.z-cat.z)/S*.27,20,d.bf?74:56))}lookAt(o.x,o===bf?bf.y:8*S,o.z);const up=cat.vy>0;pose(up?'air':'tuck',{pitch:up?.32:-.34,pup:1,tilt:.3,tA:up?.05:1.1});if(d.bf&&up){pose('rear',{pup:1,pitch:.2});cat.feet[0].t=[30,56,5];cat.feet[1].t=[30,56,-5]}
-    if(d.duck&&t>.12&&duck.state!=='flee')dgo('flee');if(d.bf&&t>.1&&bf.near!==1){bf.near=1;bfFlee(cat)}if(!cat.air&&t>.1){if(d.duck)go('tag',{run:1});else if(d.yn)dist(cat,yarn)<80*S?go('yarnHug',d):next();else if(d.bf)d.n&&Math.random()<.45?(mind.curious=.2,next()):go('butterfly',{n:(d.n||0)+1});else if(dist(cat,ball)<74*S&&!ball.gone)go(Math.random()<.6?'hug':'kick',{i:0});else next()}
+    if(d.duck&&t>.12&&duck.state!=='flee')dgo('flee');if(d.bf&&t>.1&&bf.near!==1){bf.near=1;bfFlee(cat,bf)}if(!cat.air&&t>.1){if(d.duck)go('tag',{run:1});else if(d.yn)dist(cat,yarn)<80*S?go('yarnHug',d):next();else if(d.bf)d.n&&Math.random()<.45?(mind.curious=.2,next()):go('butterfly',{n:(d.n||0)+1});else if(dist(cat,ball)<74*S&&!ball.gone)go(Math.random()<.6?'hug':'kick',{i:0});else next()}
   },
   snatch(t){lookBall();stop();cat.fy=angTo(cat,ball);if(!cat.d.up){cat.d.up=1;leap(cat,lerp(cat.x,ball.x,.6),lerp(cat.z,ball.z,.6),44)}pose('rear',{pup:1,mouth:.1});cat.feet[0].t=[30,60,7];cat.feet[1].t=[30,56,-7];if(!cat.d.hit&&!ball.gone&&!ball.caught&&dist(cat,ball)<58*S&&abs(ball.h-cat.y-36*S)<44*S){cat.d.hit=1;cat.kicks++;boot(...aim(cat),.9)}if(!cat.air&&t>.15){cat.cool=.4;go('chase')}},
   hug(t){                                                      // got it: he sits down behind it with both paws on top
@@ -1178,7 +1178,7 @@ const D={
     const d=duck.d,b=board;if(duck.up!==b){if(d.was||t>15||cat.state!=='skate')return dNext();if(duck.air)return;dLook(b.x,10*S,b.z);const s=sg(-(duck.x-b.x)*sin(b.yaw)+(duck.z-b.z)*cos(b.yaw)),[x,z]=beside(d,b,b.yaw+s*PI/2,40);if(walkDuck(x,z,130,7)){halt();duck.fy=angTo(duck,b);if((d.w=(d.w||0)+duck.dt)>.25)dhop(b.x,b.z,{on:b,up:15})}return}
     if(duck.air){flapping(.8);return}d.was??=t;const v=min(1,abs(b.v)/(200*S)),go=b.goal||abs(b.v)>40*S;duck.back=duck.loose=true;halt();duck.fy=go?ridingYaw():duck.fy+wrap((abs(wrap(b.yaw-duck.fy))<1.6?b.yaw:b.yaw+PI)-duck.fy)*.08;DT.sit=.75;DT.ny=52+v*6;DT.nx=20+v*4;DT.roll=b.lean;DT.wing=v*.85;DT.flap=sin(now*9)*.25+.3;go?dLook(b.x+cos(duck.fy)*200*S,40*S,b.z+sin(duck.fy)*200*S):dLook(...cat.head);if(go&&!d.go){d.go=1;quack()}if(d.go&&!go){d.e=(d.e||0)+duck.dt;if(d.e>.5){duck.mind.love=1;dNext()}}if(t>24||cat.state!=='skate'&&!go)dNext()},
   sky(t){halt();dLook(plane.x,60*S,plane.y/K);DT.roll=1.15;DT.ny=44;DT.nx=17;DT.sit=.4;if(!plane.on||t>5)dNext()},
-  flutter(t){const a=angTo(duck,bf);dLook(bf.x,bf.y,bf.z);flapping(.5);if(walkDuck(bf.x-cos(a)*34*S,bf.z-sin(a)*34*S,140,8)){DT.ny=58;if(!duck.d.h){duck.d.h=1;duck.vy=170*S;duck.air=true;bfFlee(duck)}}if(t>4)dgo('bob')},
+  flutter(t){const a=angTo(duck,bf);dLook(bf.x,bf.y,bf.z);flapping(.5);if(walkDuck(bf.x-cos(a)*34*S,bf.z-sin(a)*34*S,140,8)){DT.ny=58;if(!duck.d.h){duck.d.h=1;duck.vy=170*S;duck.air=true;bfFlee(duck,bf)}}if(t>4)dgo('bob')},
   race(t){if(cat.state!=='race')return dgo('bob');dLook(...cat.head);flapping(.8);DT.ny=46;const a=angTo(cat,duck);walkDuck(cat.x+cos(a)*50*S,cat.z+sin(a)*50*S,175,10)},
 };
 function thinkD(dt){
@@ -1194,12 +1194,19 @@ function thinkD(dt){
 const pond={x:0,z:0,rx:100,rz:80},bowl={x:0,z:0,level:0,pour:0};
 const pondR=a=>1+.07*sin(a*2+.6)+.05*sin(a*3+2)+.025*sin(a*5),pondD=(x,z)=>{const u=(x-pond.x)/pond.rx,v=(z-pond.z)/pond.rz;return hypot(u,v)/pondR(atan2(v,u))};   // under 1 is water
 const bf={x:0,y:40,z:0,vx:0,vy:0,vz:0,tx:0,ty:0,tz:0,t:0,rest:null,yaw:0,flap:0,near:0},fl={x:0,z:0,y:0,grow:0,held:false,give:0};
-const bfAim=()=>{const p=spot(Math.random()<.5?cat:duck,rand(90,260)*S);bf.tx=p.x;bf.tz=p.z;bf.ty=rand(20,52)*S;bf.t=rand(1.2,2.6)},bfFlee=e=>{bf.rest=null;const a=atan2(bf.z-e.z,bf.x-e.x)+rand(-.6,.6);bf.vx=cos(a)*210*S;bf.vz=sin(a)*210*S;bf.vy=230*S;bfAim();bf.ty=rand(60,86)*S;bf.life=rand(6,11)};
-function bfStep(h){
-  const b=bf;b.t-=h;b.life=(b.life??7)-h;const asleep=cat.state==='nap'&&cat.t>5;
-  if(b.rest){const p=b.rest();if(!p||b.t<0)return bfFlee({x:b.x-10,z:b.z});b.x=p[0];b.y=p[1];b.z=p[2];b.flap=.5+.5*sin(now*2.6);const d=hypot(cat.x-b.x,cat.z-b.z);if(!b.on&&(d<44*S&&hypot(cat.vx,cat.vz)>60*S||!ball.gone&&hypot(ball.x-b.x,ball.z-b.z)<40*S&&ball.speed>60*S))bfFlee(cat);return}
-  const dx=b.tx-b.x,dz=b.tz-b.z,d=hypot(dx,dz)||1,sp=min(130,d/S*1.6+30)*S;b.vx+=(dx/d*sp-b.vx)*2.4*h+sin(now*9+b.x)*26*S*h*4;b.vz+=(dz/d*sp-b.vz)*2.4*h+cos(now*7)*26*S*h*4;b.vy+=((b.ty+sin(now*8)*9*S-b.y)*14-b.vy*4)*h;b.x+=b.vx*h;b.y=max(5*S,b.y+b.vy*h);b.z+=b.vz*h;b.yaw+=wrap(atan2(b.vz,b.vx)-b.yaw)*min(1,h*6);b.flap=sin(now*19);
-  if(b.t<0||d<14*S){if(b.life<0){const k=asleep?()=>cat.state==='nap'?on(cat.head,cat.m,1,16.5,0):null:!fl.held&&fl.grow>=1&&Math.random()<.5?()=>[fl.x,20*S*fl.grow,fl.z]:(p=>()=>p)([b.tx,1.5*S,b.tz]);const p=k();if(p&&hypot(p[0]-b.x,p[2]-b.z)<30*S&&b.y<p[1]+34*S){b.rest=k;b.on=asleep;b.t=asleep?9:rand(4,8)}else if(p){b.tx=p[0];b.tz=p[2];b.ty=p[1]+12*S;b.t=2}else bfAim()}else bfAim()}
+const bf2={...bf,two:true};
+const bfAim=(bf)=>{const p=spot(Math.random()<.5?cat:duck,rand(90,260)*S);bf.tx=p.x;bf.tz=p.z;bf.ty=rand(20,52)*S;bf.t=rand(1.2,2.6)},bfFlee=(e,bf)=>{bf.rest=null;const a=atan2(bf.z-e.z,bf.x-e.x)+rand(-.6,.6);bf.vx=cos(a)*210*S;bf.vz=sin(a)*210*S;bf.vy=230*S;bfAim(bf);bf.ty=rand(60,86)*S;bf.life=rand(6,11)};
+function bfStep(h,b){
+  b.t-=h;b.life=(b.life??7)-h;const asleep=cat.state==='nap'&&cat.t>5;
+  if(b.rest){const p=b.rest();if(!p||b.t<0)return bfFlee({x:b.x-10,z:b.z},b);b.x=p[0];b.y=p[1];b.z=p[2];b.flap=.5+.5*sin(now*2.6);const d=hypot(cat.x-b.x,cat.z-b.z);if(!b.on&&(d<44*S&&hypot(cat.vx,cat.vz)>60*S||!ball.gone&&hypot(ball.x-b.x,ball.z-b.z)<40*S&&ball.speed>60*S))bfFlee(cat,b);return}
+  // flying: a few quick beats then a short glide, lifted by each downstroke, forever changing its mind about the way there
+  const dx=b.tx-b.x,dz=b.tz-b.z,d=hypot(dx,dz)||1,sp=min(95,d/S*1.2+22)*S;
+  if((b.beat=(b.beat??0)-h)<0){b.glide=!b.glide&&Math.random()<.6;b.beat=b.glide?rand(.1,.28):rand(.3,.9)}
+  if((b.turn=(b.turn??0)-h)<0){b.turn=rand(.16,.45);const k=rand(-1,1)*75*S;b.vx+=-dz/d*k;b.vz+=dx/d*k}
+  b.vx+=(dx/d*sp-b.vx)*1.8*h;b.vz+=(dz/d*sp-b.vz)*1.8*h;
+  b.ph=(b.ph??rand(TAU))+h*(b.two?30:26);b.flap=b.glide?b.flap+(.7-b.flap)*min(1,h*14):sin(b.ph);
+  b.vy+=((b.ty-b.y)*7-b.vy*3+(b.glide?-90:-cos(b.ph)*520)*S)*h;b.x+=b.vx*h;b.y=max(5*S,b.y+b.vy*h);b.z+=b.vz*h;b.yaw+=wrap(atan2(b.vz,b.vx)-b.yaw)*min(1,h*7);
+  if(b.t<0||d<14*S){if(b.life<0){const k=b.two?(p=>()=>p)([b.tx,1.5*S,b.tz]):asleep?()=>cat.state==='nap'?on(cat.head,cat.m,1,16.5,0):null:!fl.held&&fl.grow>=1&&Math.random()<.5?()=>[fl.x,20*S*fl.grow,fl.z]:(p=>()=>p)([b.tx,1.5*S,b.tz]);const p=k();if(p&&hypot(p[0]-b.x,p[2]-b.z)<30*S&&b.y<p[1]+34*S){b.rest=k;b.on=asleep;b.t=asleep?9:rand(4,8)}else if(p){b.tx=p[0];b.tz=p[2];b.ty=p[1]+12*S;b.t=2}else bfAim(b)}else bfAim(b)}
 }
 function flStep(h){const f=fl;if(f.held){const p=on(cat.head,cat.m,17,-9,0);f.x=p[0];f.y=p[1]-20*S;f.z=p[2]}else if(f.give>0){f.give-=h;f.y=max(terrain(f.x,f.z)*.0,f.y-120*S*h);if(f.give<=0){f.grow=0;const p=spot({x:W*.5,z:ZB*.7},rand(60,300)*S);f.x=p.x;f.z=p.z;f.y=0}}else f.grow=min(1,f.grow+h*.05)}
 
@@ -1297,7 +1304,7 @@ function drawWater(){
 }
 
 /* ───────── every frame ───────── */
-const orbM=orb(),baseM=brick(),lidM=brick(),moundM=orb(),wingR=card(),wingL=card(),daisyM=card(),yarnM=orb(),boxM=carton(),mugM=cupMesh(),sackM=sackMesh(),padM=padMesh(),domeM=domeMesh(),stumpM=stumpMesh(),boardM=boardMesh();
+const orbM=orb(),baseM=brick(),lidM=brick(),moundM=orb(),wingR=card(),wingL=card(),wingR2=card(),wingL2=card(),daisyM=card(),yarnM=orb(),boxM=carton(),mugM=cupMesh(),sackM=sackMesh(),padM=padMesh(),domeM=domeMesh(),stumpM=stumpMesh(),boardM=boardMesh();
 const rigid=(o,s,yaw,tx=0,tz=0)=>{const F=[cos(yaw),0,sin(yaw)],R=[-sin(yaw),0,cos(yaw)],U=norm([tx,1,tz]),X=norm(add(F,U,-dot(F,U))),Zz=norm(add(add(R,U,-dot(R,U)),X,-dot(R,X)));return[o,X.map(n=>n*s),U.map(n=>n*s),Zz.map(n=>n*s)]};
 const poseAll=()=>{catSkin.pose(catBones(cat,V),S);duckSkin.pose(duckBones(duck,DV),S);guySkin.pose(guyBones(),SG)};
 function draw(){
@@ -1315,7 +1322,7 @@ function draw(){
   list.push({m:sackM.lay(sackAxes(sack,bowl.x,bowl.z,S),sack.open),k:12,occ:occ(...cs,bs,...ds)},
     {m:padM.set([pad.x,0,pad.z],[S,0,0],[0,S,0],[0,0,S]),k:13,occ:occ(...cs,bs,...ds)},{m:domeM.set([pad.x,(3.4-pad.down*3.1)*S,pad.z],[S,0,0],[0,S,0],[0,0,S]),k:14,C0:[.93,.30,.21],occ:occ(...cs,bs,...ds)});
   if(bowl.level>.02)list.push({m:moundM.set([bowl.x,5.5*S,bowl.z],[13*S,0,0],[0,(1+bowl.level*5)*S,0],[0,0,13*S]),k:6,noShadow:true});
-  {const b=bf,s=S*6.8,c=cos(b.yaw),n=sin(b.yaw);for(const[m,k]of[[wingR,1],[wingL,-1]]){const a=.08+b.flap*.46,f=[c*s*.9,s*.12,n*s*.9],o=[-n*k*cos(a)*s,sin(a)*s,c*k*cos(a)*s];list.push({m:m.set(add([b.x,b.y,b.z],o,.86),f,o,[0,1,0]),k:7})}}
+  for(const[b,R,L]of[[bf,wingR,wingL],[bf2,wingR2,wingL2]]){const s=S*(b.two?5.9:6.8),c=cos(b.yaw),n=sin(b.yaw);for(const[m,k]of[[R,1],[L,-1]]){const a=.16+b.flap*.6,f=[c*s*.9,s*.12,n*s*.9],o=[-n*k*cos(a)*s,sin(a)*s,c*k*cos(a)*s];list.push({m:m.set(add([b.x,b.y,b.z],o,.86),f,o,[0,1,0]),k:b.two?7.25:7})}}
   if(fl.grow>.02||fl.held){const s=13*S*(fl.held||fl.give>0?1:smooth(0,1,fl.grow)),y=fl.y+s*(fl.held?.6:.95);list.push({m:daisyM.set([fl.x,y,fl.z],[s*.8,0,0],Yv.map(n=>n*s),[0,K,CU]),k:8})}
   const parts=bits.filter(p=>!(p.wait>0)).map(p=>{const k=p.t/p.life,q=[p.x,p.y,p.z],s=pr(q),r=({kib:2.6,steam:4.6+k*5,drop:1.9,grass:3.8,crumb:2.3,heart:6,z:4.4}[p.kind])*S*p.r*(p.kind==='heart'?min(1,p.t*7)*(.8+k*.25):p.kind==='z'?.7+k*.7:1);return[...s,p.z*CU+p.y*K+(p.kind==='heart'||p.kind==='z'?60:4),r,p.a,KIND[p.kind],p.kind==='grass'&&p.r>1?[.5,.64,.18]:HUES[p.kind],p.kind==='steam'?.24*sin(min(1,k)*PI):k>.6?max(0,(1-k)/.4):1]});
   for(let i=0;i<yarn.str.length-1;i++){const a=yarn.str[i],b=yarn.str[i+1];for(let j=0;j<3;j++){const t=j/3,q=[lerp(a.x,b.x,t),lerp(a.h,b.h,t)+.8*S,lerp(a.z,b.z,t)],s=pr(q);parts.push([...s,q[2]*CU+q[1]*K+.5,1.5*S,0,0,[.91,.47,.56],1])}}
@@ -1325,7 +1332,7 @@ function draw(){
 function step(dt){
   ptr.still+=dt;if(fine&&mine&&ball.held&&!ptr.ui&&hintT<7&&(hintT+=dt)>=7)hint('drop','middle click to let go of the ball');const held=ball.held||ball.gone||ball.caught;if(held)ballStep(dt);const n=max(1,Math.ceil(dt/.0084)),h=dt/n;
   for(let i=0;i<n;i++){now+=h;if(!held)ballStep(h);if(!i){think(dt);thinkD(dt)}catBody(h);duckBody(h)}
-  if(drag?.o===box)dragStep(dt);knock();boardStep(dt);if(now-kept>2.5)keep();guyStep(dt);bfStep(dt);flStep(dt);shadeStep(dt);rest(dt);yarnStep(dt);cupStep(dt);collide();
+  if(drag?.o===box)dragStep(dt);knock();boardStep(dt);if(now-kept>2.5)keep();guyStep(dt);bfStep(dt,bf);bfStep(dt,bf2);flStep(dt);shadeStep(dt);rest(dt);yarnStep(dt);cupStep(dt);collide();
 }
 const thrift={sum:0,n:0,gap:1,wait:0,i:0};let peep=1;
 let raf=0,prev=0,playing=false,visible=true,cost=0,odd=0;
@@ -1344,8 +1351,8 @@ function size(){
   glEl.width=round(W*DPR);glEl.height=round(H*DPR);if(back.width!==round(W*full)||back.height!==round(H*full)||!first){back.width=round(W*full);back.height=round(H*full)}const sq=W<720?1.25:.75;shadeEl.width=round(W*sq);shadeEl.height=round(H*sq);BD=full;{const q=hero.querySelector('.go').getBoundingClientRect(),t=hero.getBoundingClientRect();HY=q.bottom-t.top;HX=hero.querySelector('.copy').getBoundingClientRect().right-t.left}ZT=(tall?max(H*.36,HY+34*S):120)/K;ZB=(H-14*S)/K;ball.r=13.5*S;
   Object.assign(pond,tall?{x:W*.255,z:H*.84/K,rx:min(W*.222,150*sc),rz:86*sc}:{x:W*.17,z:H*.72/K,rx:min(W*.125,190*sc),rz:118*sc});[guy.x,guy.z]=tall?[W*.7,H*.63/K]:[W*.795,H*.61/K];bowl.x=tall?W*.67:W*.47;bowl.z=H*.9/K;yarn.r=9.5*S;if(first||old!==tall){[box.x,box.z]=tall?[W*.165,H*.5/K]:[W*.545,H*.27/K];box.yaw=.2}else{box.x*=fx;box.z*=fz}jar.x=bowl.x+SACK.home[0]*S;jar.z=bowl.z+SACK.home[2]*S;[stump.x,stump.z]=tall?[W*.86,max(ZT+46*S,H*.475/K)]:[W*.675,H*.27/K];if(first||old!==tall){[board.x,board.z]=tall?[W*.8,H*.795/K]:[W*.725,H*.875/K];board.yaw=-.22}else{board.x*=fx;board.z*=fz}board.goal=null;board.v=0;drag=null;pad.x=tall?min(W*.88,bowl.x+134*S):bowl.x+138*S;pad.z=bowl.z-(tall?6:10)*S;{const p=gSpot(...mug.home);mug.x=p[0];mug.z=p[1];mug.h=0;mug.by=null}layRoads();if(old!==tall)unpack(false);{const f=$('#feed'),w=max(56,46*S),h=w;f.classList.toggle('up',tall);f.style.cssText=`width:${w}px;height:${h}px;transform:translate(${pad.x-w/2}px,${pad.z*K-w*.5}px)`}
   water.w=pond.rx*2.3;water.h=pond.rz*2.3*K;water.x0=pond.x-water.w/2;water.y0=pond.z*K-water.h/2;Object.assign(water.style,{left:water.x0+'px',top:water.y0+'px',width:water.w+'px',height:water.h+'px'});const wd=min(DPR,1.5);water.width=round(water.w*wd);water.height=round(water.h*wd);
-  if(first){cat.x=W*(tall?.45:.5);cat.z=H*(tall?.7:.56)/K;duck.x=W*(tall?.17:.37);duck.z=H*(tall?.62:.5)/K;duck.fy=duck.yaw=.3;yarn.x=W*(tall?.42:.46);yarn.z=H*(tall?.7:.62)/K;ball.x=W*(tall?.6:.58);ball.z=H*(tall?.78:.66)/K;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}bf.x=W*.62;bf.z=H*.4/K;bf.y=40*S;fl.x=W*(tall?.5:.4);fl.z=H*(tall?.93:.84)/K;fl.grow=1;for(let i=0;i<6;i++)guy.lines.push({in:pick([0,8,16]),w:[[rand(12,26),pick(HUE)],[rand(14,34),pick(HUE)],[rand(6,20),pick(HUE)]],max:60});unpack(true);yarn.str.length=0;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}}
-  else for(const o of[cat,duck,ball,bf,fl,yarn,...yarn.str,...cat.feet,...duck.feet]){o.x*=fx;o.z*=fz}guy.hp=[[0,0,0],[0,0,0]];if(!first){guy.hand=null;for(let i=0;i<40;i++)guyStep(1/60)}
+  if(first){cat.x=W*(tall?.45:.5);cat.z=H*(tall?.7:.56)/K;duck.x=W*(tall?.17:.37);duck.z=H*(tall?.62:.5)/K;duck.fy=duck.yaw=.3;yarn.x=W*(tall?.42:.46);yarn.z=H*(tall?.7:.62)/K;ball.x=W*(tall?.6:.58);ball.z=H*(tall?.78:.66)/K;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}bf.x=W*.62;bf.z=H*.4/K;bf.y=40*S;bf2.x=W*(tall?.25:.3);bf2.z=H*(tall?.55:.52)/K;bf2.y=30*S;fl.x=W*(tall?.5:.4);fl.z=H*(tall?.93:.84)/K;fl.grow=1;for(let i=0;i<6;i++)guy.lines.push({in:pick([0,8,16]),w:[[rand(12,26),pick(HUE)],[rand(14,34),pick(HUE)],[rand(6,20),pick(HUE)]],max:60});unpack(true);yarn.str.length=0;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}}
+  else for(const o of[cat,duck,ball,bf,bf2,fl,yarn,...yarn.str,...cat.feet,...duck.feet]){o.x*=fx;o.z*=fz}guy.hp=[[0,0,0],[0,0,0]];if(!first){guy.hand=null;for(let i=0;i<40;i++)guyStep(1/60)}
   const k=clamp(min(W,H*1.5)/1290,.6,1.3)*(tall?.66:1);canopy=[[1.03,-.1,2.62,.8,0],[1.05,.06,2.86,.86,1],[.97,-.14,2.28,.72,2],[1.05,.2,3.1,.78,2],[1.04,.36,3.02,.66,0]].map(([x,y,a,s,i],n)=>({x:(x+(tall?.07:0))*W,y:y*H*(tall?.72:1),a,s:s*k,i,p:n*1.7,f:.62+n*.05}));paintBack();sow();
 }
 
@@ -1453,7 +1460,7 @@ class Stage{
     S=s0;SG=g0}
 }
 size();makeCat();makeDuck();makeGuy();drawScreen();for(const c of document.querySelectorAll('[data-stage]'))stages.push(new Stage(c));if(gl)startGL();plant();fit.observe(hero);guy.F=norm(gDir(.9,-.43,0));for(let i=0;i<50;i++){go('sit');dgo('bob');step(1/60)}plane.t=9;words.forEach(w=>w.t=0);draw();drawShade();dgo('graze');go('sit');run(!mq.matches);document.fonts?.ready.then(()=>{size();plant();for(const c of stages)c.size();if(!raf){draw();drawShade()}});
-window.lawn={stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball,ptr,bowl,pond,plane,bf,fl,bits,mind,yarn,box,mug,jar,pad,stump,board,sack,roll,rideTo,boxGoal,roomy,moveBox,keep,get drag(){return drag},hopDown,duckDown,clear,side,reach,layRoads,letGo,takeBack,over,nope,get mine(){return mine},quiet,inQuiet,way,sdf,get OBS(){return OBS},hopOut,onWords,V,T,DV,A,D,go,dgo,feed,step,draw,drawShade,run,gSpot,gLocal,gAt,terrain,pondD,pace,catSkin,duckSkin,guySkin,get S(){return S},get SG(){return SG},K,cost:()=>cost};   // open the console and try lawn.mind.why
+window.lawn={stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball,ptr,bowl,pond,plane,bf,bf2,fl,bits,mind,yarn,box,mug,jar,pad,stump,board,sack,roll,rideTo,boxGoal,roomy,moveBox,keep,get drag(){return drag},hopDown,duckDown,clear,side,reach,layRoads,letGo,takeBack,over,nope,get mine(){return mine},quiet,inQuiet,way,sdf,get OBS(){return OBS},hopOut,onWords,V,T,DV,A,D,go,dgo,feed,step,draw,drawShade,run,gSpot,gLocal,gAt,terrain,pondD,pace,catSkin,duckSkin,guySkin,get S(){return S},get SG(){return SG},K,cost:()=>cost};   // open the console and try lawn.mind.why
 }
 </script>
 </body>
