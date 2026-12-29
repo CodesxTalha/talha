@@ -45,9 +45,9 @@ body{cursor:var(--cur,auto)}
 #grip,#grip2{position:absolute;left:-39px;top:-39px;width:78px;height:78px;z-index:5;border-radius:50%;touch-action:none;display:none}
 #grip2{left:-25px;top:-25px;width:50px;height:50px}
 @media (hover:none){#grip,#grip2{display:block}}
-#snd{position:absolute;z-index:6;top:62px;right:max(13px,4.4vw);width:40px;height:40px;padding:9px;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
+#snd{position:absolute;z-index:9;top:20px;right:calc(max(13px,4.4vw) + 54px);width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
 #snd svg{width:22px;height:22px;display:block;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd .on,#snd .off{fill:none}#snd .on{display:none}#snd[aria-pressed=true] .on{display:inline}#snd[aria-pressed=true] .off{display:none}
-@media(min-width:760px){#snd{top:80px}}
+@media(max-width:719px){#snd{top:12px}}
 #feed{position:absolute;z-index:6;left:0;top:0;padding:0;border:0;background:none;color:var(--grass);font:600 15px/1 Gabarito,"Trebuchet MS",sans-serif;border-radius:20px;touch-action:manipulation}
 #feed span{position:absolute;left:calc(100% + 6px);top:50%;padding:11px 15px 12px;border-radius:16px 16px 16px 5px;background:var(--paper);color:var(--ink);font-size:17px;white-space:nowrap;box-shadow:-4px 5px 0 var(--shade);transform:translateY(-78%) scale(0);transform-origin:0 90%;opacity:0;transition:transform .16s ease-in,opacity .16s;pointer-events:none}
 #feed.up span{left:auto;right:6px;top:auto;bottom:calc(100% + 2px);border-radius:16px 16px 5px 16px;transform:scale(0);transform-origin:90% 100%}
@@ -56,9 +56,9 @@ body{cursor:var(--cur,auto)}
 /* top bar */
 .bar{position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--gut)}
 .name{font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none}
-#burger{display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:calc(max(13px,4.4vw) - var(--gut) - 2px);padding:0;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
-#burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s}
-.bar:has(#menu:popover-open) #burger i:first-child{transform:translateY(4.25px) rotate(45deg)}.bar:has(#menu:popover-open) #burger i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+#burger{display:grid;place-content:center;gap:6px;box-sizing:border-box;width:44px;height:44px;margin-right:calc(max(13px,4.4vw) - var(--gut) - 2px);padding:0;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
+#burger i{display:block;width:18px;height:3px;border-radius:2px;background:currentColor;transition:transform .2s}
+.bar:has(#menu:popover-open) #burger i:first-child{transform:translateY(4.5px) rotate(45deg)}.bar:has(#menu:popover-open) #burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 #menu{position:fixed;inset:74px max(11px,calc(4.4vw - 2px)) auto auto;margin:0;min-width:190px;padding:8px;border:0;border-radius:20px;background:#fffef8;color:#1b2e0f;box-shadow:0 14px 34px rgba(30,52,8,.22);opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .16s,display .16s allow-discrete,overlay .16s allow-discrete}
 #menu:popover-open{display:grid;opacity:1;transform:none}@starting-style{#menu:popover-open{opacity:0;transform:translateY(-6px)}}
 #menu a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:13px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
