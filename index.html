@@ -54,11 +54,15 @@ body{cursor:var(--cur,auto)}
 #feed.ask span{opacity:1;transform:translateY(-78%) scale(1);transition:transform .42s cubic-bezier(.3,1.7,.5,1),opacity .1s}
 #feed.up.ask span{transform:scale(1)}
 /* top bar */
-.bar{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--gut)}
+.bar{position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--gut)}
 .name{font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none}
-.bar nav{display:flex;gap:4px;margin-right:-14px}
-.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
-.bar nav a:hover{background:rgba(255,255,246,.5)}
+#burger{display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:calc(max(13px,4.4vw) - var(--gut) - 2px);padding:0;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
+#burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s}
+.bar:has(#menu:popover-open) #burger i:first-child{transform:translateY(4.25px) rotate(45deg)}.bar:has(#menu:popover-open) #burger i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+#menu{position:fixed;inset:74px max(11px,calc(4.4vw - 2px)) auto auto;margin:0;min-width:190px;padding:8px;border:0;border-radius:20px;background:#fffef8;color:#1b2e0f;box-shadow:0 14px 34px rgba(30,52,8,.22);opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .16s,display .16s allow-discrete,overlay .16s allow-discrete}
+#menu:popover-open{display:grid;opacity:1;transform:none}@starting-style{#menu:popover-open{opacity:0;transform:translateY(-6px)}}
+#menu a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:13px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+#menu a:hover,#menu a:focus-visible{background:#eef3d8}
 /* headline: the letters are planted by the script below; this is the ground they grow from */
 .copy{position:relative;z-index:1;width:fit-content;max-width:100%;padding:clamp(4px,2vh,22px) var(--gut) 0;pointer-events:none}
 .copy h1{font-weight:800;font-size:clamp(36px,min(10.4vw,2.9vw + 26px,10vh),74px);line-height:1.02;letter-spacing:-.022em;max-width:9em;text-wrap:balance;color:var(--grass)}
@@ -132,8 +136,7 @@ body{cursor:var(--cur,auto)}
 #nap{width:100%;height:260px;display:block}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px;color:var(--moss);font-weight:600}
 @media(min-width:900px){.end .in{grid-template-columns:1fr 1fr}#nap{height:340px}}
-@media(max-width:719px){.hero{min-height:790px}.bar{padding-block:14px}.jobs li{grid-template-columns:1fr;padding:20px 0}#words span{font-size:17px}.go{gap:18px}}
-@media(max-width:400px){.bar nav a{padding:0 9px;font-size:15px}.bar nav{margin-right:-9px;gap:0}}
+@media(max-width:719px){.hero{min-height:790px}.bar{padding-block:12px}#menu{top:64px}.jobs li{grid-template-columns:1fr;padding:20px 0}#words span{font-size:17px}.go{gap:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .tip{background:#fffef8;color:#1b2e0f;font:700 14px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:12px;box-shadow:0 3px 0 rgba(40,66,12,.25);white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
 </style>
@@ -144,8 +147,9 @@ body{cursor:var(--cur,auto)}
   <canvas id="back" aria-hidden="true"></canvas>
   <canvas id="water" aria-hidden="true"></canvas>
   <header class="bar">
-    <a class="name" href="#hero">Talha Khalid</a>
-    <nav aria-label="Main"><a href="#do">What I do</a><a href="#work">Work</a><a href="https://codesxtalha.github.io/Talha_Khalid_Resume.pdf" target="_blank" rel="noopener">Résumé</a></nav>
+    <a class="name" href="#hero">Talha</a>
+    <button id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+    <nav id="menu" popover aria-label="Main"><a href="#do">What I do</a><a href="#work">Work</a><a href="https://codesxtalha.github.io/Talha_Khalid_Resume.pdf" target="_blank" rel="noopener">Résumé</a></nav>
   </header>
   <div class="copy">
     <h1>Maybe out touching grass</h1>
@@ -1425,6 +1429,7 @@ hero.addEventListener('mousedown',e=>{if(e.button===1&&playing&&!e.target.closes
 const gone=e=>{if(!playing||e.pointerType!=='mouse'||!ptr.seen||!mine)return;const[x,y]=at(e);ptr.down=ptr.ui=false;if(ball.caught)go('chase');const l=[x,W-x,y,H-y],i=l.indexOf(min(...l)),o=90;Object.assign(ball,{gone:true,held:false,caught:false,exit:{x:i===0?-o:i===1?W+o:clamp(x,0,W),y:i===2?-o:i===3?H+o:clamp(y,0,H)}})};hero.addEventListener('pointerleave',gone);
 /* how to pick the ball up: said on the first visit, then every 5 to 10 loads */
 setTimeout(()=>{if(!playing||mine)return;let n=0;try{n=+localStorage['ball-tip']||0}catch{}const due=n<=0;try{localStorage['ball-tip']=due?floor(rand(5,11))-1:n-1}catch{}if(due)say('ball',fine?'click to grab the football':'drag the football',1.5)},1400);
+const menu=$('#menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.hidePopover?.()});addEventListener('scroll',()=>{if(menu.matches?.(':popover-open'))menu.hidePopover()},{passive:true});
 const sb=$('#snd'),sndNap=()=>{if(SND.ctx)SND.ctx[SND.on&&visible&&!document.hidden?'resume':'suspend']()};
 const sndSet=async on=>{SND.on=on;sb.setAttribute('aria-pressed',on);try{localStorage['lawn-sound']=on?1:''}catch{}
   if(on&&!SND.ctx){SND.ctx=new(window.AudioContext||window.webkitAudioContext)();SND.ctx.resume();
