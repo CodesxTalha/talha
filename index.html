@@ -121,14 +121,21 @@ body{cursor:var(--cur,auto)}
  .c3 .art{flex:1;min-height:0;padding:20px 6px 0}.c3 .say{padding-top:8px;padding-bottom:22px}.c4 .art{flex:1;min-width:0;align-self:stretch;height:0;min-height:100%;margin:0}
 }
 /* work */
-.jobs{list-style:none;margin:0;padding:0}
-.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr) minmax(0,4fr);gap:6px 28px;align-items:baseline;padding:24px 0;border-top:1.5px solid #e4dfd1}
-.jobs li:last-child{border-bottom:1.5px solid #e4dfd1}
-.jobs h3{margin:0;font-weight:700;font-size:clamp(22px,1.95vw,28px);line-height:1.15;letter-spacing:-.012em;color:var(--grass)}
-.jobs h3 a{text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#b9cf86}
-.jobs h3 a:hover{text-decoration-color:currentColor}
-.jobs p{text-wrap:pretty;max-width:36em}
-.jobs .with{color:#6d6858}
+.jobs{display:grid;gap:21px}
+.job{display:flex;flex-direction:column;gap:6px;padding:14px 14px 26px;border-radius:30px;background:var(--c);color:var(--k);text-decoration:none;transition:translate .2s}
+a.job:hover{translate:0 -4px}
+.job .shot{aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin-bottom:14px;background:rgba(255,254,246,.55)}
+.job video,.job img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.job.tall video,.job img{object-fit:contain;object-position:center}
+.job h3,.job p,.job .go-to{margin:0;padding:0 14px}
+.job h3{font-weight:800;font-size:clamp(26px,2.1vw,30px);line-height:1.1;letter-spacing:-.018em}
+.job p{font-size:clamp(17px,1.25vw,18px);line-height:1.4;text-wrap:pretty}
+.job .with{font-size:15px;font-weight:600;opacity:.75}
+.job .go-to{margin-top:auto;padding-top:10px;font-weight:800;font-size:16px}
+.also{display:grid;gap:6px;margin-top:21px;padding:28px;border-radius:30px;background:#23480f;color:#fffef6}
+.also h3{margin:0;font-weight:800;font-size:clamp(24px,2vw,28px)}.also p{margin:0;max-width:44em}.also .with{font-size:15px;opacity:.75}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+#work{max-width:1180px;padding-top:clamp(56px,6vw,96px)}
 #work{padding-top:clamp(70px,8vw,120px)}
 /* goodnight */
 .end h2{font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.02em;color:var(--grass);text-wrap:balance}
@@ -139,7 +146,7 @@ body{cursor:var(--cur,auto)}
 #nap{width:100%;height:260px;display:block}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px;color:var(--moss);font-weight:600}
 @media(min-width:900px){.end .in{grid-template-columns:1fr 1fr}#nap{height:340px}}
-@media(max-width:719px){.hero{min-height:790px}.bar{padding-block:12px}#menu{top:64px}.jobs li{grid-template-columns:1fr;padding:20px 0}#words span{font-size:17px}.go{gap:18px}}
+@media(max-width:719px){.hero{min-height:790px}.bar{padding-block:12px}#menu{top:64px}#words span{font-size:17px}.go{gap:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .tip{background:#fffef8;color:#1b2e0f;font:700 14px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.16);white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
 </style>
@@ -191,14 +198,17 @@ body{cursor:var(--cur,auto)}
 </section>
 <section class="in" id="work">
     <div class="head"><h2>Work</h2></div>
-    <ul class="jobs">
-      <li><h3><a href="https://codesxtalha.github.io/media/proomo-intro.webm" target="_blank" rel="noopener">Proomo</a></h3><p>A marketplace where brands find and hire content creators directly. Designed and built alone.</p><p class="with">Django, JavaScript, CI/CD</p></li>
-      <li><h3><a href="https://codesxtalha.github.io/media/ecommerce-demo.webm" target="_blank" rel="noopener">Jewelry and perfume stores</a></h3><p>Two storefronts, each with its own panel for changing products and pages.</p><p class="with">Django, Jinja, JavaScript</p></li>
-      <li><h3>YouTube pipeline for Yoma</h3><p>Merges video and audio, uploads in parallel and retries whatever fails. Designed for 1,500+ uploads a day.</p><p class="with">Python, FFmpeg, YouTube Data API</p></li>
-      <li><h3><a href="https://codesxtalha.github.io/media/ciro.webp" target="_blank" rel="noopener">Ciro</a></h3><p>Crisis alerts on a map, checked by AI before they go out. Built at a hackathon.</p><p class="with">Flask, Flutter, Google Maps</p></li>
-      <li><h3><a href="https://codesxtalha.github.io/media/sharebeam.webp" target="_blank" rel="noopener">ShareBeam</a></h3><p>Sends files and messages between devices on the same network.</p><p class="with">Flutter, Dart, Rust</p></li>
-      <li><h3><a href="https://codesxtalha.github.io/media/blurry.webm" target="_blank" rel="noopener">Blurry</a></h3><p>An iOS camera that blurs faces while you record. Still in progress.</p><p class="with">iOS, face detection</p></li>
-    </ul>
+    <div class="jobs">
+      <a class="job" href="case-study/patiala.html" style="--c:#f58aad;--k:#5c0f31"><div class="shot"><video muted loop playsinline preload="none" poster="media/patiala-poster.webp" aria-label="The Patiala Jewellers website"><source src="media/patiala-demo.webm" type="video/webm"></video></div><h3>Patiala Jewellers</h3><p>Brand, website and print for an Islamabad jeweller, with a panel the owner runs alone. I built a perfume shop the same way.</p><p class="with">Django, JavaScript</p><span class="go-to">Case study →</span></a>
+      <a class="job" href="case-study/ecco.html" style="--c:#cdbbf3;--k:#3f1a63"><div class="shot"><video muted loop playsinline preload="none" poster="media/ecco-poster.jpg" aria-label="Ecco turning typed text into speech"><source src="media/ecco-demo.webm" type="video/webm"></video></div><h3>Ecco</h3><p>Text to speech that runs entirely in the browser, and keeps working offline.</p><p class="with">JavaScript, WebAssembly</p><span class="go-to">Case study →</span></a>
+      <a class="job" href="case-study/blockx.html" style="--c:#b1cde3;--k:#143a5c"><div class="shot"><video muted loop playsinline preload="none" poster="media/blockx-poster.jpg" aria-label="The BlockX browser extension"><source src="media/blockx-demo.webm" type="video/webm"></video></div><h3>BlockX</h3><p>A content blocker built to be harder to switch off than to obey.</p><p class="with">JavaScript, Manifest V3</p><span class="go-to">Case study →</span></a>
+      <a class="job" href="case-study/naveed.html" style="--c:#f7a679;--k:#5a2409"><div class="shot"><video muted loop playsinline preload="none" poster="media/naveed-poster.jpg" aria-label="A draftsman’s website drawing a house"><source src="media/naveed-demo.webm" type="video/webm"></video></div><h3>Naveed Ahmad</h3><p>A draftsman’s portfolio that opens by drawing a house.</p><p class="with">Three.js, JavaScript</p><span class="go-to">Case study →</span></a>
+      <article class="job" style="--c:#fbda6b;--k:#4d3804"><div class="shot"><video muted loop playsinline preload="none" poster="media/proomo-poster.webp" aria-label="The Proomo marketplace"><source src="media/proomo-intro.webm" type="video/webm"><source src="media/proomo-intro.mp4" type="video/mp4"></video></div><h3>Proomo</h3><p>A marketplace where brands find and hire content creators directly. Designed and built alone.</p><p class="with">Django, JavaScript, CI/CD</p></article>
+      <article class="job tall" style="--c:#c1da88;--k:#27400f"><div class="shot"><video muted loop playsinline preload="none" poster="media/blurry-poster.webp" aria-label="Blurry blurring faces while recording"><source src="media/blurry.webm" type="video/webm"><source src="media/blurry.mp4" type="video/mp4"></video></div><h3>Blurry</h3><p>An iOS camera that blurs faces while you record. Still in progress.</p><p class="with">iOS, face detection</p></article>
+      <article class="job" style="--c:#b1cde3;--k:#143a5c"><div class="shot"><img src="media/ciro.webp" width="623" height="408" alt="Ciro: the community feed, the report form and the live map" loading="lazy"></div><h3>Ciro</h3><p>Crisis alerts on a map, checked by AI before they go out. Built at a hackathon.</p><p class="with">Flask, Flutter, Google Maps</p></article>
+      <article class="job" style="--c:#cdbbf3;--k:#3f1a63"><div class="shot"><img src="media/sharebeam.webp" width="617" height="408" alt="ShareBeam: a chat with files, and its settings screens" loading="lazy"></div><h3>ShareBeam</h3><p>Sends files and messages between devices on the same network.</p><p class="with">Flutter, Dart, Rust</p></article>
+    </div>
+    <div class="also"><h3>YouTube pipeline for Yoma</h3><p>Merges video and audio, uploads in parallel and retries whatever fails. Designed for 1,500+ uploads a day.</p><p class="with">Python, FFmpeg, YouTube Data API</p></div>
 </section>
 </div>
 </main>
@@ -1605,6 +1615,10 @@ class Stage{
 size();makeCat();makeDuck();makeGuy();drawScreen();for(const c of document.querySelectorAll('[data-stage]'))stages.push(new Stage(c));if(gl)startGL();plant();fit.observe(hero);guy.F=norm(gDir(.9,-.43,0));for(let i=0;i<50;i++){go('sit');dgo('bob');step(1/60)}plane.t=9;words.forEach(w=>w.t=0);draw();drawShade();dgo('graze');go('sit');run(!mq.matches);document.fonts?.ready.then(()=>{size();plant();for(const c of stages)c.size();if(!raf){draw();drawShade()}});
 window.lawn={hi,hiEl,stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball,ptr,bowl,pond,plane,bf,bf2,fl,bits,mind,yarn,box,mug,jar,pad,stump,board,sack,roll,rideTo,boxGoal,roomy,moveBox,keep,get drag(){return drag},hopDown,duckDown,clear,side,reach,layRoads,letGo,takeBack,over,nope,get mine(){return mine},quiet,inQuiet,way,sdf,get OBS(){return OBS},hopOut,onWords,V,T,DV,A,D,go,dgo,feed,step,draw,drawShade,run,gSpot,gLocal,gAt,terrain,pondD,pace,catSkin,duckSkin,guySkin,get S(){return S},get SG(){return SG},K,cost:()=>cost};   // open the console and try lawn.mind.why
 }
+</script>
+<script>
+// work videos play only while on screen, and not at all for people who asked for less motion
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});document.querySelectorAll('.job video').forEach(v=>io.observe(v))}
 </script>
 </body>
 </html>
