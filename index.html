@@ -435,8 +435,8 @@ const ring=(x,z,r=6,g=46,l=1.1)=>{if(rings.length<24)rings.push({x,z,r:r*S,g:g*S
 const CLIP={                                                   // [where it starts, how long, how loud, whose voice]
   quack:[21.25,.4,.4,'duck'],quack2:[21.9,.82,.4,'duck'],mutter:[22.97,.55,.35,'duck'],mutter2:[23.77,.4,.35,'duck'],excited:[24.42,1.5,.4,'duck'],
   // every cat call is one of two clean meows, a long one and a little one, at its own pitch (the last number)
-  meow:[26.17,1.45,.6,'cat'],call:[26.17,1.45,.6,'cat',.93],little:[27.87,.528,.7,'cat'],mew:[27.87,.528,.7,'cat'],trill:[27.87,.528,.6,'cat',1.22],chirp:[27.87,.528,.55,'cat',1.33],ask:[27.87,.528,.6,'cat',.87],purr:[28.648,3.6,.7,'purr']},
-  HUSH={duck:.5,cat:1,purr:2},WORDS={'meow':'meow','!':'mew','?':'ask','boo':'chirp'},heard={},SND={on:false};   // HUSH: quiet after each voice; WORDS: what a speech word sounds like
+  meow:[26.17,1.45,.6,'cat'],call:[26.17,1.45,.6,'cat',.93],little:[27.87,.528,.7,'cat'],mew:[27.87,.528,.7,'cat'],trill:[27.87,.528,.6,'cat',1.22],chirp:[27.87,.528,.55,'cat',1.33],ask:[27.87,.528,.6,'cat',.87],purr:[28.648,3.6,.7,'purr'],hello:[27.87,.528,.38,'touch',1.06]},   // hello: what a click on him gets, soft
+  HUSH={duck:.5,cat:1,purr:2,touch:.3},WORDS={'meow':'meow','!':'mew','?':'ask','boo':'chirp'},heard={},SND={on:false};   // HUSH: quiet after each voice; WORDS: what a speech word sounds like
 const live=()=>SND.on&&SND.buf&&SND.ctx.state==='running';
 function snd(name,odds=1){                                     // one voice per animal, never on top of itself
   if(!live()||Math.random()>odds)return;const[at,len,vol,who,rate=1]=CLIP[name],t=SND.ctx.currentTime;if(t<(heard[who]||0))return;heard[who]=t+len+HUSH[who];
@@ -952,7 +952,7 @@ function decide(){
 const HOLD={off:.3,heave:.9,cup:.85,skate:.95,stump:.66,tease:.9,beg:.8,yarn:.72,yarnHug:.8,box:.72,stroll:.6,butterfly:.5,gift:.7,race:.6,dip:1.4,shore:1.4,nap:.8,perch:1.2,rest:1.6,keys:.6,sulk:1.2,groom:.45,yum:.6,shadow:.7,tag:.6,fleeDuck:2,lost:.2,sit:.15,greet:.55,drink:.7,watchDuck:.35};   // how much it takes to pull him away
 const FREE=new Set(['rest','sit','off','heave','groom','stretch','race','greet','tag','wiggle','nap','perch','keys','lost','shore','dip','daze','shadow','nibbled','boop','pet','beg','drink','butterfly','gift','yarn','yarnHug','cup','tiptoe','box','stroll','watchDuck','sulk','ambush','fleeDuck','chase','skate','stump','tease']);
 const HEARD={greet:['trill'],gift:['trill'],tag:['trill',.8],chase:['trill',.85],wiggle:['chirp',.5],pounce:['mew',.6],beg:['call'],sniff:['meow'],sulk:['ask'],lost:['ask'],butterfly:['chirp'],shadow:['chirp'],watchDuck:['ask',.6],
-  pet:['purr'],keys:['purr'],yarnHug:['purr',.7],box:['trill',.7],stretch:['mew',.7],nibbled:['mew'],boop:['trill'],daze:['mew'],fleeDuck:['call'],yum:['trill']},
+  keys:['purr'],yarnHug:['purr',.7],box:['trill',.7],stretch:['mew',.7],nibbled:['mew'],boop:['trill'],daze:['mew'],fleeDuck:['call'],yum:['trill']},
   DHEARD={flee:['excited'],charge:['excited',.7],fetch:['quack',.8],nudge:['quack',.5],ballrun:['quack',.6],booped:['quack'],press:['quack2',.7],ride:['quack2',.7],podium:['quack2'],peekbox:['mutter'],yarn:['mutter',.6],parade:['quack2',.6]};
 const go=(s,d={})=>{if(s!==cat.state&&HEARD[s])snd(...HEARD[s]);if(PLAY.has(s))cat.tired=true;if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>{if(onWords(cat))return go('off');if(!cat.tired)return go(decide());cat.tired=false;const long=++games>=longAt;if(long){games=0;longAt=1+floor(Math.random()*3)}go('rest',{long,T:long?rand(14,22):rand(4,7)})};
 function feel(dt){
@@ -1399,7 +1399,7 @@ const told={},hint=(k,s)=>{try{if(localStorage['told-'+k])return;localStorage['t
 const dress=()=>hero.classList.toggle('playing',playing&&fine&&mine);
 function letGo(){if(!mine||!fine)return;mine=false;ptr.zip=0;dress();if(ball.gone)appear(ptr.x,ptr.y);if(ball.held){ball.held=false;ball.grace=0;ball.vx*=.4;ball.vz*=.4;ball.vh=170*S;ball.h+=1}hint('back','click the ball to take it back')}
 function takeBack(){if(mine||!playing)return;mine=true;dress();if(ball.caught){ball.caught=false;go('chase')}for(const w of words)if(w.who==='you')w.t=min(w.t,.2);grab();ball.vh=0;ptr.zip=1;ptr.still=0;mind.focus=min(1,mind.focus+.4)}
-const petHim=()=>{if(FREE.has(cat.state)&&!cat.air&&!cat.hop&&!(cat.up===board)&&cat.state!=='pet')go('pet')},petHer=()=>{if(duck.water>.4)return quack();if(duck.up||duck.in||duck.air)return;quack();dgo('bob')};
+const petHim=()=>{snd('hello');heard.cat=Math.max(heard.cat||0,(SND.ctx?.currentTime||0)+1.5);if(FREE.has(cat.state)&&!cat.air&&!cat.hop&&!(cat.up===board)&&cat.state!=='pet')go('pet')},petHer=()=>{if(duck.water>.4)return quack();if(duck.up||duck.in||duck.air)return;quack();dgo('bob')};
 hero.addEventListener('pointermove',e=>{
   if(!playing||(e.pointerType!=='mouse'&&!ptr.down))return;if(e.pointerType==='mouse'&&!fine){fine=true;dress()}
   const[x,y]=at(e),dx=x-ptr.x,d=ptr.seen?hypot(dx,y-ptr.y):0;ptr.x=x;ptr.y=y;ptr.ui=!!e.target.closest?.('button,a');if(d>.5)ptr.still=0;if(yarn.held||drag)return void(ptr.seen=true);
