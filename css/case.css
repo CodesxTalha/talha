@@ -9,7 +9,8 @@ a{color:inherit}
 .top.in,.foot.in{max-width:calc(1180px + 2 * var(--gut))}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut)}
 .top .name{font-weight:800;font-size:24px;color:var(--ink);text-decoration:none}
-.top .back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.top .back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#e2ebbe;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:background .16s}
+.top .back:hover{background:#fff}
 .sheet{background:var(--sheet);border-radius:clamp(30px,4vw,60px);padding:clamp(40px,5vw,72px) var(--gut)}
 .cs-kind{margin:0;font-weight:700;font-size:15px;color:var(--soft)}
 .cs-title{margin:6px 0 0;font-weight:800;font-size:clamp(46px,7vw,88px);line-height:1;letter-spacing:-.025em;color:var(--grass)}
@@ -61,7 +62,7 @@ a{color:inherit}
 .cs-cta h2{max-width:22em;margin:8px 0 24px;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.12;letter-spacing:-.018em;text-wrap:balance}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:#fffef6;font-weight:700;text-decoration:none;box-shadow:-4px 5px 0 rgba(0,0,0,.2)}
-.btn.ghost{background:rgba(255,254,246,.66);color:var(--ink)}
+.btn.ghost{background:#e2ebbe;color:var(--ink)}.btn.ghost:hover{background:#fff}
 .btn svg,.ar svg{width:12px;height:12px}
 .cs-more{display:inline-block;margin-top:28px;font-weight:700}
 .cs-more small{display:none}
