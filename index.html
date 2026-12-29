@@ -713,7 +713,7 @@ function rebound(b,L){                                         // loose: bounce 
       b.x+=nx*k;b.z+=nz*k;b.h=max(0,b.h+ny*k);const o=q.o&&q.o!==guy&&q.o!==b?q.o:null,v=(b.vx-(o?o.vx:0))*nx+b.vh*ny+(b.vz-(o?o.vz:0))*nz;if(v<0){const J=-v*(v<-130*S?1.5:1);b.vx+=J*nx;b.vh+=J*ny;b.vz+=J*nz;if(o&&!o.held){o.vx-=J*nx*(b===ball?.2:.05);o.vz-=J*nz*(b===ball?.2:.05)}if(b===ball){if(v<-90*S)b.sq=max(b.sq,min(.5,-v/(1300*S)));struck(q,-v)}}}if(!hit)break}
 }
 function underHand(){                                          // held: exactly under the cursor on screen, resting on whatever is really there
-  const b=ball,y=b.sy,L=foes().filter(q=>{const p=pr(q.a),u=pr(q.b),dx=u[0]-p[0],dy=u[1]-p[1],t=clamp(((b.x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1),0,1);return hypot(b.x-p[0]-dx*t,y-p[1]-dy*t)<b.r+max(q.ra,q.rb)+2*S});let h=b.h,on1=null;const P={a:0,b:0,ra:b.r,rb:b.r};
+  const b=ball,y=b.sy,L=foes().filter(q=>q.o||!('xsrd'.includes(q.t)||q.t==='k'&&hypot(q.a[0]-jar.x,q.a[2]-jar.z)<40*S)).filter(q=>{const p=pr(q.a),u=pr(q.b),dx=u[0]-p[0],dy=u[1]-p[1],t=clamp(((b.x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1),0,1);return hypot(b.x-p[0]-dx*t,y-p[1]-dy*t)<b.r+max(q.ra,q.rb)+2*S});let h=b.h,on1=null;const P={a:0,b:0,ra:b.r,rb:b.r};
   for(let i=0;i<48;i++){const c=[b.x,h+b.r,(y+(h+b.r)*CU)/K];P.a=P.b=c;let m=0;for(const q of L){meet(P,q);const s=Z[4]+.6*S-Z[3];if(s>m){m=s;on1=q}}if(m<.12)break;h+=max(m*.8,1.2*S)}
   b.h=h;b.z=(y+(h+b.r)*CU)/K;b.on=on1?on1.o||'kit':null;if(b.on===guy&&h>8*SG&&b.speed>140*S&&guy.state==='type'&&guy.t>2.5){mood('look');guy.jv+=1.5}
 }
@@ -735,7 +735,9 @@ const keepIn=(e,H)=>{                                             // in the box 
   if(M[0]>1e8)return;const go=(lo,hi,l)=>hi-lo>2*l?-(lo+hi)/2:lo<-l?-l-lo:hi>l?l-hi:0,a=go(M[0],M[1],32.4*S),b=go(M[2],M[3],24.4*S);if(a||b)shove(e,H,(a*c-b*n)*.35,(a*n+b*c)*.35)};
 const onto=(e,q)=>q.t==='s'&&(e.up===stump||e.hop?.on===stump)||q.t==='r'&&(e.up===board||e.hop?.on===board);
 const dish=(p,q)=>q.t!=='d'||p.t==='l'||p.t==='t';           // heads may go over a bowl, feet may not go through it
+const covered=e=>{if(e.in||e.hop||e.air||e.up||e.y>8*SG)return false;const c=cos(box.yaw),n=sin(box.yaw),x=(e.x-box.x)/S,z=(e.z-box.z)/S;return abs(x*c+z*n)<37&&abs(z*c-x*n)<29};
 function collide(){
+  if(covered(cat)){cat.in=true;go('sit');hopOut(2*cat.x-box.x,2*cat.z-box.z)}if(covered(duck))duck.in=true;
   HC=catHull(catBones(cat,V));HD=duckHull(duckBones(duck,DV));guySkin.pose(guyBones(),SG);HG=guyHull();HK=kitHull();
   const soft=cat.state==='keys',body=q=>q.t!=='l',up=cat.y>6*SG,nearGuy=e=>hypot(e.x-gAt(20,0,0)[0],e.z-gAt(20,0,0)[2])<230*SG;
   for(let i=0;i<2;i++){
@@ -778,7 +780,7 @@ function roll(goal,top){const b=board,a=atan2(goal[1]-b.z,goal[0]-b.x);b.goal=go
 function rideTo(){                                             // somewhere far, roughly straight ahead or straight back
   const b=board,L=OBS.filter(o=>o.tag!=='board');let q=null,m=0;for(let i=0;i<60;i++){const a=rand(TAU),r=rand(200,680)*S,x=b.x+cos(a)*r,z=b.z+sin(a)*r;if(!lawn(x,z)||L.some(o=>cuts(o,24*S,b.x,b.z,x,z)))continue;const k=(r/S)*(.35+abs(cos(a-b.yaw)));if(k>m){m=k;q=[x,z]}}return q}
 function boardStep(h){
-  const b=board;if(drag?.o===b){dragStep(h);carry(b);return}if(!b.goal&&!b.v&&!b.lean)return;const was=b.goal||b.v;let lean=0;
+  const b=board;if(drag?.o===b){dragStep(h);carry(b);return}if(boardIn(box.x,box.z)){offThings(b);layRoads()}if(!b.goal&&!b.v&&!b.lean)return;const was=b.goal||b.v;let lean=0;
   if(b.goal){b.gt+=h;const w=way(b,...b.goal),d=hypot(b.goal[0]-b.x,b.goal[1]-b.z),q=wrap(atan2(w[1]-b.z,w[0]-b.x)+(b.dir<0?PI:0)-b.yaw),v=min(b.top,d*1.5+40*S)*(1-.6*min(1,abs(q)));b.v+=(v*b.dir-b.v)*min(1,h*1.7);b.yaw+=clamp(q,-1,1)*h*2.7*min(1,.3+abs(b.v)/(90*S));lean=clamp(q*.5,-.24,.24)*b.dir;if(d<46*S||b.gt>8)b.goal=null}
   else{b.v*=exp(-h*1.7);if(abs(b.v)<5*S)b.v=0}
   b.x+=cos(b.yaw)*b.v*h;b.z+=sin(b.yaw)*b.v*h;[b.lean,b.lv]=spring(b.lean,b.lv,lean,90,.5,h);if(abs(b.lean)<.002&&abs(b.lv)<.01)b.lean=b.lv=0;
@@ -789,23 +791,32 @@ function boardStep(h){
 }
 const carry=b=>{for(const e of aboardIt()){const vx=drag?.o===b?drag.vx:cos(b.yaw)*b.v,vz=drag?.o===b?drag.vz:sin(b.yaw)*b.v;e.x=b.x;e.z=b.z;e.vx=e.wx=vx;e.vz=e.wz=vz}};
 function offThings(b){                                         // it stops at the edge of the lawn and bumps off whatever stands there
-  let hit=0;const x=clamp(b.x,48*S,W-48*S),z=clamp(b.z,ZT+16*S,ZB-20*S);if(x!==b.x||z!==b.z){b.x=x;b.z=z;hit=1}for(const o of OBS){if(o.tag==='board'||o.tag==='quiet')continue;const q=sdf(o,b.x,b.z);if(q<13*S){const a=sdf(o,b.x+1,b.z)-sdf(o,b.x-1,b.z),c=sdf(o,b.x,b.z+1)-sdf(o,b.x,b.z-1),l=hypot(a,c)||1;b.x+=a/l*(13*S-q);b.z+=c/l*(13*S-q);hit=1}}return hit}
+  let hit=0;const x=clamp(b.x,48*S,W-48*S),z=clamp(b.z,ZT+16*S,ZB-20*S);if(x!==b.x||z!==b.z){b.x=x;b.z=z;hit=1}for(const o of OBS){if(o.tag==='board'||o.tag==='quiet')continue;for(const k of[-24,-12,0,12,24]){const px=b.x+cos(b.yaw)*k*S,pz=b.z+sin(b.yaw)*k*S,q=sdf(o,px,pz);if(q<11*S){const g=gradOf(o,px,pz);b.x+=g[0]*(11*S-q);b.z+=g[1]*(11*S-q);hit=1}}}return hit}
 const ridingYaw=()=>board.yaw+(board.dir<0?PI:0);
 
 /* ───────── moving things about, and finding them where they were left ───────── */
 const ownOBS=tag=>OBS.find(o=>o.tag===tag);
-const roomy=(x,z,m=43)=>x>62*S&&x<W-62*S&&z>ZT+38*S&&z<ZB-42*S&&!(x<HX+72*S&&z*K<HY+58*S)&&OBS.every(o=>o.tag==='box'||sdf(o,x,z)>m*S);   // is there space for the box here
+const roomy=(x,z,m=43)=>x>62*S&&x<W-62*S&&z>ZT+38*S&&z<ZB-42*S&&!(x<HX+72*S&&z*K<HY+58*S)&&!boardIn(x,z)&&OBS.every(o=>o.tag==='box'||o.tag==='board'||[-42,-21,0,21,42].every(i=>[-33,-16,0,16,33].every(j=>sdf(o,x+(i*cos(box.yaw)-j*sin(box.yaw))*S,z+(i*sin(box.yaw)+j*cos(box.yaw))*S)>(m-33)*S)));   // is there space for the box here
 function moveBox(dx,dz){                                       // whoever is in it comes along
   box.x+=dx;box.z+=dz;const o=ownOBS('box');if(o){o.x=box.x;o.z=box.z;o.c=cos(box.yaw);o.s=sin(box.yaw)}for(const e of[cat,duck])if(e.in){e.x+=dx;e.z+=dz;for(const f of e.feet){f.x+=dx;f.z+=dz;f.fx+=dx;f.fz+=dz}}}
 function boxGoal(){for(let i=0;i<40;i++){const a=rand(TAU),l=rand(70,230)*S,r=70*S;if(!clear(box.x-cos(a)*r,box.z-sin(a)*r,8))continue;let k=0;while(k<l&&roomy(box.x+cos(a)*(k+14*S),box.z+sin(a)*(k+14*S)))k+=14*S;if(k>55*S)return[a,k]}return null}
 let drag=null;                                                 // what your hand is holding: the skateboard or the box
+const solids=()=>{const d=(o,r)=>({x:o.x,z:o.z,r:r*S,kz:1}),q=(o,hx,hz)=>({x:o.x,z:o.z,c:cos(o.yaw),s:sin(o.yaw),hx:hx*S,hz:hz*S});return[q(box,44,34),q(board,29,9),d(stump,25),d(bowl,17),d(jar,18),d(pad,17)]};
+const gradOf=(o,x,z)=>{const a=sdf(o,x+1,z)-sdf(o,x-1,z),b=sdf(o,x,z+1)-sdf(o,x,z-1),l=hypot(a,b)||1;return[a/l,b/l]};
+function slide(x,z,x1,z1,r){                                   // from here towards there, rolling round whatever is in the way
+  const L=solids(),n=clamp(Math.ceil(hypot(x1-x,z1-z)/(8*S)),1,60),push=()=>{let g=null;for(const o of L){const q=sdf(o,x,z)-r;if(q<0){g=gradOf(o,x,z);x-=g[0]*q;z-=g[1]*q}}return g};
+  for(let i=0;i<n;i++){const dx=(x1-x)/(n-i),dz=(z1-z)/(n-i);x+=dx;z+=dz;const g=push();if(g){const step=min(8*S,hypot(x1-x,z1-z)),side=sg(-g[1]*(x1-x)+g[0]*(z1-z));x-=g[1]*side*step*.5;z+=g[0]*side*step*.5;push()}}
+  return[x,z]}
+const boardIn=(x,z)=>{const o={x,z,c:cos(box.yaw),s:sin(box.yaw),hx:40*S,hz:32*S};return[-24,-12,0,12,24].some(k=>sdf(o,board.x+cos(board.yaw)*k*S,board.z+sin(board.yaw)*k*S)<11*S)};
 const under=o=>{const h=o===box?15:8,x=ptr.x,z=(ptr.y+h*S*CU)/K,c=cos(o.yaw),s=sin(o.yaw),X=x-o.x,Zz=z-o.z;return[(X*c+Zz*s)/S,(-X*s+Zz*c)/S,x,z]};
 const onIt=o=>{const[a,b]=under(o);return o===box?abs(a)<37&&abs(b)<33:abs(a)<34&&abs(b)<15};
 function take(o){const u=under(o);drag={o,dx:o.x-u[2],dz:o.z-u[3],vx:0,vz:0,far:0,at:now,u};if(o===board){o.goal=null;o.v=0}layRoads()}
 function dragStep(h){
   const d=drag;if(!d)return;const o=d.o,u=under(o),k=1-exp(-h*(o===box?9:16));let x=(u[2]+d.dx-o.x)*k,z=(u[3]+d.dz-o.z)*k;d.far+=hypot(x,z);d.vx=lerp(d.vx,x/h,.35);d.vz=lerp(d.vz,z/h,.35);
-  if(o===box){const m=roomy(o.x,o.z,34)?34:-99;if(!roomy(o.x+x,o.z+z,m)){if(abs(x)>.2&&roomy(o.x+x,o.z,m))z=0;else if(abs(z)>.2&&roomy(o.x,o.z+z,m))x=0;else x=z=0}moveBox(x,z);return}
+  if(o===box){if(roomy(o.x,o.z,34)&&!roomy(o.x+x,o.z+z,34)){if(abs(x)>.2&&roomy(o.x+x,o.z,34))z=0;else if(abs(z)>.2&&roomy(o.x,o.z+z,34))x=0;else x=z=0}moveBox(x,z);shooOut();return}
   o.x+=x;o.z+=z;const v=hypot(d.vx,d.vz);if(v>50*S){let q=wrap(atan2(d.vz,d.vx)-o.yaw);if(abs(q)>PI/2)q=wrap(q+PI);o.yaw+=q*min(1,h*5)}offThings(o)}
+function shooOut(){                                           // a box set down on a ball nudges it out of the way
+  const o=solids()[0];for(const b of[ball,yarn]){if(b.held||b.caught||b.gone||b.h>30*S)continue;const q=sdf(o,b.x,b.z)-b.r;if(q<0){const g=gradOf(o,b.x,b.z);b.x-=g[0]*q;b.z-=g[1]*q}}}
 function letIt(){                                              // let go and it rolls on; a click is a kick
   const d=drag;if(!d)return;drag=null;const o=d.o;if(o===board){const c=cos(o.yaw),s=sin(o.yaw);o.v=clamp(d.far<6*S&&now-d.at<.4?-sg(d.u[0])*330*S:d.vx*c+d.vz*s,-470*S,470*S);o.cool=0;delete nope.skate;mind.play=max(mind.play,.7);if(FREE.has(cat.state)&&!cat.up&&!cat.in&&!['toBowl','eat','nap'].includes(cat.state)&&dist(cat,o)<700*S)go('skate',{m:'ride'})}
   else{mind.curious=1;seen.box=-99;box.cool=now+20}layRoads();keep()}
@@ -1180,7 +1191,7 @@ function ballStep(h){
   const b=ball,px=b.x,pz=b.z;ptr.shake=max(0,ptr.shake-h*.9);b.size+=((ptr.ui&&b.held?0:1)-b.size)*min(1,h*20);if(b.caught){b.speed*=.8;return}
   if(b.gone){if(b.exit){b.x+=(b.exit.x-b.x)*min(1,h*11);b.z+=(b.exit.y/K-b.z)*min(1,h*11)}}
   else if(b.held){                                             // under your hand it stays exactly under your hand, and rolls up over whoever is lying there
-    if(ptr.ui||ptr.zip){const k=exp(-h*(ptr.zip?13:20));ptr.ox*=k;ptr.oy*=k;if(abs(ptr.ox)+abs(ptr.oy)<2)ptr.zip=0}const x=clamp(ptr.x+ptr.ox,b.r,W-b.r),y=clamp(ptr.y+ptr.oy,b.r,H-b.r);const f=floorAt(x,(y+b.r*CU)/K),mx=x-b.x,mz=(y-(b.z*K-(b.h+b.r)*CU))/K;b.h=f+(max(f,b.h)-f)*exp(-h*14);b.x=x;b.sy=y;b.z=(y+(b.h+b.r)*CU)/K;b.vx=lerp(b.vx,mx/h,.3);b.vz=lerp(b.vz,mz/h,.3);b.speed=lerp(b.speed,hypot(mx,mz)/h,.25);spin(mz/b.r*(b.wet>.5?.25:1),0,-mx/b.r*(b.wet>.5?.25:1));if(b.wet>.5&&b.speed>50*S&&Math.random()<h*min(9,b.speed/(45*S)))ring(b.x,b.z,8,38);
+    if(ptr.ui||ptr.zip){const k=exp(-h*(ptr.zip?13:20));ptr.ox*=k;ptr.oy*=k;if(abs(ptr.ox)+abs(ptr.oy)<2)ptr.zip=0}let x=clamp(ptr.x+ptr.ox,b.r,W-b.r),y=clamp(ptr.y+ptr.oy,b.r,H-b.r);{const[a,c]=slide(b.x,b.z-b.h*CU/K,x,(y+b.r*CU)/K,b.r*.85);x=a;y=c*K-b.r*CU}const f=floorAt(x,(y+b.r*CU)/K),mx=x-b.x,mz=(y-(b.z*K-(b.h+b.r)*CU))/K;b.h=f+(max(f,b.h)-f)*exp(-h*14);b.x=x;b.sy=y;b.z=(y+(b.h+b.r)*CU)/K;b.vx=lerp(b.vx,mx/h,.3);b.vz=lerp(b.vz,mz/h,.3);b.speed=lerp(b.speed,hypot(mx,mz)/h,.25);spin(mz/b.r*(b.wet>.5?.25:1),0,-mx/b.r*(b.wet>.5?.25:1));if(b.wet>.5&&b.speed>50*S&&Math.random()<h*min(9,b.speed/(45*S)))ring(b.x,b.z,8,38);
   }else{
     b.grace-=h;b.x+=b.vx*h;b.z+=b.vz*h;const w=pondD(b.x,b.z)<.98,g=floorAt(b.x,b.z);
     if(b.h>g||b.vh>0){b.vh-=1500*S*h;b.h+=b.vh*h;if(b.h<=g){b.h=g;if(w){for(let i=0;i<3;i++)ring(b.x,b.z,6+i*7,56);puff('drop',[b.x,2,b.z],8,{s:70,up:150});b.bv-=clamp(-b.vh*.45,30*S,150*S);b.vh=0;b.vx*=.42;b.vz*=.42}else if(b.vh<-110*S){b.sq=clamp(-b.vh/(1300*S),.08,.6);if(b.vh<-260*S)puff('grass',[b.x,g,b.z],3,{s:60,up:80});b.vh*=-.56;b.vx*=.84;b.vz*=.84}else b.vh=0}}
@@ -1191,7 +1202,7 @@ function ballStep(h){
   [b.sq,b.sv]=spring(b.sq,b.sv,0,900,.32,h);if(b.held)return;const dx=b.x-px,dz=b.z-pz;b.speed=lerp(b.speed,hypot(dx,dz)/h,.25);const k=b.wet>.5?.2:1;spin(dz/b.r*k,0,-dx/b.r*k);
 }
 function yarnStep(h){                                          // rolls, stops soon, and drags its string through the grass
-  const y=yarn,px=y.x,pz=y.z,n=Math.ceil(h/.009);h/=n;if(y.held&&!y.caught){const k=1-exp(-h*n*22),x=clamp(ptr.x,y.r,W-y.r),q=clamp((ptr.y+y.r*CU)/K,ZT-6*S,ZB),dx=(x-y.x)*k,dz=(q-y.z)*k;y.x+=dx;y.z+=dz;y.h=0;y.vx=lerp(y.vx,dx/(h*n),.4);y.vz=lerp(y.vz,dz/(h*n),.4);const p=pondD(y.x,y.z);if(p<1.08){const a=atan2(y.z-pond.z,y.x-pond.x),k=(1.08-p)*pond.rx;y.x+=cos(a)*k;y.z+=sin(a)*k}}
+  const y=yarn,px=y.x,pz=y.z,n=Math.ceil(h/.009);h/=n;if(y.held&&!y.caught){const k=1-exp(-h*n*22),x=clamp(ptr.x,y.r,W-y.r),q=clamp((ptr.y+y.r*CU)/K,ZT-6*S,ZB),tx=(x-y.x)*k,tz=(q-y.z)*k,[ax,az]=slide(y.x,y.z,y.x+tx,y.z+tz,y.r*.9),dx=ax-y.x,dz=az-y.z;y.x=ax;y.z=az;y.h=0;y.vx=lerp(y.vx,dx/(h*n),.4);y.vz=lerp(y.vz,dz/(h*n),.4);const p=pondD(y.x,y.z);if(p<1.08){const a=atan2(y.z-pond.z,y.x-pond.x),k=(1.08-p)*pond.rx;y.x+=cos(a)*k;y.z+=sin(a)*k}}
   else if(!y.caught)for(let i=0;i<n;i++){y.x+=y.vx*h;y.z+=y.vz*h;if(y.h>0||y.vh>0){y.vh-=1500*S*h;y.h=max(0,y.h+y.vh*h);if(!y.h)y.vh=y.vh<-90*S?-y.vh*.35:0}else{const f=exp(-h*1.75);y.vx*=f;y.vz*=f}
     const L=[...HC.filter(q=>q.t!=='l'),...HD.filter(q=>q.t!=='l'&&q.t!=='w'&&q.t!=='b'),...HG,...HK];if(!ball.gone&&!ball.caught)L.push(orbCap(ball));rebound(y,L);
     const p=pondD(y.x,y.z);if(p<1.12){const a=atan2(y.z-pond.z,y.x-pond.x),k=(1.12-p)*pond.rx*.6;y.x+=cos(a)*k;y.z+=sin(a)*k;const v=y.vx*cos(a)+y.vz*sin(a);if(v<0){y.vx-=cos(a)*v*1.4;y.vz-=sin(a)*v*1.4}}if(inQuiet(y.x,y.z,8)){const[u,w]=gLocal(y.x,y.z),o=[[u-quiet.u0+8,-1,0],[quiet.u1+8-u,1,0],[w-quiet.w0+8,0,-1]].sort((a,b)=>a[0]-b[0])[0],q=gSpot(u+o[1]*o[0],w+o[2]*o[0]);y.x=q[0];y.z=q[1];y.vx*=-.3;y.vz*=-.3}
