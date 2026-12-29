@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Talha Khalid, web design and development</title>
 <meta name="description" content="Talha Khalid designs and builds websites, online stores and web apps with Python and Django, from Islamabad.">
-<meta name="claude:search" content="Portfolio of Talha Khalid, a web designer and full-stack Python developer in Islamabad: web design in Figma and Framer, Django and Flask web apps, online stores, automation. The hero is a living lawn seen from above: the headline is made of real grass, the cursor is a football, a black cat called Nori and a white duck called Mochi play, sleep, ride a skateboard, press the button that pours their food and push his coffee cup. Middle click lets go of the football. Six illustrated cards (design, web development, website speed, mobile apps, automation, hosting), selected work and contact.">
+<meta name="claude:search" content="Portfolio of Talha Khalid, a web designer and full-stack Python developer in Islamabad: web design in Figma and Framer, Django and Flask web apps, online stores, automation. The hero is a living lawn seen from above: the headline is made of real grass, click the football and it becomes your cursor, a black cat called Nori and a white duck called Mochi play, sleep, ride a skateboard, press the button that pours their food and push his coffee cup. Middle click lets go of the football. Six illustrated cards (design, web development, website speed, mobile apps, automation, hosting), selected work and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a9c750">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -132,6 +132,7 @@ body{cursor:var(--cur,auto)}
 @media(max-width:719px){.hero{min-height:790px}.bar{padding-block:14px}.jobs li{grid-template-columns:1fr;padding:20px 0}#words span{font-size:17px}.go{gap:18px}}
 @media(max-width:400px){.bar nav a{padding:0 9px;font-size:15px}.bar nav{margin-right:-9px;gap:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.tip{background:#fffef8;color:#1b2e0f;font:700 14px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:12px;box-shadow:0 3px 0 rgba(40,66,12,.25);white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
 </style>
 </head>
 <body>
@@ -427,7 +428,7 @@ const KIND={kib:0,steam:0,drop:0,grass:1,crumb:0,heart:2,star:3,z:4},HUES={kib:[
 const puff=(kind,p,n,o={})=>{for(let i=0;i<n&&bits.length<110;i++){const a=rand(TAU),s=rand(.2,1)*(o.s||60)*S;bits.push({kind,x:p[0]+rand(-1,1)*(o.w||4)*S,y:p[1],z:p[2]+rand(-1,1)*(o.w||4)*S,vx:cos(a)*s+(o.vx||0),vz:sin(a)*s+(o.vz||0),vy:rand(.4,1)*(o.up||120)*S,a:kind==='heart'||kind==='z'?rand(-.2,.2):rand(TAU),va:kind==='heart'||kind==='z'?0:rand(-8,8),t:0,life:rand(.7,1.1)*(o.life||.6),r:rand(.8,1.2)*(o.r||1),wait:o.dly?i*o.dly:0})}};
 const ring=(x,z,r=6,g=46,l=1.1)=>{if(rings.length<24)rings.push({x,z,r:r*S,g:g*S,t:0,l})};
 const wordEls=[0,1,2,3].map(()=>$('#words').appendChild(document.createElement('span'))),words=[];
-const say=(who,s,t=1)=>{for(const w of words)if(w.who===who)w.t=0;let el=wordEls.find(e=>!words.some(w=>w.el===e&&w.t>0))||wordEls[0];el.textContent=s;words.push({who,el,t,a:0,big:s.length<2})};
+const say=(who,s,t=1)=>{for(const w of words)if(w.who===who)w.t=0;let el=wordEls.find(e=>!words.some(w=>w.el===e&&w.t>0))||wordEls[0];el.textContent=s;el.classList.toggle('tip',who==='ball');words.push({who,el,t,a:0,big:s.length<2})};
 
 /* ───────── legs ───────── */
 const ik=(a,b,l1,l2,pole)=>{let d=sub(b,a),D=hypot(...d)||.01;const m=(l1+l2)*.996;if(D>m){d=d.map(n=>n*m/D);D=m;b=add(a,d)}const n=d.map(q=>q/D),k=clamp((l1*l1-l2*l2+D*D)/(2*D),-l1,l1),h=sqrt(max(0,l1*l1-k*k)),o=norm(add(pole,n,-dot(pole,n)));return[[0,1,2].map(i=>a[i]+n[i]*k+o[i]*h),b]};
@@ -1251,7 +1252,7 @@ function rest(h){
     if(p.kind==='kib'){p.vy-=900*S*h;p.x+=p.vx*h;p.z+=p.vz*h;p.y+=p.vy*h;p.a+=p.va*h;const f=hypot(p.x-bowl.x,p.z-bowl.z)<15*S?(4+bowl.level*5)*S:1.6*S;if(p.y<f&&p.vy<0){p.y=f;if(p.hop-->0){p.vy*=-.42;p.vx*=.55;p.vz*=.55}else{p.vx=p.vz=p.vy=0;p.va=0;if(hypot(p.x-bowl.x,p.z-bowl.z)<15*S&&bowl.level>.9)p.t=p.life}}continue}
     if(p.kind==='steam'){p.x+=sin(p.t*3+p.r*9)*5*SG*h;p.y+=p.vy*h;p.x-=5*SG*h;continue}
     if(soft){p.vx*=exp(-h*2.4);p.vz*=exp(-h*2.4);p.vy=lerp(p.vy,26*S,min(1,h*3));p.x+=sin(p.t*5+p.a*9)*14*S*h}else p.vy-=700*S*h;p.x+=p.vx*h;p.z+=p.vz*h;p.y+=p.vy*h;p.a+=p.va*h}
-  for(let i=words.length;i--;){const w=words[i];w.t-=h;w.a=min(1,w.a+h*9);if(w.t<=0){w.el.style.opacity=0;words.splice(i,1);continue}if(w.who==='you'){w.el.style.opacity=min(1,w.t*4,w.a);w.el.style.transform=`translate(${clamp(ptr.x+24,10,max(10,W-w.el.offsetWidth-14))}px,${clamp(ptr.y+22,10,H-34)}px)`;continue}const p=pr(w.who==='guy'?guy.head:w.who==='duck'?duck.head:cat.head),o=(w.a<1?1+sin(w.a*PI)*.3:1)*w.a*(w.big?1.4:1);w.el.style.opacity=min(1,w.t*5);w.el.style.transform=`translate(${clamp(p[0]+(w.big?15:20)*S,8,W-90)}px,${max(8,p[1]-(w.who==='guy'?34*SG:(w.big?62:50)*S))}px) rotate(${w.big?7:-3}deg) scale(${o})`}
+  for(let i=words.length;i--;){const w=words[i];w.t-=h;w.a=min(1,w.a+h*9);if(w.t<=0){w.el.style.opacity=0;words.splice(i,1);continue}if(w.who==='you'){w.el.style.opacity=min(1,w.t*4,w.a);w.el.style.transform=`translate(${clamp(ptr.x+24,10,max(10,W-w.el.offsetWidth-14))}px,${clamp(ptr.y+22,10,H-34)}px)`;continue}if(w.who==='ball'){if(ball.gone||mine){w.t=0;continue}const q=pr([ball.x,ball.h+2*ball.r,ball.z]);w.el.style.opacity=min(1,w.t*4,w.a);w.el.style.transform=`translate(${clamp(q[0]-w.el.offsetWidth/2,8,W-w.el.offsetWidth-8)}px,${max(8,q[1]-w.el.offsetHeight-10)}px)`;continue}const p=pr(w.who==='guy'?guy.head:w.who==='duck'?duck.head:cat.head),o=(w.a<1?1+sin(w.a*PI)*.3:1)*w.a*(w.big?1.4:1);w.el.style.opacity=min(1,w.t*5);w.el.style.transform=`translate(${clamp(p[0]+(w.big?15:20)*S,8,W-90)}px,${max(8,p[1]-(w.who==='guy'?34*SG:(w.big?62:50)*S))}px) rotate(${w.big?7:-3}deg) scale(${o})`}
 }
 function feed(){pad.t=now;ask(false);if(topUp(sack))bowl.pour=2.75}   // press, up, over, rattle
 
@@ -1359,7 +1360,7 @@ function size(){
 /* ───────── your hand ───────── */
 const mq=matchMedia('(prefers-reduced-motion:reduce)');let fine=matchMedia('(pointer:fine)').matches;
 const at=e=>{const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const grip=$('#grip'),grip2=$('#grip2');let tap=null,mine=true,hintT=0;   // mine: the football is your cursor
+const grip=$('#grip'),grip2=$('#grip2');let tap=null,mine=false,hintT=0;   // mine: the football is your cursor. It starts on the grass; a click picks it up
 /* The other cursor is a picture handed to the browser, so the system moves it, not this page: it can't lag. */
 {const draw=(z,c)=>{const k=document.createElement('canvas'),g=k.getContext('2d');k.width=k.height=32*z;g.scale(z,z);g.lineJoin=g.lineCap='round';const p=(dx,dy)=>{g.beginPath();g.moveTo(5+dx,4+dy);g.lineTo(24.5+dx,12.4+dy);g.lineTo(15.6+dx,15.4+dy);g.lineTo(11.6+dx,24+dy);g.closePath()};g.lineWidth=5;p(-1.6,2.4);g.strokeStyle=g.fillStyle='rgba(40,66,12,.3)';g.stroke();p(0,0);g.strokeStyle='#fffef6';g.stroke();g.lineWidth=1.4;g.strokeStyle=g.fillStyle=c;g.fill();g.stroke();return`url(${k.toDataURL()})`},set=(n,c,f)=>{const a=draw(1,c),b=`image-set(${a} 1x,${draw(2,c)} 2x) 4 3,${f}`;document.documentElement.style.setProperty(n,CSS.supports?.('cursor',b)?b:`${a} 4 3,${f}`)};set('--cur','#18310f','auto');set('--hot','#e8462f','pointer')}
 const over=(x,y)=>{const L=[];const t=(n,p,r)=>{const q=pr(p),d=hypot(x-q[0],y-q[1]);if(d<r)L.push([d/r,n])};if(!ball.gone)t('ball',[ball.x,ball.h+ball.r-ball.sink,ball.z],ball.r+9*S);t('yarn',[yarn.x,yarn.h+yarn.r,yarn.z],yarn.r+9*S);t('cat',cat.head,25*S);t('duck',duck.head,17*S);return L.sort((a,b)=>a[0]-b[0])[0]?.[1]||(onIt(board)?'board':onIt(box)?'box':undefined)};
@@ -1389,6 +1390,8 @@ const up=e=>{
 hero.addEventListener('pointerup',up);hero.addEventListener('pointercancel',up);
 hero.addEventListener('mousedown',e=>{if(e.button===1&&playing&&!e.target.closest('a,button')){e.preventDefault();[ptr.x,ptr.y]=at(e);mine?letGo():takeBack()}});
 const gone=e=>{if(!playing||e.pointerType!=='mouse'||!ptr.seen||!mine)return;const[x,y]=at(e);ptr.down=ptr.ui=false;if(ball.caught)go('chase');const l=[x,W-x,y,H-y],i=l.indexOf(min(...l)),o=90;Object.assign(ball,{gone:true,held:false,caught:false,exit:{x:i===0?-o:i===1?W+o:clamp(x,0,W),y:i===2?-o:i===3?H+o:clamp(y,0,H)}})};hero.addEventListener('pointerleave',gone);
+/* how to pick the ball up: said on the first visit, then every 5 to 10 loads */
+setTimeout(()=>{if(!playing||mine)return;let n=0;try{n=+localStorage['ball-tip']||0}catch{}const due=n<=0;try{localStorage['ball-tip']=due?floor(rand(5,11))-1:n-1}catch{}if(due)say('ball',fine?'click to grab the football':'drag the football',12)},1400);
 $('#play').addEventListener('click',()=>run(true));const fb=$('#feed'),ask=on=>fb.classList.toggle('ask',on);setTimeout(()=>{if(sack.t>90){ask(true);setTimeout(ask,7000,false)}},1600);fb.addEventListener('click',feed);for(const[e,v]of[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])fb.addEventListener(e,()=>pad.hot=v);addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='f')feed();if(e.key==='c'&&playing)mine?letGo():takeBack();if(e.key==='p')run(!playing)});document.addEventListener('visibilitychange',()=>{keep();tick()});addEventListener('pagehide',keep);
 const seenIt=new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;peep=e.at(-1).intersectionRatio;tick()},{threshold:[0,.2,.4,.6]});seenIt.observe(hero);
 let rs=0;const fit=new ResizeObserver(()=>{if(hero.clientWidth===W&&hero.clientHeight===H)return;cancelAnimationFrame(rs);rs=requestAnimationFrame(()=>{size();if(!raf){draw();drawShade()}})});
