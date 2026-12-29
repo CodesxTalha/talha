@@ -1158,25 +1158,28 @@ const A={
     const home=d.ph==='fetch'||d.ph==='back',[hx,hy]=hiHome();
     const wx=home?hx:clamp(ptr.x+(d.miss??=rand(-22,22)),hw+12,W-hw-12),wy=home?hy:clamp(ptr.y+44,100,H-40);          // where the button should end up
     const paws=d.paws=!home,hgt=paws?7:14;                                                  // bringing it: lying on it. Taking it back: in his teeth
-    const u=atan2(wy-by,wx-bx),L=paws?hw*.68+34*S:hw*.85+22*S;                                                                        // the way it has to go, and how far his nose is from its middle
+    if(d.via&&hypot(d.via[0]-bx,d.via[1]-by)<60*S){d.via=0;d.bh=0}
+    const[ax,ay]=home&&d.via?d.via:[wx,wy],u=atan2(ay-by,ax-bx),L=paws?hw*.68+34*S:hw*.85+22*S;                                                                        // the way it has to go, and how far his nose is from its middle
     if(d.ph==='go'||d.ph==='fetch'){const side=paws?-1:1,gx=bx+side*cos(u)*L,gz=(by+side*sin(u)*L*.6+hgt*S*CU)/K;   // behind it to push it along; beyond it to pull it in his teethT.pup=1;T.tA=1.4;
       if(!d.near){lookAt(bx,8*S,by/K);if(travel(gx,gz,270,11)||hypot(gx-cat.x,gz-cat.z)<20*S)d.near=t;else if(t-(d.s||0)>16)next();return}
       stop();cat.fy=angTo(cat,{x:bx,z:by/K});if(paws){d.reach=39;pawsOn(d,0)}else pose('crouch',{pup:1,hy:11,mouth:.5});
       if(t-d.near>.45){d.ph=d.ph==='go'?'drag':'back';d.held=t;d.from=[bx,by];if(d.ph==='drag')snd('meow')}return}
     if(d.ph==='drag'||d.ph==='back'){
       const beat=((t-d.held)%.8)/.8,f=beat<.7?sin(beat/.7*PI):0;                                                      // tug, breathe, tug
-      const there=hypot(wx-bx,wy-by)<(home?24:40);
-      if(hi.over&&!home){stop();cat.back=!paws}
-      else if(!there&&t-d.held>.35){if(paws){const r=90*S-L;travel(bx+cos(u)*r,(by+sin(u)*r*.6+hgt*S*CU)/K,140+240*f,6)}   // bringing it, he only ever goes forwards
+      const there=hypot(wx-bx,wy-by)<(home?24:40)||!home&&hi.over&&t-d.held>.35;      // under your hand: delivered
+      if(!there&&t-d.held>.35){if(paws){const r=90*S-L;travel(bx+cos(u)*r,(by+sin(u)*r*.6+hgt*S*CU)/K,140+240*f,6)}   // bringing it, he only ever goes forwards
         else{travel(bx+cos(u)*(L+60*S),(by+sin(u)*(L+60*S)*.6+hgt*S*CU)/K,(70+170*f)*1.25,6);cat.back=true;if(hypot(cat.wx,cat.wz)>4)cat.fy=atan2(-cat.wz,-cat.wx)}}
       else{stop();cat.back=!paws}
       if(paws){d.reach=39-f*5;pawsOn(d,f)}else pose('stand',{py:40+f*2,cy:31-f*3,px:-25-f*3,cx:21,hx:13,hy:12+f*2,nod:-.12,earB:.3+.2*f,lid:1-.3*f,mouth:.3,pup:.8,tilt:.25,tA:1.2});cat.swish=1.2;
       const left=hypot(wx-bx,wy-by);if(d.bh!==d.held||left<d.best-6){d.bh=d.held;d.best=left;d.bt=t}const stuck=!hi.over&&t-d.bt>2.2;   // the pond, say, is in the way
-      if(!there&&home&&(stuck||t-d.held>18))return next();
+      if(!there&&home&&stuck&&d.via===undefined){d.via=[max(bx,pond.x+pond.rx)+130*S,max(hy+40,(pond.z-pond.rz)*K-90*S)];d.bh=0;return}      // something in the way home: go round
+      if(!there&&home&&(stuck||t-d.held>30))return next();
       if(there||stuck||t-d.held>18){if(home){d.ph='done';hi.x=hi.y=0}else{d.ph='wait';d.w=t}d.held=0}return}
-    if(d.ph==='wait'){const k=t-d.w;stop();cat.fy=angTo(cat,{x:ptr.x,z:ptr.y/K});lookMe();pose('sit',{pup:1,smile:k%3>2.2?1:0,hroll:sin(t*2.4)*.14});if(k%2.6>2.1)paw(0,40,20,6,1);
-      if(k>.6&&k-cat.dt<=.6)snd('ask');if(hi.over)d.w=t-min(k,2);
-      else if(k>1.2&&!d.again&&hypot(ptr.x-bx,ptr.y-by)>240){d.again=1;d.ph='go';d.near=0;d.s=t}                           // you moved: one more try
+    if(d.ph==='wait'){const k=t-d.w;d.off??=[cat.x-cos(cat.yaw)*80*S,cat.z-sin(cat.yaw)*80*S];
+      if(k<1.1){travel(...d.off,140,8);cat.back=true;cat.fy=angTo(cat,{x:bx,z:by/K});return}                        // he gets off it, so it is all yours
+      stop();cat.fy=angTo(cat,{x:ptr.x,z:ptr.y/K});lookMe();pose('sit',{pup:1,smile:k%3>2.2?1:0,hroll:sin(t*2.4)*.14});if(k%2.6>2.1)paw(0,40,20,6,1);
+      if(k>.6&&k-cat.dt<=.6)snd('ask');if(hi.over){if(k>6)return next()}                                                // still under your hand: he leaves it with you
+      else if(k>1.2&&!d.again&&hypot(ptr.x-bx,ptr.y-by)>240){d.again=1;d.ph='go';d.near=0;d.s=t;d.off=null}                           // you moved: one more try
       else if(k>5){d.ph='fetch';d.near=0;d.s=t}return}                                                                     // no takers: he puts it back
     next()},
   nab(t){                                                      // one hard swat, and your cursor slides across the grass onto Say hi
@@ -1194,15 +1197,14 @@ const A={
   pet(t){stop();toward(PI/2);lookMe();pose(cat.y>4?'loaf':'sit',{smile:1,hroll:sin(t*2.6)*.18});T.hy+=sin(t*3)*1.2;if(floor(t*2.2)>(cat.d.n||0)){cat.d.n=floor(t*2.2);hearts(1)}if(t>1.9)next()},
 };
 /* the Say hi button can be towed: hi.x, hi.y are how far it is from its own place */
-const hiEl=$('#hi'),hi={x:0,y:0,over:false,wait:rand(16,28),w:0};
+const hiEl=$('#hi'),hi={x:0,y:0,get over(){const[x,y]=hiAt();return ptr.seen&&Math.abs(ptr.x-x)<hiEl.offsetWidth/2+4&&Math.abs(ptr.y-y)<hiEl.offsetHeight/2+4},wait:rand(16,28),w:0};
 const hiAt=()=>{const p=hiEl.offsetParent;return[p.offsetLeft+hiEl.offsetLeft+hiEl.offsetWidth/2+hi.x,p.offsetTop+hiEl.offsetTop+hiEl.offsetHeight/2+hi.y]};   // in the lawn's own pixels
-hiEl.addEventListener('pointerenter',()=>hi.over=true);hiEl.addEventListener('pointerleave',()=>hi.over=false);
-hiEl.addEventListener('click',()=>{hi.over=false;hi.x=hi.y=0;hiEl.classList.remove('towed','under');hiEl.style.translate=hiEl.style.rotate='';hi.wait=rand(90,150);if(cat.state==='bring'){hearts(3);go('stretch')}});
+hiEl.addEventListener('click',()=>{hi.x=hi.y=0;hiEl.classList.remove('towed','under');hiEl.style.translate=hiEl.style.rotate='';hi.wait=rand(90,150);if(cat.state==='bring'){hearts(3);go('stretch')}});
 const hiHome=()=>{const[x,y]=hiAt();return[x-hi.x,y-hi.y]};
 function hiStep(dt){
   if(hi.w!==W){hi.w=W;hi.x=hi.y=0}
   const away=!!(hi.x||hi.y);if(away&&cat.state!=='bring')hi.wait=min(hi.wait,4);       // left lying about: he owes it a trip home
-  if(cat.state!=='bring'&&(hi.wait-=dt)<=0){hi.wait=3;                                 // now and then, when he has nothing on and you are up here
+  if(cat.state!=='bring'&&(hi.wait-=dt)<=0&&!(away&&hi.over)){hi.wait=3;                                 // now and then, when he has nothing on and you are up here
     if((away||fine&&ptr.seen&&!mine&&scrollY<H*.25)&&W>=720&&FREE.has(cat.state)&&!['pet','beg','drink','sniff','nap','perch'].includes(cat.state)&&!cat.up&&!cat.in&&!cat.air&&!cat.hop){const bite=!away&&!ptr.ui&&hypot(ptr.x-hiAt()[0],ptr.y-hiAt()[1])>220&&Math.random()<.35;go(bite?'nab':'bring',{home:away});hi.wait=rand(55,110)}}}
 function pawsOn(d,f){                                          // lying on it with his front legs, rump up, hauling with the back two
   pose('bow',{py:33-f*3,cy:10+f,px:-24-f*5,cx:15,hx:3,hy:24+f*2,my:0,nod:.05,earB:.2+.15*f,lid:1-.25*f,pup:.8,tA:1.4,tC:.05});paw(0,d.reach+3,2,10);paw(1,d.reach+3,2,-10)}
