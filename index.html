@@ -71,7 +71,6 @@ body{cursor:var(--cur,auto)}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;box-shadow:-4px 5px 0 var(--shade);transition:transform .16s,box-shadow .16s}
 .btn:hover{transform:translate(-2px,2px);box-shadow:-2px 3px 0 var(--shade)}
 .btn:active{transform:translate(-4px,5px);box-shadow:0 0 0 var(--shade)}
-@media(min-width:720px) and (pointer:fine){.hero .go{position:static}#hi{position:absolute;z-index:6;right:max(13px,4.4vw);bottom:9%}}   /* on its own at the right, where Nori can get hold of it */
 .btn.soft{background:rgba(255,254,246,.66);color:var(--ink)}.btn.soft:hover{background:var(--paper)}
 .txt{padding:0;border:0;background:none;text-decoration:underline;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(52,80,15,.45)}
 .txt:hover{text-decoration-color:currentColor}
@@ -156,7 +155,7 @@ body{cursor:var(--cur,auto)}
     <h1>Maybe out touching grass</h1>
     <p>I’m Talha, a curious developer. I like figuring out how things work, then building websites and apps that feel good to use.</p>
   </div>
-  <div class="go"><a class="btn" id="hi" href="#contact">Say hi</a><a class="btn soft" href="#work">See my work</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
+  <div class="go"><a class="btn soft" href="#work">See my work</a><a class="btn" id="hi" href="#contact">Say hi</a><button class="txt" id="play" type="button" hidden>Let them play</button></div>
   <canvas id="gl" role="img" aria-label="A lawn seen from above. Talha lies on a picnic blanket with his laptop and a coffee while Nori, a black cat, and Mochi, a white duck, play with a football, a ball of yarn, a cardboard box, a tree stump and a skateboard."></canvas>
   <canvas id="shade" aria-hidden="true"></canvas>
   <div id="words" aria-hidden="true"></div>
@@ -1154,7 +1153,7 @@ const A={
   perk(t){lookBall();T.pup=1;T.earB=-.15;T.hy=23;T.cy=42;stop();cat.fy=angTo(cat,ball);if(!cat.d.s){cat.d.s=1;say('cat','!',.6);if(cat.y<2&&cat.d.hop){cat.vy=(cat.d.hop===2?300:170)*S;cat.air=true;cat.vx=cat.vz=0}}if(cat.d.hop===2)pose(cat.air?'tuck':'crouch',{puff:1,pup:1,earB:.5,my:8});if(t>(cat.d.hop===2?.6:.26))go('chase')},
   bring(t){                                                    // "click this one": he takes the Say hi button to your cursor
     const d=cat.d,[bx,by]=hiAt();
-    if(!d.got){lookAt(bx,8*S,by/K);if(travel(bx+(ptr.x<bx?-1:1)*(hiEl.offsetWidth/2+22*S),(by+14*S)/K,TROT,9)){d.got=t;d.side=rand(-1,1)<0?-1:1;d.miss=[rand(-18,18),rand(-10,14)];snd('meow')}else if(t>10)next();return}
+    if(!d.got){lookAt(bx,8*S,by/K);if(travel(bx+hiEl.offsetWidth/2+22*S,(by+14*S)/K,270,12)){d.got=t;d.side=rand(-1,1)<0?-1:1;d.miss=[rand(-18,18),rand(-10,14)];snd('meow')}else if(t>18)next();return}
     const k=t-d.got;if(k>13)return next();
     const tx=clamp(ptr.x+d.side*96*S+d.miss[0],50*S,W-50*S),ty=clamp(ptr.y+44*S+d.miss[1],90,H-30);let gx=tx,gz=clamp(ty/K,ZT+8*S,ZB-8*S);if(!lawn(gx,gz))gx=max(gx,HX+70*S);
     const far=hypot(gx-cat.x,(gz-cat.z)*K);if(d.there&&far>190*S)d.there=0;
@@ -1164,13 +1163,13 @@ const A={
 };
 /* the Say hi button can be towed: hi.x, hi.y are how far it is from its own place */
 const hiEl=$('#hi'),hi={x:0,y:0,tilt:0,over:false,wait:rand(16,28),idle:0};
-const hiAt=()=>[hiEl.offsetLeft+hiEl.offsetWidth/2+hi.x,hiEl.offsetTop+hiEl.offsetHeight/2+hi.y];
+const hiAt=()=>{const p=hiEl.offsetParent;return[p.offsetLeft+hiEl.offsetLeft+hiEl.offsetWidth/2+hi.x,p.offsetTop+hiEl.offsetTop+hiEl.offsetHeight/2+hi.y]};   // in the lawn's own pixels
 hiEl.addEventListener('pointerenter',()=>hi.over=true);hiEl.addEventListener('pointerleave',()=>hi.over=false);
 hiEl.addEventListener('click',()=>{hi.over=false;hi.x=hi.y=hi.tilt=0;hiEl.style.translate=hiEl.style.rotate='';hi.wait=rand(90,150);if(cat.state==='bring'){hearts(3);go('stretch')}});
 function hiStep(dt){
   const on=cat.state==='bring',px=hi.x;
   if(!on&&(hi.wait-=dt)<=0){hi.wait=4;                        // now and then, when he has nothing on and you are up here
-    if(fine&&ptr.seen&&!mine&&!hi.x&&scrollY<H*.25&&FREE.has(cat.state)&&!['pet','beg','drink','sniff','nap','perch'].includes(cat.state)&&!cat.up&&!cat.in&&!cat.air&&!cat.hop&&getComputedStyle(hiEl).position==='absolute'){hi.wait=rand(55,110);go('bring')}}
+    if(fine&&ptr.seen&&!mine&&!hi.x&&scrollY<H*.25&&FREE.has(cat.state)&&!['pet','beg','drink','sniff','nap','perch'].includes(cat.state)&&!cat.up&&!cat.in&&!cat.air&&!cat.hop&&W>=720){hi.wait=rand(55,110);go('bring')}}
   if(on&&cat.d.got&&!hi.over){const d=cat.d,[bx,by]=hiAt();let wx,wy;
     if(d.there){wx=ptr.x+d.side*(hiEl.offsetWidth/2+14)+d.miss[0];wy=ptr.y+34+d.miss[1]}       // set down just under your hand, never on it
     else{const c=cos(cat.yaw),n=sin(cat.yaw),L=hiEl.offsetWidth/2*abs(c)+30*S+(n>0?34*S*n:0);wx=cat.x-c*L;wy=cat.z*K-n*K*L-14*S}   // dragged along behind him
