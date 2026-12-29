@@ -45,6 +45,9 @@ body{cursor:var(--cur,auto)}
 #grip,#grip2{position:absolute;left:-39px;top:-39px;width:78px;height:78px;z-index:5;border-radius:50%;touch-action:none;display:none}
 #grip2{left:-25px;top:-25px;width:50px;height:50px}
 @media (hover:none){#grip,#grip2{display:block}}
+#snd{position:absolute;z-index:6;top:62px;right:max(13px,4.4vw);width:40px;height:40px;padding:9px;border:0;border-radius:50%;background:#fffef8;color:#1b2e0f;box-shadow:0 3px 0 rgba(40,66,12,.25);cursor:pointer;touch-action:manipulation}
+#snd svg{width:22px;height:22px;display:block;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd .on,#snd .off{fill:none}#snd .on{display:none}#snd[aria-pressed=true] .on{display:inline}#snd[aria-pressed=true] .off{display:none}
+@media(min-width:760px){#snd{top:80px}}
 #feed{position:absolute;z-index:6;left:0;top:0;padding:0;border:0;background:none;color:var(--grass);font:600 15px/1 Gabarito,"Trebuchet MS",sans-serif;border-radius:20px;touch-action:manipulation}
 #feed span{position:absolute;left:calc(100% + 6px);top:50%;padding:11px 15px 12px;border-radius:16px 16px 16px 5px;background:var(--paper);color:var(--ink);font-size:17px;white-space:nowrap;box-shadow:-4px 5px 0 var(--shade);transform:translateY(-78%) scale(0);transform-origin:0 90%;opacity:0;transition:transform .16s ease-in,opacity .16s;pointer-events:none}
 #feed.up span{left:auto;right:6px;top:auto;bottom:calc(100% + 2px);border-radius:16px 16px 5px 16px;transform:scale(0);transform-origin:90% 100%}
@@ -154,6 +157,7 @@ body{cursor:var(--cur,auto)}
   <div id="words" aria-hidden="true"></div>
   <div id="grip2" aria-hidden="true"></div>
   <div id="grip" aria-hidden="true"></div>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L13 5v14l-5.500-4.500H4z"/><path class="on" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5"/></svg></button>
   <button id="feed" type="button" aria-label="Feed Nori and Mochi"><span aria-hidden="true">Feed them?</span></button>
 </section>
 
@@ -427,8 +431,14 @@ const bits=[],rings=[];
 const KIND={kib:0,steam:0,drop:0,grass:1,crumb:0,heart:2,star:3,z:4},HUES={kib:[.70,.45,.25],steam:[1,1,1],drop:[.93,.98,1],grass:[.62,.76,.25],crumb:[.62,.38,.2],heart:[.92,.29,.22],star:[1,.85,.42],z:[.1,.2,.06]};
 const puff=(kind,p,n,o={})=>{for(let i=0;i<n&&bits.length<110;i++){const a=rand(TAU),s=rand(.2,1)*(o.s||60)*S;bits.push({kind,x:p[0]+rand(-1,1)*(o.w||4)*S,y:p[1],z:p[2]+rand(-1,1)*(o.w||4)*S,vx:cos(a)*s+(o.vx||0),vz:sin(a)*s+(o.vz||0),vy:rand(.4,1)*(o.up||120)*S,a:kind==='heart'||kind==='z'?rand(-.2,.2):rand(TAU),va:kind==='heart'||kind==='z'?0:rand(-8,8),t:0,life:rand(.7,1.1)*(o.life||.6),r:rand(.8,1.2)*(o.r||1),wait:o.dly?i*o.dly:0})}};
 const ring=(x,z,r=6,g=46,l=1.1)=>{if(rings.length<24)rings.push({x,z,r:r*S,g:g*S,t:0,l})};
+/* ───────── sound: recordings (CC0, from BigSoundBank and OpenGameArt) in one small file, fetched only if someone turns it on ───────── */
+const CLIP={quack:[21.25,.4,.35],quack2:[21.9,.82,.35],meow:[22.97,.528,.45],call:[23.748,1.45,.4],mew:[25.448,.977,.45],chirp:[26.675,1.3,.4],ask:[28.225,1.95,.35],purr:[30.425,3.6,.5]},
+  WORDS={'meow':'meow','!':'mew','?':'ask','boo':'chirp'},heard={},SND={on:false};                     // what a speech word sounds like
+function snd(name){                                            // one voice per animal, never on top of itself
+  if(!SND.on||!SND.buf||SND.ctx.state!=='running')return;const[at,len,vol]=CLIP[name],who=name[0]==='q'?'duck':name==='purr'?'purr':'cat',t=SND.ctx.currentTime;if(t<(heard[who]||0))return;heard[who]=t+len+(who==='duck'?.9:who==='purr'?10:2.5);
+  const n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();n.buffer=SND.buf;n.playbackRate.value=.96+Math.random()*.09;g.gain.value=vol;n.connect(g).connect(SND.ctx.destination);n.start(0,at,len)}
 const wordEls=[0,1,2,3].map(()=>$('#words').appendChild(document.createElement('span'))),words=[];
-const say=(who,s,t=1)=>{for(const w of words)if(w.who===who)w.t=0;let el=wordEls.find(e=>!words.some(w=>w.el===e&&w.t>0))||wordEls[0];el.textContent=s;el.classList.toggle('tip',who==='ball');words.push({who,el,t,a:0,big:s.length<2})};
+const say=(who,s,t=1)=>{for(const w of words)if(w.who===who)w.t=0;let el=wordEls.find(e=>!words.some(w=>w.el===e&&w.t>0))||wordEls[0];el.textContent=s;if(who==='cat'&&WORDS[s])snd(WORDS[s]);el.classList.toggle('tip',who==='ball');words.push({who,el,t,a:0,big:s.length<2})};
 
 /* ───────── legs ───────── */
 const ik=(a,b,l1,l2,pole)=>{let d=sub(b,a),D=hypot(...d)||.01;const m=(l1+l2)*.996;if(D>m){d=d.map(n=>n*m/D);D=m;b=add(a,d)}const n=d.map(q=>q/D),k=clamp((l1*l1-l2*l2+D*D)/(2*D),-l1,l1),h=sqrt(max(0,l1*l1-k*k)),o=norm(add(pole,n,-dot(pole,n)));return[[0,1,2].map(i=>a[i]+n[i]*k+o[i]*h),b]};
@@ -923,7 +933,8 @@ function decide(){
 }
 const HOLD={off:.3,heave:.9,cup:.85,skate:.95,stump:.66,tease:.9,beg:.8,yarn:.72,yarnHug:.8,box:.72,stroll:.6,butterfly:.5,gift:.7,race:.6,dip:1.4,shore:1.4,nap:.8,perch:1.2,rest:1.6,keys:.6,sulk:1.2,groom:.45,yum:.6,shadow:.7,tag:.6,fleeDuck:2,lost:.2,sit:.15,greet:.55,drink:.7,watchDuck:.35};   // how much it takes to pull him away
 const FREE=new Set(['rest','sit','off','heave','groom','stretch','race','greet','tag','wiggle','nap','perch','keys','lost','shore','dip','daze','shadow','nibbled','boop','pet','beg','drink','butterfly','gift','yarn','yarnHug','cup','tiptoe','box','stroll','watchDuck','sulk','ambush','fleeDuck','chase','skate','stump','tease']);
-const go=(s,d={})=>{if(PLAY.has(s))cat.tired=true;if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>{if(onWords(cat))return go('off');if(!cat.tired)return go(decide());cat.tired=false;const long=++games>=longAt;if(long){games=0;longAt=1+floor(Math.random()*3)}go('rest',{long,T:long?rand(14,22):rand(4,7)})};
+const HEARD={greet:'chirp',gift:'chirp',beg:'call',sniff:'meow',sulk:'ask',lost:'ask',pet:'purr'};
+const go=(s,d={})=>{if(s!==cat.state&&HEARD[s])snd(HEARD[s]);if(PLAY.has(s))cat.tired=true;if(ball.caught&&s!=='hug')ball.caught=false;if(yarn.caught&&s!=='yarnHug')yarn.caught=false;cat.state=s;cat.t=0;cat.d=d},next=()=>{if(onWords(cat))return go('off');if(!cat.tired)return go(decide());cat.tired=false;const long=++games>=longAt;if(long){games=0;longAt=1+floor(Math.random()*3)}go('rest',{long,T:long?rand(14,22):rand(4,7)})};
 function feel(dt){
   const m=mind,s=cat.state,sp=hypot(cat.vx,cat.vz)/S,rest=['nap','perch'].includes(s)&&cat.t>2||cat.d.sleep,b=ball,up=(k,v)=>m[k]=clamp(m[k]+v*dt,0,1);
   up('energy',rest?.042:s==='sit'||s==='sulk'?.01:-.006-.017*min(1.3,sp/300));if(['chase','kick','hug','snatch','soccer'].includes(s)){m.fun-=dt/9;if(m.fun<0){m.fun=1;m.over=now+rand(35,60)}}else m.fun=min(1,m.fun+dt/40);if(ptr.shake>.9)m.over=0;   // shake it at him and he's back
@@ -1010,7 +1021,7 @@ const A={
     if(k<1.3){cat.fy=d.y+k*2.6;pose('crouch',{tL:.2,tA:.1});return}asleep(d,k-1.3);if(k>2.4)d.sleep=1;if(k>2&&!d.s&&duckFree()&&cat.y<4){d.s=1;dgo('snuggle')}if(k>3&&k%1.8<.02)puff('z',headUp(16,8),1,{s:4,up:30,life:2.4,w:1,r:1.3});if(k>13&&mind.energy>.86||k>26){if(duck.state==='snuggle')dgo('bob');go('stretch')}},
   /* ─ the guy ─ */
   perch(t){                                                    // up on his back for a knead and a loaf
-    const d=cat.d;if(!d.up){const[x,z]=gSpot(32,0);lookAt(...guy.head);T.tA=1.4;T.tC=.08;travel(x,z,WALK*2,8);if(cat.y>8*SG&&!cat.air&&!cat.hop){d.up=1;cat.t=0;booked('perch')}else if(t>12)next();return}
+    const d=cat.d;if(!d.up){const[x,z]=gSpot(32,0);lookAt(...guy.head);T.tA=1.4;T.tC=.08;travel(x,z,WALK*2,8);if(cat.y>8*SG&&!cat.air&&!cat.hop){d.up=1;cat.t=0;booked('perch');snd('purr')}else if(t>12)next();return}
     const[x,z]=gSpot(34,3);cat.back=true;cat.wx=(x-cat.x)*3;cat.wz=(z-cat.z)*3;toward(1.15);cat.quick=.16;if(d.look&&t<3){pose('loaf',{pup:.9,hy:18});lookAt(...duck.head);return}
     if(t<4.5){pose('stand',{py:28,cy:26,hy:17,smile:t>.7?1:0});const k=t*6.2;paw(0,24,max(0,sin(k))*8,8,1);paw(1,24,max(0,-sin(k))*8,-8,1);lookMe();T.nod=sin(k)*.05;if(t>1.2&&t%1.4<.02)hearts(1);if(t%.5<.02)guy.jv+=.5}
     else{pose('loaf',{lid:t>7?0:1});lookMe();cat.swish=.4;if(mind.love<.12||t>16)next()}},
@@ -1127,7 +1138,7 @@ const dgo=(s,d={})=>{duck.state=s;duck.t=0;duck.d=d};duck.mind={swim:.2,love:.5,
 const DWANT={podium:()=>cat.up===stump||cat.state==='stump'?0:.17,fetch:()=>!ball.gone&&!ball.caught&&pondD(ball.x,ball.z)<1.02&&ball.h<6*S?1.1:0,graze:()=>.34,follow:m=>cat.y<4?.12+.5*m.love:0,swim:m=>m.swim>.6?m.swim:0,nibble:m=>['sit','groom','sulk'].includes(cat.state)&&cat.y<4&&dist(duck,cat)<340*S?.2+.7*m.cheek:0,ballrun:()=>!ball.gone&&!ball.caught&&dist(duck,ball)<560*S&&pondD(ball.x,ball.z)>1.05&&ball.h<20*S?.2+.3*mind.focus:0,flutter:()=>hypot(bf.x-duck.x,bf.z-duck.z)<300*S?.42:0,march:()=>.16,preen:()=>.14,press:()=>bowl.level<=0&&bowl.pour<=0&&mind.hunger>.5?.15+.55*mind.hunger:0,nest:()=>!cat.in&&cat.state!=='box'?.2:0,peekbox:()=>cat.in&&!cat.d.sleep?.7:0};
 const dNext=()=>{const m=duck.mind,c=Object.keys(DWANT).map(k=>[k,(nope['d'+k]>now?0:1)*DWANT[k](m)*(1-.7*exp(-(now-(seen['d'+k]??-99))/20))*rand(.8,1.2)]).sort((a,b)=>b[1]-a[1]).slice(0,3),w=c.map(q=>q[1]**2);let r=rand(w[0]+w[1]+w[2]),i=0;while(i<2&&(r-=w[i])>0)i++;seen['d'+c[i][0]]=now;m.why=c.map(q=>q[0]+' '+q[1].toFixed(2)).join(' · ');dgo(onWords(duck)?'graze':c[i][0])};
 const dhop=(x,z,o={})=>{duck.up=o.on||null;leap(duck,x,z,o.up||36,o.on?o.on.h*S:0,o.ease)},duckDown=()=>{const o=duck.up,r=o===board?46:60,a=side(o,duck.fy,r,cat);duck.fy=a;dhop(o.x+cos(a)*r*S,o.z+sin(a)*r*S,{up:18})};
-const flapping=(k=1)=>{DT.wing=k;DT.flap=sin(now*30)*k},quack=()=>say('duck','quack',.7),halt=()=>{duck.wx=duck.wz=0},lookD=()=>{if(!ball.gone)dLook(ball.x,ball.h+8*S,ball.z)};
+const flapping=(k=1)=>{DT.wing=k;DT.flap=sin(now*30)*k},quack=(how='quack')=>{snd(how);say('duck','quack',.7)},halt=()=>{duck.wx=duck.wz=0},lookD=()=>{if(!ball.gone)dLook(ball.x,ball.h+8*S,ball.z)};
 const D={
   graze(t){const d=duck.d;if(!d.p)d.p=spot(dist(duck,cat)>420*S?cat:duck,rand(60,170)*S);if(!d.at){dLook(d.p.x,20*S,d.p.z);if(walkDuck(d.p.x,d.p.z,62,8)||t>7){d.at=t;d.n=rand(1.8,3.4)}return}halt();const k=t-d.at;if(k<d.n){DT.nx=33+sin(k*11)*2.4;DT.ny=9+sin(k*17)*1.6;DT.bp=-.2;DT.hp=-.5;dLook(...place(duck,70,0,sin(k*2)*18))}else if(k<d.n+.9){dLook(...cat.head);DT.roll=.35;DT.ny=53}else dNext()},
   follow(t){const a=angTo(cat,duck),d=dist(duck,cat);duck.mind.love=max(0,duck.mind.love-.0006);dLook(...cat.head);if(cat.y>4*S||t>9)return dNext();if(d>105*S)walkDuck(cat.x+cos(a)*78*S,cat.z+sin(a)*78*S,d>280*S?150:92,8);else{halt();duck.fy=angTo(duck,cat);if(t%2.4<.7)DT.ny=50+sin(t*17)*5;if(t>2.5&&Math.random()<.01)return dNext()}if(d>280*S)flapping(.45)},
@@ -1136,7 +1147,7 @@ const D={
   nibble(t){const d=duck.d,q=cat.tailMid||[cat.x,0,cat.z],p={x:q[0],z:q[2]},a=angTo(p,duck);if((!['sit','groom','sulk'].includes(cat.state)||cat.y>4)&&!d.on)return dNext();dLook(p.x,6*S,p.z);if(!d.on){if(walkDuck(p.x+cos(a)*34*S,p.z+sin(a)*34*S,84,8))d.on=t;if(t>5)dNext();return}halt();duck.fy=angTo(duck,p);const k=t-d.on;DT.nx=33;DT.ny=14+sin(k*20)*2.6;DT.hp=-.3;if(k>.6&&!d.n){d.n=1;duck.mind.cheek=0;if(cat.state!=='bask'||cat.t<5)go('nibbled')}if(k>1.6)dgo('bob')},
   flee(t){const a=angTo(cat,duck);if(!duck.d.q){duck.d.q=1;quack();duck.vy=190*S;duck.air=true}flapping(1);DT.ny=54;DT.bp=.16;dLook(duck.x+cos(a)*200,40*S,duck.z+sin(a)*200);let x=duck.x+cos(a)*200*S,z=duck.z+sin(a)*200*S;if(x<70*S||x>W-70*S)x=W*.5;if(z<ZT+30*S||z>ZB-30*S)z=(ZT+ZB)/2;walkDuck(x,z,190,4);if(t>3.4)dgo('bob')},
   charge(t){dLook(...cat.head);flapping(.8);DT.nx=32;DT.ny=24;if(!duck.d.q&&t>.1){duck.d.q=1;quack()}walkDuck(cat.x,cat.z,175,46);if(t>4||cat.y>6*S)dgo('scold')},
-  scold(t){halt();duck.fy=angTo(duck,cat);dLook(...cat.head);DT.ny=52+sin(t*15)*4;DT.wing=t<.9?.6:0;DT.flap=.3;duck.wagT=.2;if(t>.15&&!duck.d.q){duck.d.q=1;quack()}if(t>2.2)dNext()},
+  scold(t){halt();duck.fy=angTo(duck,cat);dLook(...cat.head);DT.ny=52+sin(t*15)*4;DT.wing=t<.9?.6:0;DT.flap=.3;duck.wagT=.2;if(t>.15&&!duck.d.q){duck.d.q=1;quack('quack2')}if(t>2.2)dNext()},
   booped(t){halt();duck.fy=angTo(duck,cat);dLook(...cat.head);DT.ny=t<.25?40:50;DT.lid=t<.5?0:1;DT.roll=t>.6?.5:0;if(t>1.6)dgo('bob')},
   ballrun(t){lookD();if(ball.gone||ball.caught||pondD(ball.x,ball.z)<1||ball.h>14*S&&ball.held||inQuiet(ball.x,ball.z)||t>6)return dNext();const a=angTo(duck,ball),d=dist(duck,ball);if(d<38*S&&ball.h<22*S&&duck.cool<=0)return dgo('nudge');if(d>150*S)flapping(.5);walkDuck(ball.x-cos(a)*28*S,ball.z-sin(a)*28*S,150,5)},
   nudge(t){halt();duck.fy=angTo(duck,ball);lookD();if(t<.14){DT.nx=10;DT.ny=48}else if(t<.34){DT.nx=40;DT.ny=15;DT.hp=-.2;if(t>.2&&!duck.d.h&&!ball.gone&&!ball.caught){duck.d.h=1;duck.cool=1.6;const calm=idle(),a=duck.yaw+(calm?clamp(wrap(angTo(ball,cat)-duck.yaw),-1.6,1.6):rand(-1.5,1.5)),v=(calm?min(620,dist(ball,cat)/S*1.7):300)*S;ball.held=false;ball.grace=.45;ball.vx=cos(a)*v;ball.vz=sin(a)*v;ball.vh=120*S;ball.h=1;mind.focus=min(1,mind.focus+.35);puff('grass',[ball.x,0,ball.z],3,{s:50,up:70})}}else if(t>.6){duck.wagT=.8;dgo('bob')}},
@@ -1392,8 +1403,16 @@ hero.addEventListener('mousedown',e=>{if(e.button===1&&playing&&!e.target.closes
 const gone=e=>{if(!playing||e.pointerType!=='mouse'||!ptr.seen||!mine)return;const[x,y]=at(e);ptr.down=ptr.ui=false;if(ball.caught)go('chase');const l=[x,W-x,y,H-y],i=l.indexOf(min(...l)),o=90;Object.assign(ball,{gone:true,held:false,caught:false,exit:{x:i===0?-o:i===1?W+o:clamp(x,0,W),y:i===2?-o:i===3?H+o:clamp(y,0,H)}})};hero.addEventListener('pointerleave',gone);
 /* how to pick the ball up: said on the first visit, then every 5 to 10 loads */
 setTimeout(()=>{if(!playing||mine)return;let n=0;try{n=+localStorage['ball-tip']||0}catch{}const due=n<=0;try{localStorage['ball-tip']=due?floor(rand(5,11))-1:n-1}catch{}if(due)say('ball',fine?'click to grab the football':'drag the football',1.5)},1400);
+const sb=$('#snd'),sndNap=()=>{if(SND.ctx)SND.ctx[SND.on&&visible&&!document.hidden?'resume':'suspend']()};
+const sndSet=async on=>{SND.on=on;sb.setAttribute('aria-pressed',on);try{localStorage['lawn-sound']=on?1:''}catch{}
+  if(on&&!SND.ctx){SND.ctx=new(window.AudioContext||window.webkitAudioContext)();SND.ctx.resume();
+    try{const b=await SND.ctx.decodeAudioData(await(await fetch('media/lawn-sounds.mp3')).arrayBuffer()),n=SND.ctx.createBufferSource(),g=SND.ctx.createGain();SND.buf=b;n.buffer=b;n.loop=true;n.loopStart=.5;n.loopEnd=20.5;   // air and birds, round and round
+      g.gain.setValueAtTime(0,SND.ctx.currentTime);g.gain.linearRampToValueAtTime(.6,SND.ctx.currentTime+2);n.connect(g).connect(SND.ctx.destination);n.start(0,.5)}catch{SND.ctx.close();SND.ctx=null;SND.on=false;sb.setAttribute('aria-pressed',false);return}}
+  sndNap()};
+sb.addEventListener('click',()=>sndSet(!SND.on));document.addEventListener('visibilitychange',sndNap);
+try{if(localStorage['lawn-sound']){const wake=e=>{removeEventListener('pointerup',wake);removeEventListener('keydown',wake);if(!sb.contains(e.target))sndSet(true)};addEventListener('pointerup',wake);addEventListener('keydown',wake)}}catch{}   // left on last time: back on at the first touch
 $('#play').addEventListener('click',()=>run(true));const fb=$('#feed'),ask=on=>fb.classList.toggle('ask',on);setTimeout(()=>{if(sack.t>90){ask(true);setTimeout(ask,7000,false)}},1600);fb.addEventListener('click',feed);for(const[e,v]of[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])fb.addEventListener(e,()=>pad.hot=v);addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='f')feed();if(e.key==='c'&&playing)mine?letGo():takeBack();if(e.key==='p')run(!playing)});document.addEventListener('visibilitychange',()=>{keep();tick()});addEventListener('pagehide',keep);
-const seenIt=new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;peep=e.at(-1).intersectionRatio;tick()},{threshold:[0,.2,.4,.6]});seenIt.observe(hero);
+const seenIt=new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;peep=e.at(-1).intersectionRatio;tick();if(typeof sndNap==='function')try{sndNap()}catch{}},{threshold:[0,.2,.4,.6]});seenIt.observe(hero);
 let rs=0;const fit=new ResizeObserver(()=>{if(hero.clientWidth===W&&hero.clientHeight===H)return;cancelAnimationFrame(rs);rs=requestAnimationFrame(()=>{size();if(!raf){draw();drawShade()}})});
 
 /* ───────── the headline is planted, not printed ─────────
