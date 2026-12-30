@@ -1487,7 +1487,7 @@ function draw(){
   daisies(parts);render(list,parts);drawWater();if(!fine&&!ball.gone){const p=bScr();grip.style.transform=`translate(${p[0]}px,${p[1]}px)`;const q=pr([yarn.x,yarn.h+yarn.r,yarn.z]);grip2.style.transform=`translate(${q[0]}px,${q[1]}px)`}
 }
 function step(dt){
-  ptr.still+=dt;if(fine&&mine&&ball.held&&!ptr.ui&&hintT<7&&(hintT+=dt)>=7)hint('drop','middle click to let go of the ball');const held=ball.held||ball.gone||ball.caught;if(held)ballStep(dt);const n=max(1,Math.ceil(dt/.0084)),h=dt/n;
+  ptr.still+=dt;if(fine&&mine&&ball.held&&!ptr.ui&&hintT<7&&(hintT+=dt)>=7)hint('drop','right click to let go of the ball');const held=ball.held||ball.gone||ball.caught;if(held)ballStep(dt);const n=max(1,Math.ceil(dt/.0084)),h=dt/n;
   for(let i=0;i<n;i++){now+=h;if(!held)ballStep(h);if(!i){think(dt);thinkD(dt)}catBody(h);duckBody(h)}sndTick(dt);
   if(drag?.o===box)dragStep(dt);knock();boardStep(dt);if(now-kept>2.5)keep();guyStep(dt);bfStep(dt,bf);bfStep(dt,bf2);flStep(dt);shadeStep(dt);rest(dt);hiStep(dt);yarnStep(dt);cupStep(dt);collide();
 }
@@ -1544,7 +1544,7 @@ const up=e=>{
   if(tap&&e.type==='pointerup'){const[x,y]=at(e),q=tap;tap=null;if(playing&&!e.target.closest?.('button,a')&&hypot(x-q.x,y-q.y)<12){ptr.x=x;ptr.y=y;if(onIt(board)&&!cat.up&&!duck.up){take(board);return letIt()}}if(playing&&!e.target.closest?.('button,a')&&hypot(x-q.x,y-q.y)<12&&performance.now()-q.t<400&&FREE.has(cat.state)&&y>HY&&cat.state!=='pet'){if(ball.gone)appear(clamp(x,40,W-40),H+30);ball.caught=false;ptr.still=0;ptr.seen=true;mind.over=0;mind.focus=min(1,mind.focus+.35);boot(x,y/K,.8)}return}   // tap the lawn: the ball goes there
   if(!ptr.down)return;ptr.down=false;if(!playing||!ball.held||e.pointerType==='mouse')return;ball.held=false;ball.grace=.4;const m=1100*S;ball.vx=clamp(ball.vx,-m,m);ball.vz=clamp(ball.vz,-m,m);if(ball.speed>300*S){ball.vh=200*S;ball.h+=1}};
 hero.addEventListener('pointerup',up);hero.addEventListener('pointercancel',up);
-hero.addEventListener('mousedown',e=>{if(e.button===1&&playing&&!e.target.closest('a,button')){e.preventDefault();[ptr.x,ptr.y]=at(e);mine?letGo():takeBack()}});
+hero.addEventListener('contextmenu',e=>{if(!fine||!playing||e.target.closest('a,button'))return;e.preventDefault();[ptr.x,ptr.y]=at(e);mine?letGo():takeBack()});   // right click: drop the ball, or pick it up
 const gone=e=>{if(!playing||e.pointerType!=='mouse'||!ptr.seen||!mine)return;const[x,y]=at(e);ptr.down=ptr.ui=false;if(ball.caught)go('chase');const l=[x,W-x,y,H-y],i=l.indexOf(min(...l)),o=90;Object.assign(ball,{gone:true,held:false,caught:false,exit:{x:i===0?-o:i===1?W+o:clamp(x,0,W),y:i===2?-o:i===3?H+o:clamp(y,0,H)}})};hero.addEventListener('pointerleave',gone);
 /* how to pick the ball up: said on the first visit, then every 5 to 10 loads */
 setTimeout(()=>{if(!playing||mine)return;let n=0;try{n=+localStorage['ball-tip']||0}catch{}const due=n<=0;try{localStorage['ball-tip']=due?floor(rand(5,11))-1:n-1}catch{}if(due)say('ball',fine?'click to grab the football':'drag the football',1.5)},1400);
