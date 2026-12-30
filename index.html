@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Talha Khalid, web design and development</title>
-<meta name="description" content="Talha Khalid designs and builds websites, online stores and web apps with Python and Django.">
-<meta name="claude:search" content="Portfolio of Talha Khalid, a web designer and full-stack Python developer: web design in Figma and Framer, Django and Flask web apps, online stores, automation. The hero is a living lawn seen from above: the headline is made of real grass, click the football and it becomes your cursor, a black cat called Nori and a white duck called Mochi play, sleep, ride a skateboard, press the button that pours their food and push his coffee cup. Middle click lets go of the football. Six illustrated cards (design, web development, website speed, mobile apps, automation, hosting), selected work and contact.">
+<title>Talha, web design and development</title>
+<meta name="description" content="Talha designs and builds websites, online stores and web apps with Python and Django.">
+<meta name="claude:search" content="Portfolio of Talha, a web designer and full-stack Python developer: web design in Figma and Framer, Django and Flask web apps, online stores, automation. The hero is a living lawn seen from above: the headline is made of real grass, click the football and it becomes your cursor, a black cat called Nori and a white duck called Mochi play, sleep, ride a skateboard, press the button that pours their food and push his coffee cup. Middle click lets go of the football. Six illustrated cards (design, web development, website speed, mobile apps, automation, hosting), selected work and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a9c750">
 <link rel="icon" href="favicon.svg?3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://talha.hs.vc/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Talha Khalid">
-<meta property="og:title" content="Talha Khalid, web design and development">
+<meta property="og:site_name" content="Talha">
+<meta property="og:title" content="Talha, web design and development">
 <meta property="og:description" content="Websites, online stores and web apps with Python and Django.">
 <meta property="og:url" content="https://talha.hs.vc/">
 <meta property="og:image" content="https://talha.hs.vc/media/og.jpg">
@@ -143,12 +143,12 @@ article.job{padding:23px 14px 25px}article.job a.go-to{color:inherit;text-decora
 #work{padding-top:clamp(70px,8vw,120px)}
 /* goodnight */
 .end h2{font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.02em;color:var(--grass);text-wrap:balance}
-.end{position:relative;padding:clamp(40px,6vw,80px) var(--gut) 40px}
+.end{position:relative;padding:clamp(40px,6vw,80px) var(--gut) 24px}
 .end .in{display:grid;gap:clamp(20px,3vw,40px);align-items:center}
 .end p{max-width:27em;margin:14px 0 26px;font-size:clamp(17px,1.35vw,20px);color:var(--moss)}
 .end .go{padding:0;flex-wrap:wrap}
-#nap{width:100%;height:260px;display:block}
-.foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px;color:var(--moss);font-weight:600}
+#nap{width:100%;height:170px;display:block}
+.foot .links{display:flex;gap:24px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;max-width:1320px;margin:16px auto 0;color:var(--moss);font-weight:600}
 @media(min-width:900px){.end .in{grid-template-columns:1fr 1fr}#nap{height:340px}}
 @media(max-width:719px){.hero{min-height:790px}.bar{padding-block:12px}#menu{top:64px}#words span{font-size:17px}.go{gap:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -219,10 +219,10 @@ article.job{padding:23px 14px 25px}article.job a.go-to{color:inherit;text-decora
 <footer class="end" id="contact">
   <div class="in">
     <div><h2>Got a website in mind?</h2><p>Tell me what it’s for and who it’s for. I’ll be awake, even if these two aren’t.</p>
-      <div class="go"><a class="btn" id="copy" href="mailto:talhalkp@gmail.com">Copy email</a><a class="btn soft" href="book.html">Book a call</a></div>
-      <div class="foot"><span>© 2026 Talha Khalid</span><a href="https://github.com/CodesxTalha" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="go"><a class="btn" id="copy" href="mailto:talhalkp@gmail.com">Copy email</a><a class="btn soft" href="book.html">Book a call</a></div></div>
     <canvas id="nap" data-stage="nap" aria-hidden="true"></canvas>
   </div>
+  <div class="foot"><span>© 2026 Talha</span><span class="links"><a href="https://github.com/CodesxTalha" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span></div>
 </footer>
 
 <script>
@@ -1603,7 +1603,7 @@ const ink=(c,a)=>[c[0]*a,c[1]*a,c[2]*a,a];
 const SCENES={
   /* and the day is over */
   nap:()=>({cat:nori(),duck:mochi(),z:[],shade:ink([0,0,0],.24),len:1e9,
-    lay(c){c.s=c.w>480?2.1:1.6;c.ax=c.w*.5;c.ay=c.h*.62},
+    lay(c){c.s=c.w>480?2.1:1.6;c.ax=c.w*.5;c.ay=c.h*(c.h>200?.62:.66)},
     step(c,h){const s=c.s,e=this.cat.e,q=this.duck.e;e.x=c.ax+24*s;e.z=c.ay/K-4*s;e.yaw=.06;e.cs=1;q.x=c.ax-34*s;q.z=c.ay/K-8*s;q.yaw=.2;const awake=c.hover&&c.w>0;this.wk=lerp(this.wk||0,awake?1:0,min(1,h*2));acts(this.cat,h,'curl',{lid:this.wk>.6?.55:0,hroll:-.1*(1-this.wk)},{hy:PI/2+.42-this.wk*.3,hp:.36+this.wk*.25,sw:.1});this.cat.e.breath-=h*.9;waddles(this.duck,h,{sit:1,nx:8,ny:44,lid:0,hp:-.25},{tuck:1});   // as ducks sleep: head turned round, bill laid in the feathers of its back
       if((this.zt=(this.zt||0)-h)<0){this.zt=1.7;this.z.push({t:0,x:e.head[0]+12*s,y:e.head[1]+16*s,z:e.head[2],a:rand(-.2,.2)})}for(const z of this.z){z.t+=h;z.y+=22*s*h*.8;z.x+=sin(z.t*2.4)*9*s*h}this.z=this.z.filter(z=>z.t<2.8)},
     list(c){const s=S,r=9.5*s;return[catItem(this.cat),duckItem(this.duck),{m:orbM.set([c.ax-92*s,r,c.ay/K-20*s],[r*.8,0,r*.6],[r*.36,r*.8,-r*.48],[-r*.48,r*.6,r*.64]),k:3,sc:r}]},
