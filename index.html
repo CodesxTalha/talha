@@ -39,7 +39,7 @@ body{cursor:var(--cur,auto)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hero #water{inset:auto}
 #gl{z-index:3}
-#shade{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));z-index:4;opacity:.22}
+#shade{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));mask-image:linear-gradient(#000 calc(100% - 90px),transparent calc(100% - 8px));z-index:4;opacity:.2}
 #words{position:absolute;inset:0;z-index:5;pointer-events:none}
 #words span{position:absolute;left:0;top:0;font-weight:700;font-size:20px;line-height:1;white-space:nowrap;opacity:0;will-change:transform,opacity}
 #grip,#grip2{position:absolute;left:-39px;top:-39px;width:78px;height:78px;z-index:5;border-radius:50%;touch-action:none;display:none}
@@ -1400,14 +1400,21 @@ function rest(h){
 function feed(){pad.t=now;ask(false);if(topUp(sack))bowl.pour=2.75}   // press, up, over, rattle
 
 /* ───────── shade: leaves in the wind, and a plane now and then ───────── */
-const plane={on:false,x:0,y:0,a:0,t:9,sp:0},leaf=(g,x,y,l,a)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l*.42,-l*.36,l,0);g.quadraticCurveTo(l*.42,l*.36,0,0);g.fill();g.restore()};
-const clumps=[21,34,55].map(s=>{const r=seeded(s),k=document.createElement('canvas');k.width=760;k.height=620;const g=k.getContext('2d');g.fillStyle=g.strokeStyle='#000';g.lineCap='round';
-  const twig=(x,y,a,n,w,deep)=>{for(let i=0;i<n;i++){a+=(r()-.5)*.3;const nx=x+cos(a)*19,ny=y+sin(a)*19;g.lineWidth=max(1.4,w*(1-i/n*.75));g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;const sd=i%2?1:-1;if(i>0||!deep)leaf(g,x,y,(30+r()*16)*(1-i/n*.25),a+sd*(.7+r()*.5));if(r()<.4)leaf(g,x,y,24+r()*12,a-sd*(.8+r()*.6));if(deep&&i>1&&i<n-1&&r()<.62)twig(x,y,a+sd*(.55+r()*.45),3+floor(r()*4),w*.5,deep-1)}leaf(g,x,y,36,a)};
-  twig(20,310,-.04,24,8,2);twig(60,304,-.5,15,6,1);twig(60,316,.46,15,6,1);return k});
+const plane={on:false,x:0,y:0,a:0,t:9,sp:0};
+/* dappled shade from a tree just out of view, top right: Talha lies at the edge of it, the animals' side stays in the sun.
+   Hundreds of small flat dabs make the ragged edge, a few holes let light through. Two layers, so it stirs. */
 let canopy=[];
+function growShade(){                                          // [x, y, half width, half height] as parts of the hero
+  const M=upright()?[[1.05,.01,.36,.1],[1.1,.14,.22,.09],[1.03,.5,.24,.09]]:[[1.02,-.03,.2,.2],[.89,-.05,.13,.17],[.77,-.09,.12,.17],[.66,-.11,.09,.15],[1.03,.24,.11,.2],[.96,.43,.09,.14],[.9,.54,.075,.1],[1.03,1.04,.11,.12]],u=clamp(min(W,H*1.6)/1250,.62,1.25);
+  canopy=[0,1].map(layer=>{const r=seeded(17+layer*12),k=document.createElement('canvas'),o=document.createElement('canvas');k.width=o.width=W+60;k.height=o.height=H+60;const g=k.getContext('2d');g.fillStyle='#000';
+    const dab=(x,y,l,a)=>{g.beginPath();g.ellipse(x+30,y+30,l,l*(.42+r()*.22),a,0,TAU);g.fill()};
+    const spot=(m,lo,hi)=>{const a=r()*TAU,d=lo+r()*(hi-lo);return[(m[0]+cos(a)*m[2]*d)*W,(m[1]+sin(a)*m[3]*d)*H]};
+    for(const m of M){const n=round(m[2]*W*m[3]*H/(u*u*(layer?190:70)));for(let i=0;i<n;i++){const far=layer&&r()<.22,[x,y]=spot(m,layer?.62:0,far?1.38:layer?1.12:.9);dab(x,y,u*(far?4+r()*6:8+r()*12),-.5+r()*.7)}}
+    g.globalCompositeOperation='destination-out';for(const m of M)for(let i=round(m[2]*W*m[3]*H/(u*u*900));i-->0;){const[x,y]=spot(m,.35,1);dab(x,y,u*(3+r()*7),-.5+r()*.7)}
+    const f=o.getContext('2d');f.filter='blur(1.4px)';f.globalAlpha=layer?.7:.85;f.drawImage(k,0,0);return o})}
 function shadeStep(dt){const p=plane;p.t-=dt;if(!p.on&&p.t<0){p.on=true;const l=Math.random()<.5;p.sp=rand(270,330)*S;p.x=l?-200*S:W+200*S;p.y=rand(.35,.8)*H;p.a=l?rand(-.32,-.08):PI+rand(.08,.32)}if(p.on){p.x+=cos(p.a)*p.sp*dt;p.y+=sin(p.a)*p.sp*dt;if(p.x<-260*S||p.x>W+260*S){p.on=false;p.t=rand(26,44)}}}
 function drawShade(){
-  const g=sh,q=shadeEl.width/W;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);const gust=.6+.4*sin(now*.37)+.25*sin(now*.9);for(const k of canopy){g.save();g.translate(k.x+sin(now*.8+k.p)*3*gust,k.y);g.rotate(k.a+sin(now*k.f+k.p)*.026*gust+sin(now*k.f*2.7+k.p*2)*.009);g.scale(k.s*(1+sin(now*1.1+k.p)*.012),k.s);g.drawImage(clumps[k.i],-20,-310);g.restore()}
+  const g=sh,q=shadeEl.width/W;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);const gust=.6+.4*sin(now*.37)+.25*sin(now*.9);canopy.forEach((c,i)=>g.drawImage(c,-30+sin(now*.6+i*2.4)*(2+i*4)*gust,-30+sin(now*.43+i*1.7)*(1+i*2.5)*gust));
   if(!plane.on)return;const wing=(...p)=>{for(const s of[1,-1]){g.beginPath();g.moveTo(p[0],p[1]*s);for(let i=2;i<p.length;i+=4)g.quadraticCurveTo(p[i],p[i+1]*s,p[i+2],p[i+3]*s);g.fill()}};g.save();g.translate(plane.x,plane.y);g.scale(1,.86);g.rotate(plane.a);const s=S*1.3;g.scale(s,s);g.fillStyle='#000';
   g.beginPath();g.moveTo(66,0);g.bezierCurveTo(64,-9,42,-11,20,-10);g.lineTo(-52,-4);g.quadraticCurveTo(-60,0,-52,4);g.lineTo(20,10);g.bezierCurveTo(42,11,64,9,66,0);g.fill();wing(34,0,30,58,22,92,16,99,8,92,2,50,4,0);wing(-38,0,-44,22,-50,35,-56,37,-60,32,-58,10,-56,0);g.beginPath();g.ellipse(68,0,1.7,abs(sin(now*31))*20+3,0,0,TAU);g.fill();g.restore();
 }
@@ -1504,7 +1511,7 @@ function size(){
   water.w=pond.rx*2.3;water.h=pond.rz*2.3*K;water.x0=pond.x-water.w/2;water.y0=pond.z*K-water.h/2;Object.assign(water.style,{left:water.x0+'px',top:water.y0+'px',width:water.w+'px',height:water.h+'px'});const wd=min(DPR,1.5);water.width=round(water.w*wd);water.height=round(water.h*wd);
   if(first){cat.x=W*(tall?.45:.5);cat.z=H*(tall?.7:.56)/K;duck.x=W*(tall?.17:.37);duck.z=H*(tall?.62:.5)/K;duck.fy=duck.yaw=.3;yarn.x=W*(tall?.42:.46);yarn.z=H*(tall?.7:.62)/K;ball.x=W*(tall?.6:.58);ball.z=H*(tall?.78:.66)/K;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}bf.x=W*.62;bf.z=H*.4/K;bf.y=40*S;bf2.x=W*(tall?.25:.3);bf2.z=H*(tall?.55:.52)/K;bf2.y=30*S;fl.x=W*(tall?.5:.4);fl.z=H*(tall?.93:.84)/K;fl.grow=1;for(let i=0;i<6;i++)guy.lines.push({in:pick([0,8,16]),w:[[rand(12,26),pick(HUE)],[rand(14,34),pick(HUE)],[rand(6,20),pick(HUE)]],max:60});unpack(true);yarn.str.length=0;for(const e of[cat,duck])for(const f of e.feet){f.x=e.x;f.z=e.z}}
   else for(const o of[cat,duck,ball,bf,bf2,fl,yarn,...yarn.str,...cat.feet,...duck.feet]){o.x*=fx;o.z*=fz}guy.hp=[[0,0,0],[0,0,0]];if(!first){guy.hand=null;for(let i=0;i<40;i++)guyStep(1/60)}
-  const k=clamp(min(W,H*1.5)/1290,.6,1.3)*(tall?.66:1);canopy=[[1.03,-.1,2.62,.8,0],[1.05,.06,2.86,.86,1],[.97,-.14,2.28,.72,2],[1.05,.2,3.1,.78,2],[1.04,.36,3.02,.66,0]].map(([x,y,a,s,i],n)=>({x:(x+(tall?.07:0))*W,y:y*H*(tall?.72:1),a,s:s*k,i,p:n*1.7,f:.62+n*.05}));paintBack();sow();
+  growShade();paintBack();sow();
 }
 
 /* ───────── your hand ───────── */
@@ -1629,7 +1636,7 @@ window.lawn={hi,hiEl,stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball
 // work videos play only while on screen, and not at all for people who asked for less motion
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});document.querySelectorAll('.job video').forEach(v=>io.observe(v))}
 </script>
-<script>const cp=document.getElementById('copy');cp.onclick=e=>{if(!navigator.clipboard)return;e.preventDefault();cp.style.minWidth=cp.offsetWidth+'px';cp.style.justifyContent='center';navigator.clipboard.writeText(cp.getAttribute('href').slice(7)).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1500)},()=>{location.href=cp.href})}</script>
 <script src="js/track.js"></script>
+<script>const cp=document.getElementById('copy');cp.onclick=e=>{if(!navigator.clipboard)return;e.preventDefault();cp.style.minWidth=cp.offsetWidth+'px';cp.style.justifyContent='center';navigator.clipboard.writeText(cp.getAttribute('href').slice(7)).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1500)},()=>{location.href=cp.href})}</script>
 </body>
 </html>
