@@ -162,7 +162,7 @@ article.job{padding:23px 14px 25px}article.job a.go-to{align-self:flex-start;col
   <header class="bar">
     <a class="name" href="#hero">Talha</a>
     <button id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
-    <nav id="menu" popover aria-label="Main"><a href="#do">What I do</a><a href="#work">Work</a></nav>
+    <nav id="menu" popover aria-label="Main"><a href="#do">What I do</a><a href="#work">Work</a><a href="book.html">Book a call</a></nav>
   </header>
   <div class="copy">
     <h1>Maybe out touching grass</h1>
@@ -218,7 +218,7 @@ article.job{padding:23px 14px 25px}article.job a.go-to{align-self:flex-start;col
 <footer class="end" id="contact">
   <div class="in">
     <div><h2>Got a website in mind?</h2><p>Tell me what it’s for and who it’s for. I’ll be awake, even if these two aren’t.</p>
-      <div class="go"><a class="btn" href="mailto:talhalkp@gmail.com">Email me</a><a class="txt" href="mailto:talhalkp@gmail.com">talhalkp@gmail.com</a></div>
+      <div class="go"><a class="btn" id="copy" href="mailto:talhalkp@gmail.com">Copy email</a><a class="btn soft" href="book.html">Book a call</a></div>
       <div class="foot"><span>Islamabad, Pakistan</span><a href="https://github.com/CodesxTalha" target="_blank" rel="noopener">GitHub</a></div></div>
     <canvas id="nap" data-stage="nap" aria-hidden="true"></canvas>
   </div>
@@ -1629,5 +1629,7 @@ window.lawn={hi,hiEl,stages,GRASS,walkDuck,travel,pose,poseAll,cat,duck,guy,ball
 // work videos play only while on screen, and not at all for people who asked for less motion
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});document.querySelectorAll('.job video').forEach(v=>io.observe(v))}
 </script>
+<script>const cp=document.getElementById('copy');cp.onclick=e=>{if(!navigator.clipboard)return;e.preventDefault();cp.style.minWidth=cp.offsetWidth+'px';cp.style.justifyContent='center';navigator.clipboard.writeText(cp.getAttribute('href').slice(7)).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1500)},()=>{location.href=cp.href})}</script>
+<script src="js/track.js"></script>
 </body>
 </html>

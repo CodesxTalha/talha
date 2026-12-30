@@ -1,0 +1,44 @@
+/* the booking page: what to expect on the left, three short steps on the right */
+.book{display:grid;gap:clamp(32px,5vw,72px);align-items:start}
+@media(min-width:900px){.book{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.expect{list-style:none;margin:28px 0 20px;padding:0;display:grid;gap:12px}
+.expect li{padding:16px 22px 18px;border-radius:22px;background:var(--c);color:var(--k);line-height:1.4}
+.expect b{display:block;font-size:19px;font-weight:800}
+.alt{margin:0;font-weight:600;color:var(--ink)}
+.panel{padding:clamp(22px,3vw,36px);border-radius:30px;background:#f4f1e4;color:var(--ink)}
+.panel h2{margin:0 0 16px;font-weight:800;font-size:clamp(28px,2.6vw,36px);line-height:1.1;color:var(--grass);outline:0}
+.steps{list-style:none;margin:0 0 22px;padding:0;display:flex;gap:8px}
+.steps li{flex:1;height:8px;border-radius:8px;background:#e4dfd1;transition:background .35s ease}
+.steps li.on{background:var(--grass)}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend,.field{font-weight:700}
+legend{padding:0;margin-bottom:8px}
+small{font-weight:600;color:var(--soft);font-size:13px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label,.days label{position:relative;cursor:pointer}
+.chips input,.days input{position:absolute;opacity:0;pointer-events:none}
+.chips span,.days span{display:block;padding:10px 16px;border-radius:14px;background:#fff;font-weight:700;transition:background .25s ease,color .25s ease}
+.chips label:hover span,.days label:hover span{background:#e2ebbe}
+.chips input:checked+span,.days input:checked+span{background:var(--ink);color:#fffef6}
+.chips input:focus-visible+span,.days input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.strip label{flex:none}
+.days span{text-align:center;min-width:72px;line-height:1.2}
+.days b{display:block;font-size:22px}
+.field{display:block;margin-bottom:16px}
+.field input,.field textarea{display:block;width:100%;margin-top:6px;padding:13px 16px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--grass);outline:0}
+.field [aria-invalid]{border-color:#c2412c}
+.two{display:grid;gap:0 14px}
+@media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+.hp{position:absolute;left:-9999px}
+.muted{color:var(--soft);font-size:15px;margin:0 0 16px}
+.summary{margin:0 0 12px;padding:14px 18px;border-radius:16px;background:#fff;font-weight:700}
+.summary:empty{display:none}
+.error{margin:0 0 14px;color:#a3311f;font-weight:700}
+.nav{display:flex;justify-content:flex-end;gap:14px;margin-top:8px}
+.nav #prev{margin-right:auto}
+button.btn{border:0;font:700 17px Gabarito,"Trebuchet MS",sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0 0}
+[hidden]{display:none!important}
