@@ -23,12 +23,12 @@ fieldset{border:0;margin:0;padding:0}
 .list{display:grid;gap:8px}
 .list label,.times label,.strip label{position:relative;cursor:pointer}
 .list input,.times input,.strip input{position:absolute;opacity:0;pointer-events:none}
-.list span,.times span,.strip span{display:block;border:1.5px solid var(--line);border-radius:16px;font-weight:700;transition:border-color .25s ease,background .25s ease,color .25s ease}
-.list span{display:flex;justify-content:space-between;align-items:center;padding:11px 18px}
-.list span::after{content:"";width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line)}
-.list input:checked+span{border-color:var(--grass)}
+.list span,.times span,.strip span{display:block;border:3px solid transparent;border-radius:16px;background:#f4f1e4;font-weight:700;transition:border-color .25s ease,background .25s ease,color .25s ease}
+.list span{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.list span::after{content:"";width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #d9d3c0}
 .list input:checked+span::after{box-shadow:inset 0 0 0 5px var(--grass)}
-label:hover input:not(:checked)+span{border-color:#b9b39f}
+label:hover input:not(:checked)+span{background:#eeebda}
+.list input:checked+span,.times input:checked+span,.strip input:checked+span{border-color:var(--lawn)}
 :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .strip label{flex:none}
@@ -36,12 +36,11 @@ label:hover input:not(:checked)+span{border-color:#b9b39f}
 .strip b{display:block;font-size:21px}
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .times span{padding:12px 0;text-align:center}
-.strip input:checked+span,.times input:checked+span{background:var(--ink);border-color:var(--ink);color:#fffef6}
 
 .field{display:block;margin-bottom:18px;font-weight:700;font-size:15px}
 small{margin-left:4px;color:var(--soft);font-weight:600}
-.field input,.field textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--grass);outline:0}
+.field input,.field textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:3px solid transparent;border-radius:16px;background:#f4f1e4;color:var(--ink);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--lawn);outline:0}
 .field [aria-invalid]{border-color:#c2412c}
 .hp{position:absolute;left:-9999px}
 .error{margin:18px 0 0;color:#a3311f;font-weight:700}
