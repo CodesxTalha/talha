@@ -1,0 +1,8 @@
+:root{--lawn:#a9c750;--mown:#a1c046;--ink:#18310f;--moss:#2d470c;--grass:#23480f;--paper:#fffef6;--sheet:#fdfcf6;--shade:rgba(0,0,0,.2);--gut:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--lawn);color:var(--ink);font:500 17px/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
