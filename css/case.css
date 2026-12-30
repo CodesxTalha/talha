@@ -60,9 +60,9 @@ a{color:inherit}
 .gal figcaption b{display:block;font-size:19px;color:var(--ink)}
 @media(min-width:760px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1}}
 
-.cs-cta{margin-top:clamp(48px,6vw,88px);padding:clamp(28px,4vw,56px);border-radius:36px;background:var(--c);color:var(--k)}
+.cs-cta{margin-top:clamp(48px,6vw,88px);padding:clamp(28px,4vw,56px);border-radius:36px;background:#f4f1e4;color:var(--ink)}
 .cs-cta-k{margin:0;font-weight:700}
-.cs-cta h2{max-width:22em;margin:8px 0 24px;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.12;letter-spacing:-.018em;text-wrap:balance}
+.cs-cta h2{color:var(--grass);max-width:22em;margin:8px 0 24px;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.12;letter-spacing:-.018em;text-wrap:balance}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:16px;position:relative;isolation:isolate;--bg:var(--ink);color:#fffef6;font-weight:700;text-decoration:none;}
 .btn::before,.btn::after{content:'';position:absolute;z-index:-1;pointer-events:none;transition:inset .16s,border-radius .16s,background .35s ease}.btn::before{inset:5px 4px -5px -4px;border-radius:20.5px;background:rgba(0,0,0,.2)}.btn::after{inset:0;border-radius:inherit;background:var(--bg)}
