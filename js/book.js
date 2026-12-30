@@ -10,10 +10,10 @@ let step=0,reached=0,moved=false,slots=null,length=30,busy=false;
 // the foot of the page is lawn: reuse the grass texture lawn.js painted on the body
 document.documentElement.style.setProperty('--foot',document.body.style.backgroundImage);document.body.style.backgroundImage='';
 
-const ranges=tz==='Asia/Karachi'?['Under PKR 50,000','PKR 50,000 to 150,000','PKR 150,000 to 300,000','PKR 300,000 and above','Not sure yet']
-  :['Under $500','$500 to $1,000','$1,000 to $2,500','$2,500 and above','Not sure yet'];
+const ranges=['Under $500','$500 to $1,000','$1,000 to $2,500','$2,500 and above','Not sure yet'];
 $('#budget').append(...ranges.map(r=>el('label',{},el('input',{type:'radio',name:'budget',value:r}),el('span',{textContent:r}))));
-$('#zone').textContent=`Times are in ${tz.replace(/_/g,' ')}.`;
+const zone=tz.replace(/_/g,' ');
+$('#zone').textContent=`Times are shown in your time zone (${zone}).`;
 const rail=[...document.querySelectorAll('#rail button')];
 
 const picked=()=>Number(form.querySelector('[name=time]:checked')?.value||0);
@@ -68,7 +68,7 @@ async function send(){
   busy=false;$('#next').disabled=false;$('#next').textContent='Book the call';
   if(res.ok){
     const stamp=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,'');
-    $('#when').textContent=long(start);
+    $('#when').textContent=long(start)+', your time';
     $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Call with Talha')+'&dates='+stamp(start)+'/'+stamp(start+length*60000);
     return show(4);
   }

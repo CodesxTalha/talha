@@ -1,11 +1,11 @@
 /* where the booking script lives, and one anonymous count per page view (no cookies, no IP, no names) */
 (()=>{
-window.BOOKING_API='';
+window.BOOKING_API='https://script.google.com/macros/s/AKfycbyQrv_TEvJHJY6AjIYmWtdm1pxTBBNv9jTJl702cmG730kERwYMkzOv-SIqD4iZIkQW/exec';
 const q=new URLSearchParams(location.search);
 let id='',isNew=false,source='';
 try{
   if(q.has('notrack'))localStorage.notrack='1';                 // open the site once with ?notrack to leave your own visits out
-  id=localStorage.visitor;if(!id){id=localStorage.visitor=Math.random().toString(36).slice(2,12);isNew=true}
+  id=localStorage.visitor;if(!id){id=localStorage.visitor='v'+Math.random().toString(36).slice(2,12);isNew=true}
   source=sessionStorage.source;
 }catch{}
 let ref='';try{const h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h!==location.hostname)ref=h}catch{}
