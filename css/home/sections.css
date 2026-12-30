@@ -70,6 +70,6 @@ article.job{padding:23px 14px 25px}article.job a.go-to{color:inherit;text-decora
 #nap{width:100%;height:170px;display:block}
 .foot .links{display:flex;gap:24px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;max-width:1320px;margin:16px auto 0;color:var(--moss);font-weight:600}
 @media(min-width:900px){.end .in{grid-template-columns:1fr 1fr}#nap{height:340px}}
-@media(max-width:719px){.hero{min-height:790px}.bar{padding-block:12px}#menu{top:64px}#words span{font-size:17px}.go{gap:18px}}
+@media(max-width:719px){.bar{padding-block:12px}#menu{top:64px}#words span{font-size:17px}.copy{padding-top:4px}.copy p{margin-top:10px}.go{gap:16px;padding-top:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .tip{background:#fffef8;color:#1b2e0f;font:700 14px/1 inherit;font-family:inherit;padding:9px 13px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.16);white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
