@@ -1,44 +1,54 @@
-/* the booking page: what to expect on the left, three short steps on the right */
-.book{display:grid;gap:clamp(32px,5vw,72px);align-items:start}
-@media(min-width:900px){.book{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
-.expect{list-style:none;margin:28px 0 20px;padding:0;display:grid;gap:12px}
-.expect li{padding:16px 22px 18px;border-radius:22px;background:var(--c);color:var(--k);line-height:1.4}
-.expect b{display:block;font-size:19px;font-weight:800}
-.alt{margin:0;font-weight:600;color:var(--ink)}
-.panel{padding:clamp(22px,3vw,36px);border-radius:30px;background:#f4f1e4;color:var(--ink)}
-.panel h2{margin:0 0 16px;font-weight:800;font-size:clamp(28px,2.6vw,36px);line-height:1.1;color:var(--grass);outline:0}
-.steps{list-style:none;margin:0 0 22px;padding:0;display:flex;gap:8px}
-.steps li{flex:1;height:8px;border-radius:8px;background:#e4dfd1;transition:background .35s ease}
-.steps li.on{background:var(--grass)}
-fieldset{border:0;margin:0 0 20px;padding:0}
-legend,.field{font-weight:700}
-legend{padding:0;margin-bottom:8px}
-small{font-weight:600;color:var(--soft);font-size:13px;margin-left:4px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label,.days label{position:relative;cursor:pointer}
-.chips input,.days input{position:absolute;opacity:0;pointer-events:none}
-.chips span,.days span{display:block;padding:10px 16px;border-radius:14px;background:#fff;font-weight:700;transition:background .25s ease,color .25s ease}
-.chips label:hover span,.days label:hover span{background:#e2ebbe}
-.chips input:checked+span,.days input:checked+span{background:var(--ink);color:#fffef6}
-.chips input:focus-visible+span,.days input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+/* the booking page: a quiet sheet of paper, one question at a time, the lawn only at the foot */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background-color:var(--sheet)}
+.top,.foot{width:100%}
+.top .back{box-shadow:none;background:#f4f1e4}
+.book{flex:1;display:grid;grid-template-columns:minmax(0,440px);justify-content:center;align-content:start;padding:clamp(16px,4vh,64px) var(--gut) 88px;color:var(--ink)}
+.foot{position:relative;max-width:none!important;background:var(--foot) var(--lawn)}
+.foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30px;background:var(--seam-end) repeat-x 0 0/512px 30px;pointer-events:none}
+
+.rail{display:none;list-style:none;margin:0;padding:0;counter-reset:s}
+.rail button{display:flex;align-items:center;gap:12px;padding:8px 0;border:0;background:none;color:var(--soft);font:600 16px Gabarito,"Trebuchet MS",sans-serif;cursor:pointer}
+.rail button::before{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);transition:background .25s ease,box-shadow .25s ease}
+.rail button:disabled{cursor:default}
+.rail [aria-current]{color:var(--ink);font-weight:800}
+.rail [aria-current]::before{box-shadow:inset 0 0 0 2px var(--grass)}
+.rail .done::before{background:var(--grass);box-shadow:none}
+@media(min-width:1000px){.rail{display:block;position:fixed;left:var(--gut);top:50%;transform:translateY(-50%)}.count{display:none}}
+
+.count{margin:0 0 6px;color:var(--soft);font-size:15px;font-weight:600}
+.form h1{margin:0;font-weight:800;font-size:clamp(32px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;color:var(--grass);outline:0}
+.sub{margin:8px 0 22px;color:var(--soft)}
+.sub:empty{display:none}
+fieldset{border:0;margin:0;padding:0}
+.list{display:grid;gap:8px}
+.list label,.times label,.strip label{position:relative;cursor:pointer}
+.list input,.times input,.strip input{position:absolute;opacity:0;pointer-events:none}
+.list span,.times span,.strip span{display:block;border:1.5px solid var(--line);border-radius:16px;font-weight:700;transition:border-color .25s ease,background .25s ease,color .25s ease}
+.list span{display:flex;justify-content:space-between;align-items:center;padding:11px 18px}
+.list span::after{content:"";width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line)}
+.list input:checked+span{border-color:var(--grass)}
+.list input:checked+span::after{box-shadow:inset 0 0 0 5px var(--grass)}
+label:hover input:not(:checked)+span{border-color:#b9b39f}
+:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .strip label{flex:none}
-.days span{text-align:center;min-width:72px;line-height:1.2}
-.days b{display:block;font-size:22px}
-.field{display:block;margin-bottom:16px}
-.field input,.field textarea{display:block;width:100%;margin-top:6px;padding:13px 16px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;resize:vertical}
+.strip span{min-width:66px;padding:10px 0;text-align:center;line-height:1.25;font-size:14px}
+.strip b{display:block;font-size:21px}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.times span{padding:12px 0;text-align:center}
+.strip input:checked+span,.times input:checked+span{background:var(--ink);border-color:var(--ink);color:#fffef6}
+
+.field{display:block;margin-bottom:18px;font-weight:700;font-size:15px}
+small{margin-left:4px;color:var(--soft);font-weight:600}
+.field input,.field textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--grass);outline:0}
 .field [aria-invalid]{border-color:#c2412c}
-.two{display:grid;gap:0 14px}
-@media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
 .hp{position:absolute;left:-9999px}
-.muted{color:var(--soft);font-size:15px;margin:0 0 16px}
-.summary{margin:0 0 12px;padding:14px 18px;border-radius:16px;background:#fff;font-weight:700}
-.summary:empty{display:none}
-.error{margin:0 0 14px;color:#a3311f;font-weight:700}
-.nav{display:flex;justify-content:flex-end;gap:14px;margin-top:8px}
+.error{margin:18px 0 0;color:#a3311f;font-weight:700}
+.nav{display:flex;justify-content:flex-end;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .nav #prev{margin-right:auto}
 button.btn{border:0;font:700 17px Gabarito,"Trebuchet MS",sans-serif;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
-.actions{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0 0}
+.btn.ghost{--bg:#f4f1e4}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin:0}
 [hidden]{display:none!important}

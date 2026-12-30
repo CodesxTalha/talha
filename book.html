@@ -16,79 +16,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/case.css">
-  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/book.css?2">
 </head>
 <body>
   <header class="top in"><a class="name" href="./">Talha</a><a class="back" href="./">Back to site</a></header>
-  <main class="sheet">
-    <div class="in book">
-      <div class="about">
-        <h1 class="cs-title">Book a call</h1>
-        <p class="cs-lede">Tell me what you want to build and pick a time that suits you.</p>
-        <ul class="expect">
-          <li style="--c:#f58aad;--k:#5c0f31"><b><span id="len">30</span> minutes, online</b>I send you the call link before we meet.</li>
-          <li style="--c:#cdbbf3;--k:#3f1a63"><b>We talk through your idea</b>What it is for, who will use it, and when you need it.</li>
-          <li style="--c:#fbda6b;--k:#4d3804"><b>Bring anything useful</b>Your current site, or ones you like.</li>
-        </ul>
-        <p class="alt">Rather write? <a href="./#contact">Get in touch</a></p>
-      </div>
+  <main class="book">
+    <ol class="rail" id="rail">
+      <li><button type="button">Services</button></li>
+      <li><button type="button">Budget</button></li>
+      <li><button type="button">Time</button></li>
+      <li><button type="button">Your details</button></li>
+    </ol>
 
-      <form class="panel" id="form" novalidate>
-        <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+    <form class="form" id="form" novalidate>
+      <p class="count" id="count">Step 1 of 4</p>
 
-        <section data-step="0">
-          <h2 tabindex="-1">What do you need?</h2>
-          <fieldset class="chips" id="services"><legend>Pick all that fit</legend>
+      <section data-step="0">
+        <h1 tabindex="-1">What do you need?</h1>
+        <p class="sub">Pick all that fit.</p>
+        <fieldset class="list" aria-label="Services">
             <label><input type="checkbox" name="service" value="Website design"><span>Website design</span></label>
             <label><input type="checkbox" name="service" value="Web development"><span>Web development</span></label>
             <label><input type="checkbox" name="service" value="A faster website"><span>A faster website</span></label>
             <label><input type="checkbox" name="service" value="Automation"><span>Automation</span></label>
             <label><input type="checkbox" name="service" value="Mobile app"><span>Mobile app</span></label>
             <label><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
-          </fieldset>
-          <fieldset class="chips" id="budget"><legend>Budget <small>optional</small></legend></fieldset>
-          <label class="field">About the project <small>optional</small><textarea name="note" rows="4" maxlength="1500"></textarea></label>
-        </section>
+        </fieldset>
+      </section>
 
-        <section data-step="1" hidden>
-          <h2 tabindex="-1">Pick a time</h2>
-          <p class="muted" id="zone"></p>
-          <p class="muted" id="loading">Looking for open times…</p>
-          <fieldset class="days" id="days" hidden><legend>Day</legend><div class="strip" id="strip"></div></fieldset>
-          <fieldset class="chips" id="times" hidden><legend>Time</legend></fieldset>
-        </section>
+      <section data-step="1" hidden>
+        <h1 tabindex="-1">Your budget.</h1>
+        <p class="sub">A rough range is fine. You can skip this.</p>
+        <fieldset class="list" id="budget" aria-label="Budget"></fieldset>
+      </section>
 
-        <section data-step="2" hidden>
-          <h2 tabindex="-1">Your details</h2>
-          <label class="field">Name<input name="name" autocomplete="name" maxlength="80" required></label>
-          <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-          <div class="two">
-            <label class="field">Phone <small>optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-            <label class="field">Company <small>optional</small><input name="company" autocomplete="organization" maxlength="80"></label>
-          </div>
-          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          <p class="summary" id="summary"></p>
-          <p class="muted">I only use these details to get in touch about your project.</p>
-        </section>
+      <section data-step="2" hidden>
+        <h1 tabindex="-1">Pick a time.</h1>
+        <p class="sub"><span id="len">30</span> minutes, online. <span id="zone"></span></p>
+        <p class="sub" id="loading">Looking for open times…</p>
+        <fieldset id="days" hidden aria-label="Day"><div class="strip" id="strip"></div></fieldset>
+        <fieldset class="times" id="times" hidden aria-label="Time"></fieldset>
+      </section>
 
-        <section data-step="3" hidden>
-          <h2 tabindex="-1">You’re booked</h2>
-          <p class="summary" id="when"></p>
-          <p>I’ll send you the call link before then.</p>
-          <p class="actions"><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn ghost" href="./">Back to the lawn</a></p>
-        </section>
+      <section data-step="3" hidden>
+        <h1 tabindex="-1">Your details.</h1>
+        <p class="sub" id="summary"></p>
+        <label class="field">Name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+        <label class="field">About the project <small>optional</small><textarea name="note" rows="4" maxlength="1500"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      </section>
 
-        <p class="error" id="error" role="alert" hidden></p>
-        <div class="nav" id="nav">
-          <button type="button" class="btn ghost" id="prev" hidden>Back</button>
-          <button type="submit" class="btn" id="next">Continue</button>
-        </div>
-      </form>
-    </div>
+      <section data-step="4" hidden>
+        <h1 tabindex="-1">You’re booked.</h1>
+        <p class="sub"><span id="when"></span>. I’ll send you the call link before then.</p>
+        <p class="actions"><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn ghost" href="./">Back to the site</a></p>
+      </section>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <div class="nav" id="nav">
+        <button type="button" class="btn ghost" id="prev" hidden>Back</button>
+        <button type="submit" class="btn" id="next">Continue</button>
+      </div>
+    </form>
   </main>
   <footer class="foot in"><span>© 2026 Talha</span><span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a> <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span></footer>
   <script src="js/lawn.js"></script>
   <script src="js/track.js"></script>
-  <script src="js/book.js"></script>
+  <script src="js/book.js?2"></script>
 </body>
 </html>
