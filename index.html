@@ -67,14 +67,14 @@ body{cursor:var(--cur,auto)}
 .copy{position:relative;z-index:1;width:fit-content;max-width:100%;padding:clamp(4px,2vh,22px) var(--gut) 0;pointer-events:none}
 .copy h1{font-weight:800;font-size:clamp(36px,min(10.4vw,2.9vw + 26px,10vh),74px);line-height:1.02;letter-spacing:-.022em;max-width:9em;text-wrap:balance;color:var(--grass)}
 .copy p{margin-top:clamp(12px,2.2vh,22px);max-width:25em;font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:var(--moss);text-wrap:pretty}
-.hero.nabbed,.hero.nabbed *{cursor:none!important}.btn.vhover{transform:translate(-2px,2px)}.btn.vhover::before{inset:3px 2px -3px -2px;border-radius:18.5px}#fake{display:none;position:absolute;left:0;top:0;z-index:10;width:32px;height:32px;background-size:32px 32px;transform-origin:4px 3px;pointer-events:none}.nabbed #fake{display:block}
-.go>.btn,.go>.txt{position:relative;z-index:6}.go>#hi.under{z-index:2}.go>#hi.towed{--bg:#3f6d25}   /* carried, it lies under Nori */
+.hero.nabbed,.hero.nabbed *{cursor:none!important}.btn.vhover,.btn.trod{transform:translate(-2px,2px)}.btn.vhover::before,.btn.trod::before{inset:3px 2px -3px -2px;border-radius:18.5px}#fake{display:none;position:absolute;left:0;top:0;z-index:10;width:32px;height:32px;background-size:32px 32px;transform-origin:4px 3px;pointer-events:none}.nabbed #fake{display:block}
+.go>.btn,.go>.txt{position:relative;z-index:2}.go>#hi.towed{--bg:#3f6d25}   /* under #gl: whatever walks by goes over the buttons */
 .go{position:relative;display:flex;align-items:center;gap:16px;width:fit-content;padding:clamp(14px,2.4vh,24px) var(--gut) 0}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:16px;position:relative;isolation:isolate;--bg:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;transition:transform .16s}
 .btn::before,.btn::after{content:'';position:absolute;z-index:-1;pointer-events:none;transition:inset .16s,border-radius .16s,background .35s ease}.btn::before{inset:5px 4px -5px -4px;border-radius:20.5px;background:rgba(0,0,0,.2)}.btn::after{inset:0;border-radius:inherit;background:var(--bg)}
 .btn:hover{transform:translate(-2px,2px)}.btn:hover::before{inset:3px 2px -3px -2px;border-radius:18.5px}
 .btn:active{transform:translate(-4px,5px)}.btn:active::before{inset:0;border-radius:16px}
-.btn.soft{--bg:#fff;color:var(--ink)}.btn.soft:hover,.btn.soft.vhover{--bg:#e2ebbe}
+.btn.soft{--bg:#fff;color:var(--ink)}.btn.soft:hover,.btn.soft.vhover,.btn.soft.trod{--bg:#e2ebbe}
 #snd,#burger{transition:background .35s ease}#snd:hover,#burger:hover{background:#e2ebbe}
 .txt{padding:0;border:0;background:none;text-decoration:underline;font-weight:600;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(52,80,15,.45)}
 .txt:hover{text-decoration-color:currentColor}
@@ -1250,7 +1250,7 @@ function hiHold(){
   else if(held){const h=cat.hyaw,[bx,by]=hiAt(),hw=hiEl.offsetWidth/2,m=pr(add(cat.head,[cos(h)*9*S,-6*S,sin(h)*9*S]));
     const k=smooth(0,.3,cat.t-d.held),x=m[0]+cos(h)*hw*.8,y=m[1]+sin(h)*(hiEl.offsetHeight/2+6)+4;
     hi.x+=lerp(d.from[0],x,k)-bx;hi.y+=lerp(d.from[1],y,k)-by;tilt=cos(h)*8*k}
-  const on=!!(held||hi.x||hi.y);hiEl.classList.toggle('towed',on);{const[x,y]=hiAt();hiEl.classList.toggle('under',on||cat.state==='bring'&&hypot(cat.x-x,cat.z*K-12*S-y)<100*S)}   // at his feet it lies beneath him
+  const on=!!(held||hi.x||hi.y);hiEl.classList.toggle('towed',on);{const[x,y]=hiAt()}
   hiEl.style.translate=on?hi.x.toFixed(1)+'px '+hi.y.toFixed(1)+'px':'';hiEl.style.rotate=on&&tilt?tilt.toFixed(1)+'deg':''}
 function think(dt){
   const e=cat,s=e.state;e.gentle=false;e.t+=dt;e.dt=dt;e.cool-=dt;Object.assign(T,BASE);e.feet.forEach((f,i)=>{f.ov=0;f.t=[...POSE.stand.f[i]]});e.swish=.8;e.stars=0;e.back=e.loose=e.fyLock=false;e.fix=null;e.quick=.13;feel(dt);
@@ -1459,7 +1459,12 @@ function drawWater(){
 const orbM=orb(),baseM=brick(),lidM=brick(),moundM=orb(),wingR=card(),wingL=card(),wingR2=card(),wingL2=card(),daisyM=card(),yarnM=orb(),boxM=carton(),mugM=cupMesh(),sackM=sackMesh(),padM=padMesh(),domeM=domeMesh(),stumpM=stumpMesh(),boardM=boardMesh();
 const rigid=(o,s,yaw,tx=0,tz=0)=>{const F=[cos(yaw),0,sin(yaw)],R=[-sin(yaw),0,cos(yaw)],U=norm([tx,1,tz]),X=norm(add(F,U,-dot(F,U))),Zz=norm(add(add(R,U,-dot(R,U)),X,-dot(R,X)));return[o,X.map(n=>n*s),U.map(n=>n*s),Zz.map(n=>n*s)]};
 const poseAll=()=>{catSkin.pose(catBones(cat,V),S);duckSkin.pose(duckBones(duck,DV),S);guySkin.pose(guyBones(),SG)};
+function trodden(){                                             // a button with something standing on it looks hovered
+  const h=hero.getBoundingClientRect(),on=[[cat,cat.y+22*S,24],[duck,duck.y+18*S,20],[ball,ball.h+ball.r,13],[yarn,yarn.h+yarn.r,9],[box,14*S,28],[board,board.h,26]].filter(([o])=>!(o===ball&&ball.gone)).map(([o,y,r])=>[...pr([o.x,y,o.z]),r*S]);
+  for(const el of hero.querySelectorAll('.go>.btn')){const b=el.getBoundingClientRect();el.classList.toggle('trod',on.some(([x,y,r])=>hypot(x-clamp(x,b.left-h.left,b.right-h.left),y-clamp(y,b.top-h.top,b.bottom-h.top))<r))}
+}
 function draw(){
+  trodden();
   poseAll();hiHold();const list=[],Yv=[0,CU,-K];
   const sph=(p,r)=>[...p,r],cs=[sph(cat.sp[0],12.5*S),sph(cat.sp[2],12*S),sph(cat.head,16*S)],bs=ball.gone?[0,0,0,0]:sph([ball.x,ball.h+ball.r,ball.z],ball.r),ds=[sph(place(duck,0,15,0),12.5*S),sph(duck.head,7.4*S)],occ=(...a)=>{const o=new Float32Array(28);a.flat().slice(0,28).forEach((n,i)=>o[i]=n);return o};
   list.push({m:guySkin,k:2,sc:SG,H:[85,0,0],mo:[guy.state==='type'&&sin(now*.9)<.985?1:0,guy.state==='look'?1:0,0,0],occ:occ(...cs,bs,...ds)});
