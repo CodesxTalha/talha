@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a9c750">
+    <title>Overhead · Case study · Talha</title>
+    <meta name="description" content="Case study: Overhead, a weather app that draws the forecast as a realistic, moving sky in the browser.">
+    <link rel="icon" href="../media/favicon.png" type="image/png">
+    <link rel="canonical" href="https://talha.hs.vc/case-study/overhead.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Talha">
+    <meta property="og:title" content="Overhead · Case study · Talha">
+    <meta property="og:description" content="Case study: Overhead, a weather app that draws the forecast as a realistic, moving sky in the browser.">
+    <meta property="og:url" content="https://talha.hs.vc/case-study/overhead.html">
+    <meta property="og:image" content="https://talha.hs.vc/media/og.jpg?3">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/case.css?3">
+</head>
+
+<body style="--c:#f7a679;--k:#5a2409">
+
+    <header class="top in"><a class="name" href="../">Talha</a><a class="back" href="../#work">All work</a></header>
+
+    <main class="sheet">
+        <div class="in">
+
+        <header class="cs-head">
+            <p class="cs-kind">Case study · Web app · 2027</p>
+            <div>
+                <h1 class="cs-title">Overhead</h1>
+                <p class="cs-lede">A forecast you read by looking at the sky. Move through the next ten days, and the light, clouds and rain change with the weather.</p>
+            </div>
+        </header>
+
+        <dl class="cs-meta">
+            <div><dt>Role</dt><dd>Design and development</dd></div>
+            <div><dt>Year</dt><dd>2027</dd></div>
+            <div><dt>Stack</dt><dd>JavaScript, Canvas, Web Workers</dd></div>
+            <div><dt>Hosting</dt><dd>GitHub Pages, no backend</dd></div>
+        </dl>
+
+        <figure class="frame"><div class="shot" style="--ar: 1920 / 1078">
+            <video src="../media/weather-demo.webm" poster="../media/weather-poster.jpg" muted loop playsinline preload="metadata"
+                aria-label="Screen recording of Overhead: one day passes from before sunrise, through cloud and drizzle, to midnight"></video>
+        </div></figure>
+
+        <section class="cs-sec">
+            <div class="cs-label">01<b>Overview</b></div>
+            <div class="cs-body">
+                <p class="big">You understand a sky faster than you can read a chart.</p>
+                <p>Forecasts usually come as rows of icons and numbers, and you have to imagine the day yourself. Overhead draws it for you: the whole screen is the sky that the forecast describes, for that city and that hour.</p>
+                <p>The details stay close by on a single screen: temperature, rain, wind, air quality, sunrise and sunset. There are no pop-ups and no scrolling.</p>
+            </div>
+        </section>
+
+        <section class="cs-sec">
+            <div class="cs-label">02<b>Key features</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Ten days on one line</h3><p>Drag a thin timeline to any hour. Its height follows the temperature, and blue marks the rain.</p></li>
+                    <li><span class="n">02</span><h3>Press play</h3><p>A full day passes in about 18 seconds, slowing down for sunrise and sunset.</p></li>
+                    <li><span class="n">03</span><h3>The real sun and moon</h3><p>Both are placed from the city and the time, so sunrise comes at the right minute and the moon has its true phase.</p></li>
+                    <li><span class="n">04</span><h3>Any city</h3><p>Search the world, or return to one of your recent places.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cs-sec wide">
+            <div class="cs-label">03<b>Inside the app</b></div>
+            <div class="cs-body">
+                <div class="gal">
+                    <figure><img src="../media/weather-sunrise.webp" width="1920" height="1080" alt="Overhead showing a pink and orange sunrise over Cape Town, 21 degrees" loading="lazy"><figcaption><b>Sunrise, Cape Town</b>The colours come from the height of the sun, and the clouds from the forecast.</figcaption></figure>
+                    <figure><img src="../media/weather-day.webp" width="1920" height="1080" alt="Overhead showing a bright, partly cloudy afternoon in Cape Town, 27 degrees" loading="lazy"><figcaption><b>Partly cloudy</b>Clouds drift, form and break up. They are never a fixed picture.</figcaption></figure>
+                    <figure><img src="../media/weather-rain.webp" width="1920" height="1080" alt="Overhead showing rain under a grey sky in Singapore, 28 degrees" loading="lazy"><figcaption><b>Showers, Singapore</b>Rain gets heavier with the forecast and leans with the wind.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-sec">
+            <div class="cs-label">04<b>Under the hood</b></div>
+            <div class="cs-body">
+                <table class="tbl">
+                    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                    <tbody>
+                        <tr><td>Interface</td><td>One HTML file under 120 KB, with no framework</td></tr>
+                        <tr><td>Sky</td><td>Canvas 2D, drawn entirely in code. No photos and no video</td></tr>
+                        <tr><td>Clouds</td><td>Generated in a Web Worker, so the page stays responsive</td></tr>
+                        <tr><td>Forecast</td><td>Open-Meteo for weather, air quality and city search</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-sec">
+            <div class="cs-label">05<b>Hard parts</b></div>
+            <div class="cs-body">
+                <ol class="rows">
+                    <li><span class="n">01</span><h3>Realistic without a graphics card</h3><p>Everything costly is drawn once and reused. If a device falls behind, the app lowers the resolution and keeps the look.</p></li>
+                    <li><span class="n">02</span><h3>Clouds that hold up at night</h3><p>The same clouds are lit by the sun, by dusk or by the moon, so they belong to the sky behind them.</p></li>
+                    <li><span class="n">03</span><h3>Rainbows you can believe</h3><p>One appears only after real rain with the sun out, and always on the side opposite the sun.</p></li>
+                </ol>
+            </div>
+        </section>
+        <section class="cs-cta">
+            <p class="cs-cta-k">Try it yourself</p>
+            <h2>Look up your own city and watch tomorrow go by.</h2>
+            <p class="links">
+                <a class="btn light" href="https://codesxtalha.github.io/Projects/weather.html" target="_blank" rel="noopener">Open live app <span class="ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 9.5 9.5 2.5M3.8 2.5h5.7v5.7"/></svg></span></a>
+            </p>
+        </section>
+        </div>
+    </main>
+
+    <footer class="foot in">
+        <span>© 2026 Talha</span>
+        <span><a href="https://github.com/codesxtalha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/talhaxcodes" target="_blank" rel="noopener">Instagram</a></span>
+    </footer>
+    <script src="../js/lawn.js"></script>
+    <script src="../js/track.js?2"></script>
+    <script src="../js/video.js"></script>
+  <script src="../js/vendor/lenis.min.js?1.3.32"></script>
+  <script src="../js/scroll.js?1"></script>
+</body>
+
+</html>

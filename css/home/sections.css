@@ -58,6 +58,8 @@ article.job{padding:23px 14px 25px}article.job a.go-to{color:inherit;text-decora
 .job .with{font-size:15px;font-weight:600;opacity:.75}
 .job .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin-top:auto;padding:4px 14px 0}.job .meta>*{padding:0}.job .go-to{font-weight:800;font-size:16px;white-space:nowrap}
 @media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+/* the closing card fills its row: video in the left column, words in the right */
+@media(min-width:760px){.job.last{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 24.5px) 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:21px;padding-bottom:14px}.job.last .shot{grid-row:1/-1;margin:0}.job.last h3{grid-row:2}.job.last>p{grid-row:3}.job.last .meta{grid-row:4;align-self:end;padding-bottom:12px}.job.last>:not(.shot){grid-column:2}}
 @media(max-width:1024px),(pointer:coarse){a.job{padding:6px 6px 22px}a.job .shot{border-radius:24px;margin-bottom:12px}a.job h3,a.job p,a.job .meta{padding-left:16px;padding-right:16px}a.job .meta>*{padding:0}}
 #work{max-width:1180px;padding-top:clamp(56px,6vw,96px)}
 #work{padding-top:clamp(70px,8vw,120px)}
